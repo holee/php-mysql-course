@@ -4,16 +4,1944 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ការសរសេរកម្មវិធីវេប ដោយ PHP និង MySQL</title>
-<meta name="description" content="វគ្គសិក្សា PHP និង MySQL ជាភាសាខ្មែរ ១៥ មេរៀន">
+<meta name="description" content="វគ្គសិក្សា PHP និង MySQL ជាភាសាខ្មែរ ១៥ មេរៀន ពីកម្មវិធីដំបូងរហូតដល់កម្មវិធី MVC ដែលមានការចូលគណនី និងតេស្តស្វ័យប្រវត្តិ។">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('php-course-theme');
+    if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ===== Homepage Design Tokens ===== */
+:root{
+  --h-bg:#f8fafc;
+  --h-surface:#ffffff;
+  --h-surface-2:#f1f5f9;
+  --h-surface-glass:rgba(248,250,252,.84);
+  --h-ink:#0f172a;
+  --h-ink-2:#334155;
+  --h-muted:#526075;
+  --h-line:#e2e8f0;
+  --h-line-strong:#cbd5e1;
+  --h-accent:#1c5aa6;
+  --h-accent-hover:#154785;
+  --h-accent-ink:#ffffff;
+  --h-accent-soft:#eaf2fb;
+  --h-accent-ring:rgba(28,90,166,.22);
+  --h-ok:#15803d;
+  --h-ok-ink:#ffffff;
+  --h-ok-soft:#dcfce7;
+  --h-ok-line:#86efac;
+  --h-progress-grad:linear-gradient(90deg,#1c5aa6 0%,#2563eb 65%,#16a34a 100%);
+  --h-code-bg:#0f172a;
+  --h-code-bar:#1e293b;
+  --h-code-ink:#e2e8f0;
+  --h-shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --h-shadow-md:0 10px 30px -12px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.04);
+  --h-shadow-lg:0 22px 50px -20px rgba(28,90,166,.22),0 6px 18px -6px rgba(15,23,42,.08);
+  --h-radius-sm:10px;
+  --h-radius-md:16px;
+  --h-radius-lg:22px;
+  --h-font-body:Battambang,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --h-font-display:Moul,Battambang,"Segoe UI",system-ui,sans-serif;
+  --h-font-mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;
+}
+
+@media(prefers-color-scheme:dark){
+  html:not([data-theme="light"]){
+    --h-bg:#0b1120;
+    --h-surface:#111a2e;
+    --h-surface-2:#17223a;
+    --h-surface-glass:rgba(11,17,32,.84);
+    --h-ink:#f1f5f9;
+    --h-ink-2:#cbd5e1;
+    --h-muted:#94a3b8;
+    --h-line:#1e293b;
+    --h-line-strong:#334155;
+    --h-accent:#60a5fa;
+    --h-accent-hover:#93c5fd;
+    --h-accent-ink:#081226;
+    --h-accent-soft:rgba(96,165,250,.14);
+    --h-accent-ring:rgba(96,165,250,.32);
+    --h-ok:#4ade80;
+    --h-ok-ink:#052e16;
+    --h-ok-soft:rgba(74,222,128,.14);
+    --h-ok-line:rgba(74,222,128,.35);
+    --h-progress-grad:linear-gradient(90deg,#3b82f6 0%,#60a5fa 65%,#4ade80 100%);
+    --h-code-bg:#070c17;
+    --h-code-bar:#111a2e;
+    --h-code-ink:#e2e8f0;
+    --h-shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    --h-shadow-md:0 14px 34px -14px rgba(0,0,0,.55);
+    --h-shadow-lg:0 24px 55px -18px rgba(0,0,0,.7);
+  }
+}
+
+html[data-theme="dark"]{
+  --h-bg:#0b1120;
+  --h-surface:#111a2e;
+  --h-surface-2:#17223a;
+  --h-surface-glass:rgba(11,17,32,.84);
+  --h-ink:#f1f5f9;
+  --h-ink-2:#cbd5e1;
+  --h-muted:#94a3b8;
+  --h-line:#1e293b;
+  --h-line-strong:#334155;
+  --h-accent:#60a5fa;
+  --h-accent-hover:#93c5fd;
+  --h-accent-ink:#081226;
+  --h-accent-soft:rgba(96,165,250,.14);
+  --h-accent-ring:rgba(96,165,250,.32);
+  --h-ok:#4ade80;
+  --h-ok-ink:#052e16;
+  --h-ok-soft:rgba(74,222,128,.14);
+  --h-ok-line:rgba(74,222,128,.35);
+  --h-progress-grad:linear-gradient(90deg,#3b82f6 0%,#60a5fa 65%,#4ade80 100%);
+  --h-code-bg:#070c17;
+  --h-code-bar:#111a2e;
+  --h-code-ink:#e2e8f0;
+  --h-shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --h-shadow-md:0 14px 34px -14px rgba(0,0,0,.55);
+  --h-shadow-lg:0 24px 55px -18px rgba(0,0,0,.7);
+}
+
+html[data-theme="light"]{
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+}
+
+/* ===== Base Overrides for Homepage ===== */
+html{scroll-padding-top:5rem}
+body.home{
+  background:var(--h-bg);
+  color:var(--h-ink);
+  font-family:var(--h-font-body);
+  font-size:1rem;
+  line-height:1.85;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+body.home a{color:var(--h-accent)}
+body.home a:focus-visible,
+body.home button:focus-visible,
+body.home input:focus-visible{
+  outline:2px solid var(--h-accent);
+  outline-offset:2px;
+}
+
+/* Skip link */
+body.home .skip{
+  position:fixed;
+  left:-9999px;
+  top:.75rem;
+  z-index:100;
+  background:var(--h-accent);
+  color:var(--h-accent-ink);
+  padding:.55rem 1rem;
+  border-radius:var(--h-radius-sm);
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:var(--h-shadow-md);
+}
+body.home .skip:focus{left:.75rem}
+
+.container{
+  width:100%;
+  max-width:74rem;
+  margin:0 auto;
+  padding:0 clamp(1rem,3.5vw,2.25rem);
+}
+
+/* ===== Sticky Navigation Header ===== */
+body.home header.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:block;
+  padding:0;
+  background:var(--h-surface-glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--h-line);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  min-height:4.1rem;
+}
+body.home header.site-header .brand-link{
+  display:inline-flex;
+  align-items:center;
+  gap:.7rem;
+  text-decoration:none;
+  color:var(--h-ink);
+  font-weight:700;
+  font-size:1.02rem;
+  margin-right:0;
+  white-space:nowrap;
+}
+.brand-mark{
+  width:2.15rem;
+  height:2.15rem;
+  border-radius:9px;
+  background:linear-gradient(135deg,#1c5aa6 0%,#2563eb 100%);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  box-shadow:0 4px 12px rgba(28,90,166,.28);
+}
+.brand-meta{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.brand-tag{
+  font-family:var(--h-font-mono);
+  font-size:.72rem;
+  font-weight:600;
+  padding:.1rem .45rem;
+  border-radius:999px;
+  background:var(--h-accent-soft);
+  color:var(--h-accent);
+  border:1px solid var(--h-accent-ring);
+}
+.site-nav{
+  display:flex;
+  align-items:center;
+  gap:.25rem;
+}
+.site-nav a{
+  text-decoration:none;
+  color:var(--h-ink-2);
+  font-size:.94rem;
+  font-weight:700;
+  padding:.35rem .75rem;
+  border-radius:8px;
+  transition:background .15s ease,color .15s ease;
+}
+.site-nav a:hover{
+  background:var(--h-surface-2);
+  color:var(--h-ink);
+}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.hdr-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  font:700 .88rem/1.4 var(--h-font-body);
+  padding:.42rem .8rem;
+  border-radius:9px;
+  border:1px solid var(--h-line-strong);
+  background:var(--h-surface);
+  color:var(--h-ink-2);
+  text-decoration:none;
+  cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,color .15s ease,transform .15s ease;
+}
+.hdr-btn:hover{
+  border-color:var(--h-accent);
+  color:var(--h-accent);
+  background:var(--h-accent-soft);
+}
+.theme-toggle{
+  width:2.35rem;
+  height:2.35rem;
+  padding:0;
+  justify-content:center;
+}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}
+  html:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}
+}
+
+/* ===== Main Container Override ===== */
+body.home main{
+  max-width:none;
+  width:100%;
+  margin:0;
+  padding:0 0 5rem;
+  flex:1;
+}
+
+/* ===== Hero Section ===== */
+.hero-wrap{
+  position:relative;
+  overflow:clip;
+  border-bottom:1px solid var(--h-line);
+  background:
+    radial-gradient(ellipse 75% 65% at 80% -10%, rgba(28,90,166,.13), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 5% 10%, rgba(37,99,235,.07), transparent 60%),
+    var(--h-surface);
+}
+html[data-theme="dark"] .hero-wrap{
+  background:
+    radial-gradient(ellipse 75% 65% at 80% -10%, rgba(96,165,250,.15), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 5% 10%, rgba(37,99,235,.1), transparent 60%),
+    var(--h-surface);
+}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .hero-wrap{
+    background:
+      radial-gradient(ellipse 75% 65% at 80% -10%, rgba(96,165,250,.15), transparent 65%),
+      radial-gradient(ellipse 50% 50% at 5% 10%, rgba(37,99,235,.1), transparent 60%),
+      var(--h-surface);
+  }
+}
+.hero-grid-bg{
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(var(--h-line-strong) 1px,transparent 1px);
+  background-size:24px 24px;
+  opacity:.32;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 90%);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 90%);
+  pointer-events:none;
+}
+.hero{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.92fr);
+  gap:clamp(2rem,4vw,3.5rem);
+  align-items:center;
+  padding:clamp(2.4rem,5vw,4.2rem) 0 clamp(2.4rem,4.5vw,3.8rem);
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--h-accent);
+  background:var(--h-accent-soft);
+  border:1px solid var(--h-accent-ring);
+  padding:.25rem .85rem;
+  border-radius:999px;
+  margin-bottom:1.1rem;
+}
+.eyebrow-dot{
+  width:.48rem;
+  height:.48rem;
+  border-radius:50%;
+  background:var(--h-accent);
+}
+body.home h1.hero-title{
+  font-family:var(--h-font-display);
+  font-weight:400;
+  font-size:clamp(1.65rem,3.6vw,2.55rem);
+  line-height:1.78;
+  color:var(--h-ink);
+  margin:0 0 .9rem;
+  text-wrap:balance;
+}
+.hero-title .accent-text{
+  color:var(--h-accent);
+}
+body.home p.hero-lead{
+  font-size:1.08rem;
+  line-height:1.95;
+  color:var(--h-muted);
+  max-width:38rem;
+  margin:0 0 1.65rem;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  margin-bottom:2rem;
+}
+.cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  font:700 .98rem/1.5 var(--h-font-body);
+  padding:.68rem 1.35rem;
+  border-radius:12px;
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease,color .16s ease;
+}
+.cta:active{transform:translateY(0)}
+.cta-primary{
+  background:var(--h-accent);
+  color:var(--h-accent-ink) !important;
+  box-shadow:0 8px 20px -8px rgba(28,90,166,.65);
+}
+.cta-primary:hover{
+  background:var(--h-accent-hover);
+  transform:translateY(-1px);
+  box-shadow:0 12px 26px -8px rgba(28,90,166,.72);
+}
+.cta-secondary{
+  background:var(--h-surface);
+  color:var(--h-ink) !important;
+  border-color:var(--h-line-strong);
+  box-shadow:var(--h-shadow-sm);
+}
+.cta-secondary:hover{
+  border-color:var(--h-accent);
+  color:var(--h-accent) !important;
+  background:var(--h-accent-soft);
+  transform:translateY(-1px);
+}
+
+/* Course Stats */
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.75rem;
+  padding-top:1.4rem;
+  border-top:1px solid var(--h-line);
+}
+.stat-item{
+  display:flex;
+  flex-direction:column;
+  gap:.1rem;
+}
+.stat-num{
+  font-family:var(--h-font-display);
+  font-size:1.35rem;
+  line-height:1.5;
+  color:var(--h-ink);
+}
+.stat-label{
+  font-size:.84rem;
+  color:var(--h-muted);
+  line-height:1.5;
+}
+
+/* ===== Hero Right Card: Code Preview + Progress Tracker ===== */
+.hero-panel{
+  background:var(--h-surface);
+  border:1px solid var(--h-line);
+  border-radius:var(--h-radius-lg);
+  box-shadow:var(--h-shadow-lg);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.code-window{
+  background:var(--h-code-bg);
+  color:var(--h-code-ink);
+  border-bottom:1px solid var(--h-line);
+}
+.code-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.62rem 1rem;
+  background:var(--h-code-bar);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.code-dots{
+  display:flex;
+  gap:.38rem;
+}
+.code-dots span{
+  width:.62rem;
+  height:.62rem;
+  border-radius:50%;
+}
+.code-dots span:nth-child(1){background:#f87171}
+.code-dots span:nth-child(2){background:#fbbf24}
+.code-dots span:nth-child(3){background:#4ade80}
+.code-filename{
+  font-family:var(--h-font-mono);
+  font-size:.78rem;
+  color:#94a3b8;
+}
+.code-body{
+  margin:0;
+  padding:1.05rem 1.2rem;
+  font-family:var(--h-font-mono);
+  font-size:.83rem;
+  line-height:1.72;
+  overflow-x:auto;
+  color:#e2e8f0;
+}
+.code-body .c-kw{color:#93c5fd;font-weight:600}
+.code-body .c-var{color:#f0abfc}
+.code-body .c-fn{color:#67e8f9}
+.code-body .c-str{color:#86efac}
+.code-body .c-com{color:#94a3b8;font-style:italic}
+.code-body .c-type{color:#fcd34d}
+
+.progress-card{
+  padding:1.25rem 1.35rem 1.35rem;
+  display:flex;
+  flex-direction:column;
+  gap:.85rem;
+}
+.progress-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+}
+.progress-title{
+  font-weight:700;
+  font-size:.98rem;
+  color:var(--h-ink);
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+}
+.progress-count{
+  font-family:var(--h-font-mono);
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--h-accent);
+  background:var(--h-accent-soft);
+  padding:.15rem .6rem;
+  border-radius:999px;
+}
+.progress-track{
+  width:100%;
+  height:.62rem;
+  background:var(--h-surface-2);
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid var(--h-line);
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:var(--h-progress-grad);
+  transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+.progress-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  font-size:.86rem;
+  color:var(--h-muted);
+}
+.progress-reset{
+  font:700 .8rem/1.4 var(--h-font-body);
+  color:var(--h-muted);
+  background:none;
+  border:0;
+  padding:.15rem .35rem;
+  border-radius:6px;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.progress-reset:hover{color:var(--h-ink)}
+.progress-reset[hidden]{display:none}
+
+/* ===== Tech Stack Strip ===== */
+.stack-strip{
+  border-bottom:1px solid var(--h-line);
+  background:var(--h-bg);
+}
+.stack-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.75rem 1.25rem;
+  padding:.95rem 0;
+}
+.stack-label{
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--h-muted);
+  white-space:nowrap;
+}
+.stack-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.stack-list li{
+  margin:0;
+  font-family:var(--h-font-mono);
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--h-ink-2);
+  background:var(--h-surface);
+  border:1px solid var(--h-line);
+  padding:.22rem .68rem;
+  border-radius:8px;
+}
+
+/* ===== Curriculum Section ===== */
+.curriculum{
+  padding-top:clamp(2.2rem,4vw,3.4rem);
+}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-bottom:1.4rem;
+}
+body.home h2.section-title{
+  font-family:var(--h-font-display);
+  font-weight:400;
+  font-size:clamp(1.25rem,2.4vw,1.6rem);
+  line-height:1.75;
+  color:var(--h-ink);
+  margin:0;
+}
+.section-sub{
+  margin:.25rem 0 0;
+  color:var(--h-muted);
+  font-size:.96rem;
+}
+
+/* Filter & Search Toolbar */
+.toolbar{
+  background:var(--h-surface);
+  border:1px solid var(--h-line);
+  border-radius:var(--h-radius-md);
+  padding:1rem;
+  box-shadow:var(--h-shadow-sm);
+  margin-bottom:1.75rem;
+  display:flex;
+  flex-direction:column;
+  gap:.9rem;
+}
+.toolbar-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.85rem;
+}
+.search-box{
+  position:relative;
+  flex:1 1 18rem;
+  min-width:0;
+}
+.search-icon{
+  position:absolute;
+  left:.9rem;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--h-muted);
+  pointer-events:none;
+}
+.search-input{
+  width:100%;
+  font:400 .95rem/1.6 var(--h-font-body);
+  padding:.55rem 3.2rem .55rem 2.6rem;
+  border-radius:11px;
+  border:1px solid var(--h-line-strong);
+  background:var(--h-bg);
+  color:var(--h-ink);
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration{
+  -webkit-appearance:none;
+  appearance:none;
+}
+.search-input::placeholder{color:var(--h-muted)}
+.search-input:focus{
+  border-color:var(--h-accent);
+  background:var(--h-surface);
+  box-shadow:0 0 0 3px var(--h-accent-ring);
+  outline:none;
+}
+.search-kbd{
+  position:absolute;
+  right:.7rem;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:var(--h-font-mono);
+  font-size:.75rem;
+  color:var(--h-muted);
+  background:var(--h-surface);
+  border:1px solid var(--h-line-strong);
+  border-radius:6px;
+  padding:.08rem .42rem;
+  pointer-events:none;
+}
+.search-clear{
+  position:absolute;
+  right:.55rem;
+  top:50%;
+  transform:translateY(-50%);
+  width:1.75rem;
+  height:1.75rem;
+  border-radius:7px;
+  border:0;
+  background:var(--h-surface-2);
+  color:var(--h-ink-2);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.search-clear:hover{background:var(--h-line-strong)}
+.search-clear[hidden]{display:none}
+
+.filter-pills{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.4rem;
+}
+.filter-pill{
+  font:700 .86rem/1.4 var(--h-font-body);
+  padding:.42rem .85rem;
+  border-radius:999px;
+  border:1px solid var(--h-line-strong);
+  background:var(--h-bg);
+  color:var(--h-ink-2);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  transition:all .15s ease;
+}
+.filter-pill:hover{
+  border-color:var(--h-accent);
+  color:var(--h-accent);
+}
+.filter-pill[aria-pressed="true"]{
+  background:var(--h-accent);
+  border-color:var(--h-accent);
+  color:var(--h-accent-ink);
+}
+.pill-badge{
+  font-family:var(--h-font-mono);
+  font-size:.76rem;
+  opacity:.85;
+}
+
+.module-jumps{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.45rem;
+  padding-top:.75rem;
+  border-top:1px solid var(--h-line);
+}
+.jump-label{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--h-muted);
+  margin-right:.2rem;
+}
+.jump-chip{
+  font-size:.84rem;
+  font-weight:700;
+  text-decoration:none;
+  color:var(--h-ink-2);
+  background:var(--h-surface-2);
+  padding:.22rem .72rem;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.jump-chip:hover{
+  border-color:var(--h-accent-ring);
+  background:var(--h-accent-soft);
+  color:var(--h-accent);
+}
+
+/* ===== Module Sections & Lesson Cards ===== */
+.modules-stack{
+  display:flex;
+  flex-direction:column;
+  gap:2.2rem;
+}
+.module{
+  scroll-margin-top:5.2rem;
+}
+.module[hidden]{display:none}
+.module-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.65rem 1rem;
+  margin-bottom:1rem;
+}
+.module-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  flex-wrap:wrap;
+}
+.module-num{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--h-accent);
+  background:var(--h-accent-soft);
+  border:1px solid var(--h-accent-ring);
+  padding:.18rem .65rem;
+  border-radius:999px;
+}
+body.home h3.module-title{
+  font-family:var(--h-font-display);
+  font-weight:400;
+  font-size:1.12rem;
+  line-height:1.7;
+  color:var(--h-ink);
+  margin:0;
+}
+.module-meta{
+  font-family:var(--h-font-mono);
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--h-muted);
+  background:var(--h-surface);
+  border:1px solid var(--h-line);
+  padding:.2rem .65rem;
+  border-radius:999px;
+}
+.module-meta.all-done{
+  color:var(--h-ok);
+  background:var(--h-ok-soft);
+  border-color:var(--h-ok-line);
+}
+
+.lesson-grid{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+}
+.lesson-card{
+  position:relative;
+  margin:0;
+  background:var(--h-surface);
+  border:1px solid var(--h-line);
+  border-radius:var(--h-radius-md);
+  padding:1.15rem 1.25rem 1.1rem;
+  box-shadow:var(--h-shadow-sm);
+  display:flex;
+  flex-direction:column;
+  gap:.55rem;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.lesson-card[hidden]{display:none}
+.lesson-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--h-accent);
+  box-shadow:var(--h-shadow-md);
+}
+.lesson-card:has(.lesson-link:focus-visible){
+  border-color:var(--h-accent);
+  box-shadow:0 0 0 3px var(--h-accent-ring);
+}
+.lesson-card.is-done{
+  border-color:var(--h-ok-line);
+  background:linear-gradient(180deg,var(--h-ok-soft) 0%,var(--h-surface) 38%);
+}
+.lesson-card.is-done:hover{
+  border-color:var(--h-ok);
+}
+.lesson-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+}
+.lesson-badge{
+  font-family:var(--h-font-mono);
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--h-accent);
+  background:var(--h-accent-soft);
+  padding:.14rem .55rem;
+  border-radius:7px;
+}
+.lesson-card.is-done .lesson-badge{
+  color:var(--h-ok);
+  background:var(--h-ok-soft);
+}
+.done-btn{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:.32rem;
+  font:700 .78rem/1.3 var(--h-font-body);
+  padding:.22rem .6rem;
+  border-radius:999px;
+  border:1px solid var(--h-line-strong);
+  background:var(--h-bg);
+  color:var(--h-muted);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.done-btn:hover{
+  border-color:var(--h-ok);
+  color:var(--h-ok);
+  background:var(--h-ok-soft);
+}
+.lesson-card.is-done .done-btn{
+  border-color:var(--h-ok);
+  background:var(--h-ok);
+  color:var(--h-ok-ink);
+}
+
+.lesson-link{
+  font-size:1.05rem;
+  font-weight:700;
+  line-height:1.7;
+  color:var(--h-ink) !important;
+  text-decoration:none;
+}
+.lesson-link::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:var(--h-radius-md);
+}
+.lesson-card:hover .lesson-link{color:var(--h-accent) !important}
+.lesson-desc{
+  font-size:.92rem;
+  line-height:1.75;
+  color:var(--h-muted);
+  margin:0;
+  flex:1;
+}
+.lesson-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  padding-top:.55rem;
+  margin-top:.15rem;
+  border-top:1px solid var(--h-line);
+}
+.lesson-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+}
+.tag{
+  font-family:var(--h-font-mono);
+  font-size:.72rem;
+  font-weight:600;
+  color:var(--h-muted);
+  background:var(--h-surface-2);
+  padding:.1rem .48rem;
+  border-radius:6px;
+}
+.lesson-arrow{
+  color:var(--h-muted);
+  display:inline-flex;
+  align-items:center;
+  transition:transform .16s ease,color .16s ease;
+  flex-shrink:0;
+}
+.lesson-card:hover .lesson-arrow{
+  color:var(--h-accent);
+  transform:translateX(3px);
+}
+
+/* Empty Search State */
+.empty-state{
+  text-align:center;
+  background:var(--h-surface);
+  border:1px dashed var(--h-line-strong);
+  border-radius:var(--h-radius-md);
+  padding:2.5rem 1.5rem;
+}
+.empty-state[hidden]{display:none}
+.empty-state p{
+  color:var(--h-muted);
+  margin:.4rem 0 1.2rem;
+}
+
+/* ===== Resources & Downloads Section ===== */
+.resources{
+  margin-top:clamp(3rem,5vw,4.5rem);
+  padding-top:2.5rem;
+  border-top:1px solid var(--h-line);
+  scroll-margin-top:5rem;
+}
+.resources-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1rem;
+  margin-top:1.25rem;
+}
+.resource-card{
+  background:var(--h-surface);
+  border:1px solid var(--h-line);
+  border-radius:var(--h-radius-md);
+  padding:1.35rem;
+  text-decoration:none;
+  color:var(--h-ink) !important;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  box-shadow:var(--h-shadow-sm);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.resource-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--h-accent);
+  box-shadow:var(--h-shadow-md);
+}
+.resource-icon{
+  width:2.55rem;
+  height:2.55rem;
+  border-radius:11px;
+  background:var(--h-accent-soft);
+  color:var(--h-accent);
+  display:grid;
+  place-items:center;
+}
+.resource-title{
+  font-weight:700;
+  font-size:1.04rem;
+  color:var(--h-ink);
+}
+.resource-desc{
+  font-size:.9rem;
+  color:var(--h-muted);
+  line-height:1.75;
+  flex:1;
+}
+.resource-cta{
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--h-accent);
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  margin-top:.25rem;
+}
+
+/* ===== Footer ===== */
+.site-footer{
+  margin-top:auto;
+  border-top:1px solid var(--h-line);
+  background:var(--h-surface);
+  padding:1.8rem 0;
+  font-size:.9rem;
+  color:var(--h-muted);
+}
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.1rem;
+}
+.footer-links a{
+  color:var(--h-muted);
+  text-decoration:none;
+  font-weight:700;
+}
+.footer-links a:hover{color:var(--h-accent)}
+
+/* ===== Responsive Breakpoints ===== */
+@media(max-width:64rem){
+  .hero{grid-template-columns:1fr}
+  .resources-grid{grid-template-columns:1fr}
+}
+@media(max-width:48rem){
+  .site-nav{display:none}
+  .hdr-label-hide{display:none}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .lesson-grid{grid-template-columns:1fr}
+  .search-kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+@media print{
+  body.home header.site-header,.toolbar,.done-btn,.hero-actions,.site-footer{display:none !important}
+  .hero-wrap{border:0;background:none}
+  .hero{grid-template-columns:1fr;padding:0 0 1.5rem}
+  .code-window{display:none}
+  .lesson-card,.resource-card{break-inside:avoid;box-shadow:none}
+}
+</style>
 </head>
 <body class="home">
 <a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
-<header><a class="brand" href="index.html">PHP និង MySQL</a><a class="hide" href="syllabus.html">មាតិកា</a><a class="hide" href="downloads/php-mysql-course.docx" download>Word</a><a href="downloads/php-mysql-course.pdf">PDF</a></header>
-<div class=""><main id="main">
-<h1>ការសរសេរកម្មវិធីវេប<br>ដោយ PHP និង MySQL</h1><p class="lead">វគ្គសិក្សាថ្នាក់បរិញ្ញាបត្រជាភាសាខ្មែរ មាន ១៥ មេរៀន ពីកម្មវិធីដំបូងរហូតដល់កម្មវិធី MVC ដែលមានការចូលគណនី និងតេស្តស្វ័យប្រវត្តិ។</p><div class="acts"><a class="btn main" href="lessons/lesson-01.html">ចាប់ផ្តើមមេរៀនទី ១</a><a class="btn" href="syllabus.html">មាតិកាមុខវិជ្ជា</a><a class="btn" href="downloads/php-mysql-course.pdf">អានជា PDF</a><a class="btn" href="downloads/php-mysql-course.docx" download>ទាញយក Word</a></div><section class="group"><h2>មូលដ្ឋាន PHP</h2><ol><li><a data-lesson="1" href="lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a><span>ដំឡើងឧបករណ៍ អថេរ ថេរ និងប្រមាណវិធី</span></li><li><a data-lesson="2" href="lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a><span>ប្រភេទទិន្នន័យ ការប្រៀបធៀប និងអក្សរខ្មែរក្នុង UTF-8</span></li><li><a data-lesson="3" href="lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a><span>if, match, for, while និងតារាង HTML</span></li><li><a data-lesson="4" href="lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a><span>អនុគមន៍ អារេ និង callback</span></li></ol></section><section class="group"><h2>កម្មវិធីវេប</h2><ol><li><a data-lesson="5" href="lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a><span>GET, POST, ការពិនិត្យទិន្នន័យ និង PRG</span></li><li><a data-lesson="6" href="lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a><span>អាន សរសេរឯកសារ និងទទួលរូបភាពដោយសុវត្ថិភាព</span></li><li><a data-lesson="7" href="lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a><span>កន្ត្រកទំនិញ និង front controller</span></li><li><a data-lesson="8" href="lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a><span>សំណួរត្រៀមប្រឡង និងការងារក្រុមលើ GitHub</span></li></ol></section><section class="group"><h2>ការសរសេរកម្មវិធីបែបវត្ថុ</h2><ol><li><a data-lesson="9" href="lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a><span>ថ្នាក់ វត្ថុ encapsulation និងការបន្តពូជ</span></li><li><a data-lesson="10" href="lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a><span>កិច្ចសន្យា enum ការគ្រប់គ្រងកំហុស និង PSR-4</span></li></ol></section><section class="group"><h2>ទិន្នន័យ និងសុវត្ថិភាព</h2><ol><li><a data-lesson="11" href="lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a><span>ដ្យាក្រាម ER, 3NF, JOIN និង GROUP BY</span></li><li><a data-lesson="12" href="lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a><span>Prepared statement, repository និង transaction</span></li><li><a data-lesson="13" href="lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a><span>ពាក្យសម្ងាត់ តួនាទី XSS និង CSRF</span></li></ol></section><section class="group"><h2>គុណភាព និងគម្រោង</h2><ol><li><a data-lesson="14" href="lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a><span>Twig, dependency injection និង PHPUnit</span></li><li><a data-lesson="15" href="lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a><span>README បទបង្ហាញ និងប្រឡងសាកល្បង</span></li></ol></section>
-</main></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="13.5" y1="4.5" x2="10.5" y2="19.5"/></svg>
+      </span>
+      <span class="brand-meta">
+        <span>PHP និង MySQL</span>
+        <span class="brand-tag">១៥ មេរៀន</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="ការរុករកចម្បង">
+      <a href="#curriculum">មេរៀនទាំងអស់</a>
+      <a href="syllabus.html">មាតិកាមុខវិជ្ជា</a>
+      <a href="#resources">ឯកសារទាញយក</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="hdr-btn hdr-label-hide" href="downloads/php-mysql-course.docx" download>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Word</span>
+      </a>
+      <a class="hdr-btn" href="downloads/php-mysql-course.pdf">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>PDF</span>
+      </a>
+      <button id="themeToggle" class="hdr-btn theme-toggle" type="button" aria-label="ប្តូរពណ៌ផ្ទៃ (ភ្លឺ ឬ ងងឹត)" title="ប្តូរពណ៌ផ្ទៃ">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== Hero Section ===== -->
+  <section class="hero-wrap">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>វគ្គសិក្សាថ្នាក់បរិញ្ញាបត្រ · ភាសាខ្មែរ</span>
+        </div>
+
+        <h1 class="hero-title">
+          ការសរសេរកម្មវិធីវេប<br>ដោយ <span class="accent-text">PHP និង MySQL</span>
+        </h1>
+
+        <p class="hero-lead">
+          វគ្គសិក្សាថ្នាក់បរិញ្ញាបត្រជាភាសាខ្មែរ មាន ១៥ មេរៀន ពីកម្មវិធីដំបូងរហូតដល់កម្មវិធី MVC ដែលមានការចូលគណនី និងតេស្តស្វ័យប្រវត្តិ។
+        </p>
+
+        <div class="hero-actions">
+          <a id="primaryCta" class="cta cta-primary" href="lessons/lesson-01.html">
+            <span id="primaryCtaText">ចាប់ផ្តើមមេរៀនទី ១</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="cta cta-secondary" href="syllabus.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>មាតិកាមុខវិជ្ជា</span>
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="ព័ត៌មានសង្ខេបនៃវគ្គសិក្សា">
+          <div class="stat-item">
+            <span class="stat-num">១៥</span>
+            <span class="stat-label">មេរៀនពេញលេញ</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">៦០</span>
+            <span class="stat-label">ម៉ោង (ទ្រឹស្តី + អនុវត្ត)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">៣</span>
+            <span class="stat-label">ក្រេឌីតសិក្សា</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">៥</span>
+            <span class="stat-label">ជំពូកសិក្សា</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Visual & Progress Card -->
+      <aside class="hero-panel" aria-label="ឧទាហរណ៍កូដ និងវឌ្ឍនភាពសិក្សា">
+        <div class="code-window" aria-hidden="true">
+          <div class="code-bar">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-filename">src/ProductRepository.php</span>
+          </div>
+          <pre class="code-body"><code><span class="c-kw">&lt;?php</span>
+<span class="c-kw">declare</span>(strict_types=1);
+
+<span class="c-kw">final class</span> <span class="c-type">ProductRepository</span> {
+    <span class="c-kw">public function</span> <span class="c-fn">__construct</span>(<span class="c-kw">private</span> <span class="c-type">PDO</span> <span class="c-var">$pdo</span>) {}
+
+    <span class="c-kw">public function</span> <span class="c-fn">findById</span>(<span class="c-type">int</span> <span class="c-var">$id</span>): ?<span class="c-type">array</span> {
+        <span class="c-var">$stmt</span> = <span class="c-var">$this</span>-&gt;pdo-&gt;<span class="c-fn">prepare</span>(
+            <span class="c-str">'SELECT id, name, price FROM products WHERE id = ?'</span>
+        );
+        <span class="c-var">$stmt</span>-&gt;<span class="c-fn">execute</span>([<span class="c-var">$id</span>]);
+        <span class="c-kw">return</span> <span class="c-var">$stmt</span>-&gt;<span class="c-fn">fetch</span>() ?: <span class="c-kw">null</span>;
+    }
+}</code></pre>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span class="progress-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>វឌ្ឍនភាពសិក្សារបស់អ្នក</span>
+            </span>
+            <span id="progressCount" class="progress-count">0 / 15</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-label="វឌ្ឍនភាពមេរៀន" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div class="progress-footer">
+            <span id="progressNote">ចាប់ផ្តើមពីមេរៀនទី ១ ឬសម្គាល់មេរៀនដែលអ្នកបានរៀនរួច</span>
+            <button id="resetProgress" class="progress-reset" type="button" hidden>កំណត់ឡើងវិញ</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Tech Stack Strip ===== -->
+  <div class="stack-strip" aria-label="ឧបករណ៍ និងបច្ចេកវិទ្យាប្រើក្នុងវគ្គសិក្សា">
+    <div class="container stack-inner">
+      <span class="stack-label">ឧបករណ៍ និងបច្ចេកវិទ្យា៖</span>
+      <ul class="stack-list">
+        <li>PHP 8.4+</li>
+        <li>MySQL 8</li>
+        <li>PDO &amp; SQL</li>
+        <li>Composer &amp; PSR-4</li>
+        <li>Twig MVC</li>
+        <li>PHPUnit</li>
+        <li>Git &amp; GitHub</li>
+        <li>VS Code</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== Curriculum Section ===== -->
+  <section id="curriculum" class="container curriculum" aria-labelledby="curriculumHeading">
+    <div class="section-head">
+      <div>
+        <h2 id="curriculumHeading" class="section-title">ផែនទីមេរៀនទាំង ១៥</h2>
+        <p class="section-sub">រៀនតាមលំដាប់ពីមូលដ្ឋានគ្រឹះរហូតដល់ការសាងសង់គម្រោងវេបពេញលេញ ហើយសម្គាល់មេរៀនដែលអ្នកបានបញ្ចប់។</p>
+      </div>
+    </div>
+
+    <!-- Search, Filter & Quick Jump Toolbar -->
+    <div class="toolbar" role="region" aria-label="ស្វែងរក និងច្រោះមេរៀន">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="lessonSearch" class="search-input" type="search" placeholder="ស្វែងរកមេរៀន ឬពាក្យគន្លឹះ (ឧ. PDO, OOP, SQL, Git)..." aria-label="ស្វែងរកមេរៀន" autocomplete="off">
+          <kbd id="searchKbd" class="search-kbd" aria-hidden="true">/</kbd>
+          <button id="searchClear" class="search-clear" type="button" aria-label="សម្អាតពាក្យស្វែងរក" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="ច្រោះតាមស្ថានភាពសិក្សា">
+          <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">
+            <span>ទាំងអស់</span>
+            <span class="pill-badge" data-count="all">15</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="todo" aria-pressed="false">
+            <span>មិនទាន់រៀន</span>
+            <span class="pill-badge" data-count="todo">15</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="done" aria-pressed="false">
+            <span>បានរៀនចប់</span>
+            <span class="pill-badge" data-count="done">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="module-jumps" aria-label="ទៅកាន់ជំពូកសិក្សា">
+        <span class="jump-label">ជំពូក៖</span>
+        <a class="jump-chip" href="#mod-1">១. មូលដ្ឋាន PHP</a>
+        <a class="jump-chip" href="#mod-2">២. កម្មវិធីវេប</a>
+        <a class="jump-chip" href="#mod-3">៣. OOP</a>
+        <a class="jump-chip" href="#mod-4">៤. ទិន្នន័យ និងសុវត្ថិភាព</a>
+        <a class="jump-chip" href="#mod-5">៥. គុណភាព និងគម្រោង</a>
+      </div>
+    </div>
+
+    <div class="modules-stack">
+      <!-- Module 1 -->
+      <section id="mod-1" class="module" data-module="1" aria-labelledby="mod-1-title">
+        <div class="module-head">
+          <div class="module-title-wrap">
+            <span class="module-num">ជំពូកទី ១</span>
+            <h3 id="mod-1-title" class="module-title">មូលដ្ឋាន PHP</h3>
+          </div>
+          <span class="module-meta" data-module-progress="1">0 / 4 បានចប់</span>
+        </div>
+        <ol class="lesson-grid">
+          <li class="lesson-card" data-lesson-card="1" data-keywords="php setup environment variables constants operators មេរៀនទី 1 ១">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០១</span>
+              <button class="done-btn" type="button" data-toggle-lesson="1" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="1" href="lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a>
+            <p class="lesson-desc">ដំឡើងឧបករណ៍ អថេរ ថេរ និងប្រមាណវិធី</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">PHP 8.4</span>
+                <span class="tag">Variables</span>
+                <span class="tag">Operators</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="2" data-keywords="types strings comparison utf-8 khmer mbstring មេរៀនទី 2 ២">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០២</span>
+              <button class="done-btn" type="button" data-toggle-lesson="2" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ២ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="2" href="lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a>
+            <p class="lesson-desc">ប្រភេទទិន្នន័យ ការប្រៀបធៀប និងអក្សរខ្មែរក្នុង UTF-8</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Data Types</span>
+                <span class="tag">Strings</span>
+                <span class="tag">UTF-8</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="3" data-keywords="conditions loops if match for while html table មេរៀនទី 3 ៣">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៣</span>
+              <button class="done-btn" type="button" data-toggle-lesson="3" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៣ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="3" href="lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a>
+            <p class="lesson-desc">if, match, for, while និងតារាង HTML</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">if / match</span>
+                <span class="tag">Loops</span>
+                <span class="tag">HTML Table</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="4" data-keywords="functions arrays callback arrow closure មេរៀនទី 4 ៤">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៤</span>
+              <button class="done-btn" type="button" data-toggle-lesson="4" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៤ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="4" href="lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a>
+            <p class="lesson-desc">អនុគមន៍ អារេ និង callback</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Functions</span>
+                <span class="tag">Arrays</span>
+                <span class="tag">Callbacks</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Module 2 -->
+      <section id="mod-2" class="module" data-module="2" aria-labelledby="mod-2-title">
+        <div class="module-head">
+          <div class="module-title-wrap">
+            <span class="module-num">ជំពូកទី ២</span>
+            <h3 id="mod-2-title" class="module-title">កម្មវិធីវេប</h3>
+          </div>
+          <span class="module-meta" data-module-progress="2">0 / 4 បានចប់</span>
+        </div>
+        <ol class="lesson-grid">
+          <li class="lesson-card" data-lesson-card="5" data-keywords="http form get post validation prg មេរៀនទី 5 ៥">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៥</span>
+              <button class="done-btn" type="button" data-toggle-lesson="5" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៥ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="5" href="lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a>
+            <p class="lesson-desc">GET, POST, ការពិនិត្យទិន្នន័យ និង PRG</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">GET / POST</span>
+                <span class="tag">Validation</span>
+                <span class="tag">PRG</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="6" data-keywords="files json upload image security មេរៀនទី 6 ៦">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៦</span>
+              <button class="done-btn" type="button" data-toggle-lesson="6" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៦ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="6" href="lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a>
+            <p class="lesson-desc">អាន សរសេរឯកសារ និងទទួលរូបភាពដោយសុវត្ថិភាព</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">File I/O</span>
+                <span class="tag">JSON</span>
+                <span class="tag">Upload</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="7" data-keywords="cookie session cart front controller architecture មេរៀនទី 7 ៧">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៧</span>
+              <button class="done-btn" type="button" data-toggle-lesson="7" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៧ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="7" href="lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a>
+            <p class="lesson-desc">កន្ត្រកទំនិញ និង front controller</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Cookie</span>
+                <span class="tag">Session</span>
+                <span class="tag">Front Controller</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="8" data-keywords="midterm exam git github teamwork version control មេរៀនទី 8 ៨">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៨</span>
+              <button class="done-btn" type="button" data-toggle-lesson="8" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៨ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="8" href="lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a>
+            <p class="lesson-desc">សំណួរត្រៀមប្រឡង និងការងារក្រុមលើ GitHub</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Midterm</span>
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Module 3 -->
+      <section id="mod-3" class="module" data-module="3" aria-labelledby="mod-3-title">
+        <div class="module-head">
+          <div class="module-title-wrap">
+            <span class="module-num">ជំពូកទី ៣</span>
+            <h3 id="mod-3-title" class="module-title">ការសរសេរកម្មវិធីបែបវត្ថុ</h3>
+          </div>
+          <span class="module-meta" data-module-progress="3">0 / 2 បានចប់</span>
+        </div>
+        <ol class="lesson-grid">
+          <li class="lesson-card" data-lesson-card="9" data-keywords="oop class object encapsulation inheritance មេរៀនទី 9 ៩">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ០៩</span>
+              <button class="done-btn" type="button" data-toggle-lesson="9" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ៩ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="9" href="lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a>
+            <p class="lesson-desc">ថ្នាក់ វត្ថុ encapsulation និងការបន្តពូជ</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Class / Object</span>
+                <span class="tag">Encapsulation</span>
+                <span class="tag">Inheritance</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="10" data-keywords="oop interface trait exception enum composer psr-4 មេរៀនទី 10 ១០">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ១០</span>
+              <button class="done-btn" type="button" data-toggle-lesson="10" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១០ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="10" href="lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a>
+            <p class="lesson-desc">កិច្ចសន្យា enum ការគ្រប់គ្រងកំហុស និង PSR-4</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Interface / Enum</span>
+                <span class="tag">Exceptions</span>
+                <span class="tag">Composer</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Module 4 -->
+      <section id="mod-4" class="module" data-module="4" aria-labelledby="mod-4-title">
+        <div class="module-head">
+          <div class="module-title-wrap">
+            <span class="module-num">ជំពូកទី ៤</span>
+            <h3 id="mod-4-title" class="module-title">ទិន្នន័យ និងសុវត្ថិភាព</h3>
+          </div>
+          <span class="module-meta" data-module-progress="4">0 / 3 បានចប់</span>
+        </div>
+        <ol class="lesson-grid">
+          <li class="lesson-card" data-lesson-card="11" data-keywords="database mysql sql er diagram 3nf join group by មេរៀនទី 11 ១១">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ១១</span>
+              <button class="done-btn" type="button" data-toggle-lesson="11" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១១ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="11" href="lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a>
+            <p class="lesson-desc">ដ្យាក្រាម ER, 3NF, JOIN និង GROUP BY</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">ER / 3NF</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">JOIN / GROUP BY</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="12" data-keywords="pdo crud prepared statement repository transaction មេរៀនទី 12 ១២">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ១២</span>
+              <button class="done-btn" type="button" data-toggle-lesson="12" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១២ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="12" href="lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a>
+            <p class="lesson-desc">Prepared statement, repository និង transaction</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">PDO</span>
+                <span class="tag">CRUD</span>
+                <span class="tag">Transactions</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="13" data-keywords="auth authentication password role security xss csrf មេរៀនទី 13 ១៣">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ១៣</span>
+              <button class="done-btn" type="button" data-toggle-lesson="13" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១៣ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="13" href="lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a>
+            <p class="lesson-desc">ពាក្យសម្ងាត់ តួនាទី XSS និង CSRF</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Auth &amp; Roles</span>
+                <span class="tag">XSS</span>
+                <span class="tag">CSRF</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Module 5 -->
+      <section id="mod-5" class="module" data-module="5" aria-labelledby="mod-5-title">
+        <div class="module-head">
+          <div class="module-title-wrap">
+            <span class="module-num">ជំពូកទី ៥</span>
+            <h3 id="mod-5-title" class="module-title">គុណភាព និងគម្រោង</h3>
+          </div>
+          <span class="module-meta" data-module-progress="5">0 / 2 បានចប់</span>
+        </div>
+        <ol class="lesson-grid">
+          <li class="lesson-card" data-lesson-card="14" data-keywords="mvc design pattern twig dependency injection phpunit test មេរៀនទី 14 ១៤">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ១៤</span>
+              <button class="done-btn" type="button" data-toggle-lesson="14" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១៤ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="14" href="lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a>
+            <p class="lesson-desc">Twig, dependency injection និង PHPUnit</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">MVC</span>
+                <span class="tag">Twig / DI</span>
+                <span class="tag">PHPUnit</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+
+          <li class="lesson-card" data-lesson-card="15" data-keywords="project presentation readme review final exam មេរៀនទី 15 ១៥">
+            <div class="lesson-top">
+              <span class="lesson-badge">មេរៀន ១៥</span>
+              <button class="done-btn" type="button" data-toggle-lesson="15" aria-pressed="false" aria-label="សម្គាល់មេរៀនទី ១៥ ថារៀនចប់">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="done-btn-text">សម្គាល់ចប់</span>
+              </button>
+            </div>
+            <a class="lesson-link" data-lesson="15" href="lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a>
+            <p class="lesson-desc">README បទបង្ហាញ និងប្រឡងសាកល្បង</p>
+            <div class="lesson-foot">
+              <div class="lesson-tags">
+                <span class="tag">Capstone</span>
+                <span class="tag">README</span>
+                <span class="tag">Final Review</span>
+              </div>
+              <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" hidden role="status" aria-live="polite">
+      <strong>រកមិនឃើញមេរៀនដែលត្រូវនឹងការស្វែងរកទេ</strong>
+      <p>សូមសាកល្បងពាក្យគន្លឹះផ្សេង ឬបង្ហាញមេរៀនទាំងអស់ឡើងវិញ។</p>
+      <button id="clearFiltersBtn" class="cta cta-secondary" type="button">បង្ហាញមេរៀនទាំងអស់</button>
+    </div>
+  </section>
+
+  <!-- ===== Resources & Downloads Section ===== -->
+  <section id="resources" class="container resources" aria-labelledby="resourcesHeading">
+    <div class="section-head">
+      <div>
+        <h2 id="resourcesHeading" class="section-title">ឯកសារ និងធនធានសិក្សា</h2>
+        <p class="section-sub">អានមាតិកាមុខវិជ្ជាពេញលេញ ឬទាញយកសៀវភៅមេរៀនសម្រាប់សិក្សាក្រៅបណ្តាញ។</p>
+      </div>
+    </div>
+
+    <div class="resources-grid">
+      <a class="resource-card" href="syllabus.html">
+        <span class="resource-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <span class="resource-title">មាតិកាមុខវិជ្ជា (Syllabus)</span>
+        <span class="resource-desc">ព័ត៌មានលម្អិតពីលទ្ធផលសិក្សា កាលវិភាគ ១៥ សប្តាហ៍ គម្រោងចុងឆមាស និងលក្ខណៈវិនិច្ឆ័យវាយតម្លៃ។</span>
+        <span class="resource-cta">អានមាតិកាមុខវិជ្ជា →</span>
+      </a>
+
+      <a class="resource-card" href="downloads/php-mysql-course.pdf">
+        <span class="resource-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </span>
+        <span class="resource-title">សៀវភៅមេរៀនជា PDF</span>
+        <span class="resource-desc">រួមបញ្ចូលមេរៀនទាំង ១៥ លំហាត់ និងឧទាហរណ៍កូដ ងាយស្រួលអានលើទូរសព្ទ ថេប្លេត ឬបោះពុម្ព។</span>
+        <span class="resource-cta">បើកអានជា PDF →</span>
+      </a>
+
+      <a class="resource-card" href="downloads/php-mysql-course.docx" download>
+        <span class="resource-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </span>
+        <span class="resource-title">ឯកសារ Word (.docx)</span>
+        <span class="resource-desc">ទាញយកឯកសារដើមសម្រាប់សាស្ត្រាចារ្យ ឬនិស្សិតដែលចង់កែសម្រួល និងបន្ថែមកំណត់ត្រាផ្ទាល់ខ្លួន។</span>
+        <span class="resource-cta">ទាញយក Word →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>ការសរសេរកម្មវិធីវេប ដោយ PHP និង MySQL</strong> — វគ្គសិក្សាថ្នាក់បរិញ្ញាបត្រ ១៥ មេរៀន។
+    </div>
+    <div class="footer-links">
+      <a href="#main">ទៅលើវិញ ↑</a>
+      <a href="syllabus.html">មាតិកា</a>
+      <a href="downloads/php-mysql-course.pdf">PDF</a>
+      <a href="downloads/php-mysql-course.docx" download>Word</a>
+    </div>
+  </div>
+</footer>
+
 <script src="assets/app.js"></script>
+<script>
+(function(){
+  var DONE_KEY='php-course-done';
+  var THEME_KEY='php-course-theme';
+  var TOTAL=15;
+  var KH_DIGITS=['០','១','២','៣','៤','៥','៦','៧','៨','៩'];
+  function toKh(n){return String(n).replace(/\d/g,function(d){return KH_DIGITS[+d]})}
+
+  function readDone(){
+    try{return JSON.parse(localStorage.getItem(DONE_KEY)||'{}')||{}}catch(e){return {}}
+  }
+  function writeDone(obj){
+    try{localStorage.setItem(DONE_KEY,JSON.stringify(obj))}catch(e){}
+  }
+
+  var state={
+    done:readDone(),
+    filter:'all',
+    query:''
+  };
+
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.lesson-card'));
+  var modules=Array.prototype.slice.call(document.querySelectorAll('.module'));
+  var filterBtns=Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+  var searchInput=document.getElementById('lessonSearch');
+  var searchClear=document.getElementById('searchClear');
+  var searchKbd=document.getElementById('searchKbd');
+  var emptyState=document.getElementById('emptyState');
+  var clearFiltersBtn=document.getElementById('clearFiltersBtn');
+  var progressCount=document.getElementById('progressCount');
+  var progressFill=document.getElementById('progressFill');
+  var progressBar=document.getElementById('progressBar');
+  var progressNote=document.getElementById('progressNote');
+  var resetProgress=document.getElementById('resetProgress');
+  var primaryCta=document.getElementById('primaryCta');
+  var primaryCtaText=document.getElementById('primaryCtaText');
+  var themeToggle=document.getElementById('themeToggle');
+
+  function updateProgressUI(){
+    var completed=0;
+    var firstTodo=null;
+    for(var i=1;i<=TOTAL;i++){
+      if(state.done[String(i)]){
+        completed++;
+      }else if(firstTodo===null){
+        firstTodo=i;
+      }
+    }
+    var pct=Math.round((completed/TOTAL)*100);
+    progressCount.textContent=completed+' / '+TOTAL+' ('+pct+'%)';
+    progressFill.style.width=pct+'%';
+    progressBar.setAttribute('aria-valuenow',String(completed));
+    resetProgress.hidden=completed===0;
+
+    if(completed===0){
+      progressNote.textContent='ចាប់ផ្តើមពីមេរៀនទី ១ ឬសម្គាល់មេរៀនដែលអ្នកបានរៀនរួច';
+      primaryCta.href='lessons/lesson-01.html';
+      primaryCtaText.textContent='ចាប់ផ្តើមមេរៀនទី ១';
+    }else if(completed===TOTAL){
+      progressNote.textContent='អបអរសាទរ! អ្នកបានបញ្ចប់មេរៀនទាំង ១៥ ហើយ។';
+      primaryCta.href='lessons/lesson-15.html';
+      primaryCtaText.textContent='រំឭកមេរៀនទី ១៥';
+    }else{
+      var pad=firstTodo<10?'0'+firstTodo:String(firstTodo);
+      progressNote.textContent='មេរៀនបន្ទាប់ដែលគួររៀន៖ មេរៀនទី '+toKh(firstTodo);
+      primaryCta.href='lessons/lesson-'+pad+'.html';
+      primaryCtaText.textContent='បន្តមេរៀនទី '+toKh(firstTodo);
+    }
+
+    var countAll=document.querySelector('[data-count="all"]');
+    var countTodo=document.querySelector('[data-count="todo"]');
+    var countDone=document.querySelector('[data-count="done"]');
+    if(countAll)countAll.textContent=String(TOTAL);
+    if(countTodo)countTodo.textContent=String(TOTAL-completed);
+    if(countDone)countDone.textContent=String(completed);
+
+    cards.forEach(function(card){
+      var id=card.getAttribute('data-lesson-card');
+      var isDone=!!state.done[id];
+      card.classList.toggle('is-done',isDone);
+      var link=card.querySelector('[data-lesson]');
+      if(link)link.classList.toggle('done',isDone);
+      var btn=card.querySelector('[data-toggle-lesson]');
+      if(btn){
+        btn.setAttribute('aria-pressed',isDone?'true':'false');
+        var label=btn.querySelector('.done-btn-text');
+        if(label)label.textContent=isDone?'រៀនចប់':'សម្គាល់ចប់';
+      }
+    });
+
+    modules.forEach(function(mod){
+      var modCards=mod.querySelectorAll('.lesson-card');
+      var modDone=0;
+      modCards.forEach(function(c){
+        if(state.done[c.getAttribute('data-lesson-card')])modDone++;
+      });
+      var meta=mod.querySelector('[data-module-progress]');
+      if(meta){
+        meta.textContent=modDone+' / '+modCards.length+' បានចប់';
+        meta.classList.toggle('all-done',modDone===modCards.length);
+      }
+    });
+  }
+
+  function applyFilters(){
+    var q=state.query.trim().toLowerCase();
+    var visibleTotal=0;
+
+    modules.forEach(function(mod){
+      var modVisible=0;
+      mod.querySelectorAll('.lesson-card').forEach(function(card){
+        var id=card.getAttribute('data-lesson-card');
+        var isDone=!!state.done[id];
+        var matchStatus=
+          state.filter==='all'||
+          (state.filter==='done'&&isDone)||
+          (state.filter==='todo'&&!isDone);
+        var haystack=(card.textContent+' '+(card.getAttribute('data-keywords')||'')).toLowerCase();
+        var matchQuery=!q||haystack.indexOf(q)!==-1;
+        var show=matchStatus&&matchQuery;
+        card.hidden=!show;
+        if(show){modVisible++;visibleTotal++;}
+      });
+      mod.hidden=modVisible===0;
+    });
+
+    emptyState.hidden=visibleTotal>0;
+    searchClear.hidden=!q;
+    if(searchKbd)searchKbd.style.display=q?'none':'';
+  }
+
+  /* Lesson completion toggle */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-toggle-lesson]');
+    if(!btn)return;
+    e.preventDefault();
+    e.stopPropagation();
+    var id=btn.getAttribute('data-toggle-lesson');
+    state.done[id]=!state.done[id];
+    if(!state.done[id])delete state.done[id];
+    writeDone(state.done);
+    updateProgressUI();
+    applyFilters();
+  });
+
+  /* Reset progress */
+  resetProgress.addEventListener('click',function(){
+    if(!confirm('តើអ្នកពិតជាចង់កំណត់វឌ្ឍនភាពសិក្សាឡើងវិញមែនទេ?'))return;
+    state.done={};
+    writeDone(state.done);
+    updateProgressUI();
+    applyFilters();
+  });
+
+  /* Filter pills */
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      state.filter=btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){
+        b.setAttribute('aria-pressed',b===btn?'true':'false');
+      });
+      applyFilters();
+    });
+  });
+
+  /* Search input */
+  searchInput.addEventListener('input',function(){
+    state.query=searchInput.value;
+    applyFilters();
+  });
+  searchClear.addEventListener('click',function(){
+    searchInput.value='';
+    state.query='';
+    applyFilters();
+    searchInput.focus();
+  });
+  clearFiltersBtn.addEventListener('click',function(){
+    searchInput.value='';
+    state.query='';
+    state.filter='all';
+    filterBtns.forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-filter')==='all'?'true':'false');
+    });
+    applyFilters();
+  });
+
+  /* Keyboard shortcut: "/" to search, Escape to clear */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==searchInput&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      e.preventDefault();
+      searchInput.focus();
+    }else if(e.key==='Escape'&&document.activeElement===searchInput){
+      if(searchInput.value){
+        searchInput.value='';
+        state.query='';
+        applyFilters();
+      }else{
+        searchInput.blur();
+      }
+    }
+  });
+
+  /* Sync progress across tabs */
+  window.addEventListener('storage',function(e){
+    if(e.key===DONE_KEY){
+      state.done=readDone();
+      updateProgressUI();
+      applyFilters();
+    }
+  });
+
+  /* Theme toggle */
+  function isDarkNow(){
+    var attr=document.documentElement.getAttribute('data-theme');
+    if(attr==='dark')return true;
+    if(attr==='light')return false;
+    return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  themeToggle.addEventListener('click',function(){
+    var next=isDarkNow()?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(THEME_KEY,next)}catch(e){}
+  });
+
+  updateProgressUI();
+  applyFilters();
+})();
+</script>
 </body>
 </html>
