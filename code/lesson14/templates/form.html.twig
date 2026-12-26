@@ -1,0 +1,24 @@
+{% extends 'layout.html.twig' %}
+{% block title %}បន្ថែមផលិតផល{% endblock %}
+{% block content %}
+<h1>បន្ថែមផលិតផល</h1>
+<form method="post" action="/products">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    {% for key, label in {name: 'ឈ្មោះ', price: 'តម្លៃ', stock: 'ស្តុក'} %}
+    <p>
+        <label>{{ label }} <input name="{{ key }}" value="{{ data[key] ?? '' }}"></label>
+        <strong>{{ errors[key] ?? '' }}</strong>
+    </p>
+    {% endfor %}
+    <p>
+        <select name="category_id">
+            <option value="">-- ប្រភេទ --</option>
+            {% for id, name in categories %}
+            <option value="{{ id }}" {{ (data.category_id ?? '') == id ? 'selected' }}>{{ name }}</option>
+            {% endfor %}
+        </select>
+        <strong>{{ errors.category_id ?? '' }}</strong>
+    </p>
+    <button>រក្សាទុក</button>
+</form>
+{% endblock %}

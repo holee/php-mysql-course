@@ -1,0 +1,15 @@
+{% extends 'layout.html.twig' %}
+{% block title %}បញ្ជីផលិតផល{% endblock %}
+{% block content %}
+<h1>ផលិតផល</h1>
+<ul>
+{% for p in products %}
+    <li>
+        {{ p.name }} - ${{ p.price }} ({{ categories[p.categoryId] }})
+        {% if not p.isAvailable %}<strong>អស់ស្តុក</strong>{% endif %}
+    </li>
+{% else %}
+    <li>មិនទាន់មានផលិតផល</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ១៖ សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</title>
+<meta name="description" content="មេរៀនទី ១៖ សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html" aria-current=page>១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">១.១ PHP ជាអ្វី?</a></li><li><a href="#s3">១.២ ទំព័រឋិតិវន្ត និងទំព័រឌីណាមិក</a></li><li><a href="#s4">១.៣ ការដំឡើងបរិស្ថានការងារ</a></li><li><a href="#s5">១.៤ កម្មវិធី PHP ដំបូង</a></li><li><a href="#s6">១.៥ មតិពន្យល់ (comment)</a></li><li><a href="#s7">១.៦ អថេរ</a></li><li><a href="#s8">១.៧ ថេរ (constant)</a></li><li><a href="#s9">១.៨ ប្រមាណវិធី</a></li><li><a href="#s10">១.៩ ការអានសារកំហុស</a></li><li><a href="#s11">អនុវត្ត៖ ទំព័រណែនាំខ្លួន</a></li><li><a href="#s12">លំហាត់</a></li><li><a href="#s13">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s14">សង្ខេប</a></li></ol></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-១-សចកតផតមអព-php-នងបរសថនករងរ">មេរៀនទី ១៖ សេចក្តីផ្តើមអំពី PHP
+និងបរិស្ថានការងារ</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>ពន្យល់ថា PHP ដំណើរការនៅឯណា និងខុសពី HTML ដូចម្តេច</li>
+<li>ដំឡើង និងពិនិត្យបរិស្ថានការងារដែលមាន PHP និង MySQL</li>
+<li>សរសេរទំព័រ PHP ដែលប្រើអថេរ ថេរ និងប្រមាណវិធី</li>
+<li>អានសារកំហុស ហើយរកបន្ទាត់ដែលខុស</li>
+</ul>
+<h2 id="s2">១.១ PHP ជាអ្វី?</h2>
+<p>PHP ជាភាសាសរសេរកម្មវិធីដែលដំណើរការនៅលើ<strong>ម៉ាស៊ីនមេ</strong> (server)។
+គេប្រើវាភាគច្រើនដើម្បីបង្កើតទំព័រវេបដែលខ្លឹមសារប្រែប្រួលតាមអ្នកប្រើ ពេលវេលា
+ឬទិន្នន័យក្នុងមូលដ្ឋានទិន្នន័យ។ ឈ្មោះ PHP មកពីពាក្យ <em>PHP: Hypertext
+Preprocessor</em>។</p>
+<p>លោក Rasmus Lerdorf បានចាប់ផ្តើម PHP ក្នុងឆ្នាំ ១៩៩៤
+ជាឧបករណ៍តូចមួយសម្រាប់គេហទំព័រផ្ទាល់ខ្លួន។ ក្រោយមក PHP 5
+បាននាំមកនូវការសរសេរកម្មវិធីបែបវត្ថុពេញលេញ PHP 7 ធ្វើឱ្យល្បឿនកើនឡើងខ្លាំង ហើយ PHP 8
+បន្ថែមមុខងារទំនើបដូចជា <code>match</code>, enumeration និង named
+argument។</p>
+<p><strong>ហេតុអ្វីត្រូវរៀន PHP?</strong></p>
+<ul>
+<li>វាឥតគិតថ្លៃ និងជាកម្មវិធីប្រភពបើកចំហ។</li>
+<li>សេវាបង្ហោះគេហទំព័រ (hosting) ស្ទើរតែទាំងអស់គាំទ្រវា។</li>
+<li>ប្រព័ន្ធល្បីៗដូចជា WordPress និង framework ដូចជា Laravel សរសេរដោយ PHP។</li>
+</ul>
+<h2 id="s3">១.២ ទំព័រឋិតិវន្ត និងទំព័រឌីណាមិក</h2>
+<p>ទំព័រ HTML ធម្មតាជាទំព័រ<strong>ឋិតិវន្ត</strong>៖ អ្នកប្រើគ្រប់រូបឃើញខ្លឹមសារដូចគ្នា។
+ទំព័រ PHP ជាទំព័រ<strong>ឌីណាមិក</strong>៖ ម៉ាស៊ីនមេដំណើរការកូដជាមុន
+រួចផ្ញើលទ្ធផលទៅកម្មវិធីរុករក (browser)។</p>
+<p>ដំណើរការមាន ៥ ជំហាន៖</p>
+<ol type="1">
+<li>អ្នកប្រើវាយអាសយដ្ឋាន ហើយកម្មវិធីរុករកផ្ញើសំណើទៅម៉ាស៊ីនមេ។</li>
+<li>ម៉ាស៊ីនមេឃើញថាឯកសារមានកន្ទុយ <code>.php</code> ហើយប្រគល់ឱ្យ PHP។</li>
+<li>PHP ដំណើរការកូដ ហើយអាចអានទិន្នន័យពី MySQL។</li>
+<li>PHP បង្កើតជាអត្ថបទ HTML។</li>
+<li>ម៉ាស៊ីនមេផ្ញើ HTML នោះទៅកម្មវិធីរុករក ហើយកម្មវិធីរុករកបង្ហាញវា។</li>
+</ol>
+<div class="note">
+<p><strong>ចំណុចសំខាន់៖</strong> កម្មវិធីរុករកមិនដែលឃើញកូដ PHP ទេ។ បើអ្នកចុច “View
+Page Source” អ្នកឃើញតែ HTML ដែលជាលទ្ធផល។ ដូច្នេះ ពាក្យសម្ងាត់មូលដ្ឋានទិន្នន័យក្នុងកូដ
+PHP មិនលេចទៅអ្នកប្រើ ដរាបណាម៉ាស៊ីនមេកំណត់ត្រឹមត្រូវ។</p>
+</div>
+<h2 id="s4">១.៣ ការដំឡើងបរិស្ថានការងារ</h2>
+<p>អ្នកត្រូវការ៖ PHP 8.4 ឬថ្មីជាងនេះ, MySQL 8, Visual Studio Code
+និងកម្មវិធីរុករកមួយ។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>ប្រព័ន្ធប្រតិបត្តិការ</th>
+<th>វិធីងាយ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows</td>
+<td>ទាញយក PHP ពី <code>windows.php.net</code> និង MySQL ពី
+<code>dev.mysql.com</code> ឬប្រើកញ្ចប់ដូចជា Laragon ឬ XAMPP</td>
+</tr>
+<tr class="even">
+<td>macOS</td>
+<td>ដំឡើង Homebrew រួចវាយ <code>brew install php mysql</code></td>
+</tr>
+<tr class="odd">
+<td>Ubuntu</td>
+<td>វាយ
+<code>sudo apt install php-cli php-mysql php-mbstring mysql-server</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="warn">
+<p>កញ្ចប់ដូចជា XAMPP អាចមាន PHP ជំនាន់ចាស់។ សូមពិនិត្យដោយពាក្យបញ្ជា
+<code>php -v</code> ជានិច្ច។ កូដក្នុងមេរៀនទាំងនេះត្រូវការយ៉ាងតិច PHP 8.3។</p>
+</div>
+<p><strong>ពិនិត្យការដំឡើង។</strong> បើក terminal រួចវាយ៖</p>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="ex">php</span> <span class="at">-v</span></span>
+<span><span class="ex">php</span> <span class="at">-m</span></span></code></pre></div>
+</div>
+<p>ពាក្យបញ្ជាទី ១ បង្ហាញជំនាន់។ ពាក្យបញ្ជាទី ២ បង្ហាញផ្នែកបន្ថែម (extension)។
+ត្រូវប្រាកដថាមាន <code>pdo_mysql</code> និង <code>mbstring</code>។</p>
+<p><strong>បើកម៉ាស៊ីនមេសម្រាប់អភិវឌ្ឍ។</strong> PHP
+មានម៉ាស៊ីនមេតូចមួយភ្ជាប់មកស្រាប់៖</p>
+<div class="code">
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="fu">mkdir</span> web-php</span>
+<span><span class="bu">cd</span> web-php</span>
+<span><span class="ex">php</span> <span class="at">-S</span> localhost:8000</span></code></pre></div>
+</div>
+<p>ឥឡូវបើក <code>http://localhost:8000</code> ក្នុងកម្មវិធីរុករក។ ចុច
+<code>Ctrl+C</code> ដើម្បីបញ្ឈប់។ ម៉ាស៊ីនមេនេះសម្រាប់តែរៀន និងអភិវឌ្ឍ
+មិនមែនសម្រាប់គេហទំព័រពិតទេ។</p>
+<h2 id="s5">១.៤ កម្មវិធី PHP ដំបូង</h2>
+<p>បង្កើតឯកសារ <code>hello.php</code>៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson01/hello.php" download>lesson01/hello.php</a></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>title<span class="op">&gt;</span>កម្មវិធីដំបូង<span class="op">&lt;/</span>title<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>h1<span class="op">&gt;&lt;</span><span class="ot">?</span>php <span class="kw">echo</span> <span class="st">&quot;សួស្តី ពិភពលោក!&quot;</span><span class="ot">;</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>ឥឡូវម៉ោង <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">date</span>(<span class="st">&#39;H:i&#39;</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<ul>
+<li><code>&lt;?php ... ?&gt;</code> ជា<strong>ស្លាក PHP</strong>។
+អ្វីៗនៅខាងក្រៅស្លាកត្រូវបានផ្ញើទៅកម្មវិធីរុករកដោយមិនកែប្រែ។</li>
+<li><code>echo</code> បង្ហាញតម្លៃ។</li>
+<li><code>&lt;?= ... ?&gt;</code> ជាទម្រង់ខ្លីនៃ
+<code>&lt;?php echo ... ?&gt;</code>។</li>
+<li>សេចក្តីថ្លែងនីមួយៗបញ្ចប់ដោយសញ្ញា <code>;</code>។</li>
+</ul>
+<p>បើឯកសារមានតែកូដ PHP សុទ្ធ សូមកុំដាក់ស្លាកបិទ <code>?&gt;</code> នៅចុងឯកសារ។
+ចន្លោះទំនេរក្រោយស្លាកបិទអាចបង្កបញ្ហាពេលផ្ញើ header ដែលយើងនឹងរៀននៅមេរៀនទី ៧។</p>
+<h2 id="s6">១.៥ មតិពន្យល់ (comment)</h2>
+<p>មតិពន្យល់ជួយមនុស្សអានកូដ។ PHP រំលងវាទាំងស្រុង។</p>
+<div class="code">
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="co">// មតិមួយបន្ទាត់</span></span>
+<span><span class="co"># របៀបនេះក៏បាន ប៉ុន្តែគេកម្រប្រើ</span></span>
+<span><span class="co">/* មតិ</span></span>
+<span><span class="co">   ច្រើនបន្ទាត់ */</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;កូដនេះដំណើរការ&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<p>មតិល្អពន្យល់ <strong>“ហេតុអ្វី”</strong> មិនមែនសរសេរឡើងវិញនូវអ្វីដែលកូដធ្វើទេ។</p>
+<h2 id="s7">១.៦ អថេរ</h2>
+<p><strong>អថេរ</strong> (variable) ជាឈ្មោះសម្រាប់ផ្ទុកតម្លៃ។
+ឈ្មោះអថេរផ្តើមដោយសញ្ញា <code>$</code>។</p>
+<div class="code">
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$name</span> <span class="op">=</span> <span class="st">&quot;សុខា&quot;</span><span class="ot">;</span></span>
+<span><span class="va">$age</span> <span class="op">=</span> <span class="dv">20</span><span class="ot">;</span></span>
+<span><span class="va">$gpa</span> <span class="op">=</span> <span class="fl">3.45</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;ឈ្មោះ៖ </span><span class="va">$name</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;អាយុ៖ </span><span class="va">$age</span><span class="st"> ឆ្នាំ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$age</span> <span class="op">=</span> <span class="va">$age</span> <span class="op">+</span> <span class="dv">1</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;ឆ្នាំក្រោយ៖ </span><span class="va">$age</span><span class="st"> ឆ្នាំ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ឈ្មោះ៖ សុខា
+អាយុ៖ 20 ឆ្នាំ
+ឆ្នាំក្រោយ៖ 21 ឆ្នាំ</code></pre>
+</div>
+<p>សញ្ញា <code>=</code> មិនមែនមានន័យថា “ស្មើ” ទេ។ វាមានន័យថា
+“ដាក់តម្លៃខាងស្តាំទៅក្នុងអថេរខាងឆ្វេង”។</p>
+<p><strong>ច្បាប់ដាក់ឈ្មោះ៖</strong></p>
+<ul>
+<li>តួទីមួយក្រោយ <code>$</code> ត្រូវជាអក្សរ ឬសញ្ញា <code>_</code>
+មិនមែនលេខទេ។</li>
+<li>អក្សរតូច និងអក្សរធំខុសគ្នា៖ <code>$total</code> និង <code>$Total</code>
+ជាអថេរពីរ។</li>
+<li>ប្រើឈ្មោះមានន័យ៖ <code>$studentCount</code> ល្អជាង <code>$x</code>។</li>
+</ul>
+<div class="note">
+<p>ពេលដំណើរការក្នុង terminal <code>\n</code> ចុះបន្ទាត់។ ក្នុងកម្មវិធីរុករក HTML
+រំលងការចុះបន្ទាត់ ដូច្នេះត្រូវប្រើ <code>&lt;br&gt;</code> ឬស្លាក
+<code>&lt;p&gt;</code>។</p>
+</div>
+<h2 id="s8">១.៧ ថេរ (constant)</h2>
+<p><strong>ថេរ</strong> ផ្ទុកតម្លៃដែលមិនអាចផ្លាស់ប្តូរ។ ឈ្មោះវាគ្មានសញ្ញា
+<code>$</code> ហើយគេសរសេរជាអក្សរធំ។</p>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">const</span> <span class="cn">VAT_RATE</span> <span class="op">=</span> <span class="fl">0.10</span><span class="ot">;</span></span>
+<span><span class="fu">define</span>(<span class="st">&#39;SHOP_NAME&#39;</span><span class="ot">,</span> <span class="st">&#39;ហាងបច្ចេកវិទ្យា&#39;</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$price</span> <span class="op">=</span> <span class="dv">50</span><span class="ot">;</span></span>
+<span><span class="va">$total</span> <span class="op">=</span> <span class="va">$price</span> <span class="op">+</span> <span class="va">$price</span> <span class="op">*</span> <span class="cn">VAT_RATE</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="cn">SHOP_NAME</span> <span class="op">.</span> <span class="st">&quot;៖ </span><span class="va">$total</span><span class="st"> ដុល្លារ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ហាងបច្ចេកវិទ្យា៖ 55 ដុល្លារ</code></pre>
+</div>
+<p>សញ្ញា <code>.</code> ភ្ជាប់ខ្សែអក្សរពីរចូលគ្នា។
+ប្រើថេរសម្រាប់តម្លៃដែលលេចឡើងច្រើនកន្លែង ដើម្បីឱ្យកែតែម្តង។</p>
+<h2 id="s9">១.៨ ប្រមាណវិធី</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រមាណវិធី</th>
+<th>ន័យ</th>
+<th>ឧទាហរណ៍</th>
+<th>លទ្ធផល</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>+</code> <code>-</code> <code>*</code></td>
+<td>បូក ដក គុណ</td>
+<td><code>7 * 3</code></td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td><code>/</code></td>
+<td>ចែក</td>
+<td><code>7 / 2</code></td>
+<td>3.5</td>
+</tr>
+<tr class="odd">
+<td><code>%</code></td>
+<td>សំណល់នៃការចែក</td>
+<td><code>7 % 2</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><code>**</code></td>
+<td>ស្វ័យគុណ</td>
+<td><code>2 ** 5</code></td>
+<td>32</td>
+</tr>
+<tr class="odd">
+<td><code>intdiv()</code></td>
+<td>ចែកយកចំនួនគត់</td>
+<td><code>intdiv(7, 2)</code></td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>PHP គណនា <code>**</code> មុន បន្ទាប់មក <code>*</code> <code>/</code>
+<code>%</code> ហើយចុងក្រោយ <code>+</code> <code>-</code>។
+ប្រើវង់ក្រចកពេលចង់ប្តូរលំដាប់ ឬចង់ឱ្យកូដច្បាស់។</p>
+<p><strong>ទម្រង់ខ្លី៖</strong></p>
+<div class="code">
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$score</span> <span class="op">=</span> <span class="dv">10</span><span class="ot">;</span></span>
+<span><span class="va">$score</span> <span class="op">+=</span> <span class="dv">5</span><span class="ot">;</span>   <span class="co">// ដូច $score = $score + 5</span></span>
+<span><span class="va">$score</span> <span class="op">*=</span> <span class="dv">2</span><span class="ot">;</span>   <span class="co">// ដូច $score = $score * 2</span></span>
+<span><span class="va">$score</span><span class="op">++</span><span class="ot">;</span>      <span class="co">// បន្ថែម ១</span></span>
+<span><span class="kw">echo</span> <span class="va">$score</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$n</span> <span class="op">=</span> <span class="dv">5</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$n</span><span class="op">++</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">;</span>   <span class="co">// បង្ហាញ 5 រួចទើបបន្ថែម</span></span>
+<span><span class="kw">echo</span> <span class="op">++</span><span class="va">$n</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span>  <span class="co">// បន្ថែមមុន រួចបង្ហាញ 7</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>31
+5 7</code></pre>
+</div>
+<h2 id="s10">១.៩ ការអានសារកំហុស</h2>
+<p>កំហុសជារឿងធម្មតា។ អ្នកសរសេរកម្មវិធីល្អជាអ្នកដែលអានសារកំហុសចេះ។ ឧទាហរណ៍៖</p>
+<div class="code">
+<pre class="text"><code>PHP Parse error:  syntax error, unexpected token &quot;echo&quot;,
+expecting &quot;,&quot; or &quot;;&quot; in hello.php on line 4</code></pre>
+</div>
+<p>សារនេះប្រាប់ ៣ យ៉ាង៖ <strong>ប្រភេទ</strong> (Parse error),
+<strong>មូលហេតុ</strong> (រំពឹងសញ្ញា <code>;</code>) និង<strong>ទីតាំង</strong>
+(បន្ទាត់ ៤)។ កំហុសពិតច្រើនតែនៅបន្ទាត់មុន ព្រោះ PHP ដឹងថាខ្វះ <code>;</code>
+ពេលជួបពាក្យបន្ទាប់។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>កំហុស</th>
+<th>មូលហេតុ</th>
+<th>ដំណោះស្រាយ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parse error</td>
+<td>ខ្វះ <code>;</code> វង់ក្រចក ឬសញ្ញាសម្រង់</td>
+<td>ពិនិត្យបន្ទាត់នោះ និងបន្ទាត់មុន</td>
+</tr>
+<tr class="even">
+<td>Undefined variable</td>
+<td>វាយឈ្មោះអថេរខុស ឬមិនទាន់ដាក់តម្លៃ</td>
+<td>ប្រៀបធៀបអក្សរតូច អក្សរធំ</td>
+</tr>
+<tr class="odd">
+<td>ឃើញកូដ PHP ក្នុងទំព័រ</td>
+<td>បើកឯកសារដោយ <code>file://</code></td>
+<td>បើកតាម <code>http://localhost:8000</code></td>
+</tr>
+<tr class="even">
+<td>Connection refused</td>
+<td>ម៉ាស៊ីនមេមិនដំណើរការ</td>
+<td>វាយ <code>php -S localhost:8000</code> ម្តងទៀត</td>
+</tr>
+</tbody>
+</table></div>
+<p>ពិនិត្យវាក្យសម្ព័ន្ធដោយមិនដំណើរការ៖ <code>php -l hello.php</code>។</p>
+<h2 id="s11">អនុវត្ត៖ ទំព័រណែនាំខ្លួន</h2>
+<p><strong>គោលដៅ៖</strong> បង្កើតទំព័រដែលបង្ហាញព័ត៌មានផ្ទាល់ខ្លួន
+និងកាលបរិច្ឆេទបច្ចុប្បន្ន។</p>
+<ol type="1">
+<li>បង្កើតឯកសារ <code>profile.php</code>។</li>
+<li>ប្រកាសអថេរសម្រាប់ឈ្មោះ ជំនាញ និងឆ្នាំកំណើត។</li>
+<li>គណនាអាយុពីឆ្នាំបច្ចុប្បន្ន។</li>
+<li>បង្ហាញលទ្ធផលក្នុង HTML។</li>
+</ol>
+<div class="code"><div class="cap"><a href="../code/lesson01/profile.php" download>lesson01/profile.php</a></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">date_default_timezone_set</span>(<span class="st">&#39;Asia/Phnom_Penh&#39;</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">const</span> <span class="cn">UNIVERSITY</span> <span class="op">=</span> <span class="st">&#39;សាកលវិទ្យាល័យរបស់ខ្ញុំ&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$name</span> <span class="op">=</span> <span class="st">&#39;ចាន់ សុខា&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$major</span> <span class="op">=</span> <span class="st">&#39;ព័ត៌មានវិទ្យា&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$birthYear</span> <span class="op">=</span> <span class="dv">2006</span><span class="ot">;</span></span>
+<span><span class="va">$age</span> <span class="op">=</span> (<span class="dt">int</span>) <span class="fu">date</span>(<span class="st">&#39;Y&#39;</span>) <span class="op">-</span> <span class="va">$birthYear</span><span class="ot">;</span></span>
+<span><span class="va">$today</span> <span class="op">=</span> <span class="fu">date</span>(<span class="st">&#39;d/m/Y&#39;</span>)<span class="ot">;</span></span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>title<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$name</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>title<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>h1<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$name</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>ul<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>li<span class="op">&gt;</span>សាលា៖ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="cn">UNIVERSITY</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>li<span class="op">&gt;</span>ជំនាញ៖ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$major</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>li<span class="op">&gt;</span>អាយុប្រហែល៖ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$age</span> <span class="kw">?&gt;</span> ឆ្នាំ<span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;/</span>ul<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>កាលបរិច្ឆេទ៖ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$today</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p>សង្កេតរបៀបរៀបចំ៖ ការគណនានៅខាងលើ ហើយ HTML នៅខាងក្រោម។
+ទម្លាប់នេះធ្វើឱ្យកូដងាយអាន ហើយនាំទៅរកស្ថាបត្យកម្ម MVC នៅមេរៀនទី ១៤។</p>
+<h2 id="s12">លំហាត់</h2>
+<ol type="1">
+<li>សរសេរកម្មវិធីគណនាផ្ទៃក្រឡា និងបរិមាត្រនៃចតុកោណកែង ដែលមានបណ្តោយ ១២ និងទទឹង
+៧។</li>
+<li>បម្លែង ២៥០០០០ រៀលទៅជាដុល្លារ ដោយប្រើថេរ
+<code>EXCHANGE_RATE = 4100</code>។ បង្ហាញលទ្ធផលជាមួយលេខក្រោយក្បៀស ២ ខ្ទង់
+ដោយប្រើ <code>number_format()</code>។</li>
+<li>ឱ្យ <code>$seconds = 7384</code>។ បំបែកជាម៉ោង នាទី និងវិនាទី ដោយប្រើ
+<code>intdiv()</code> និង <code>%</code>។</li>
+<li>ធ្វើឱ្យកូដខុសដោយចេតនា ៣ បែប រួចកត់ត្រាសារកំហុសនីមួយៗ និងដំណោះស្រាយ។</li>
+</ol>
+<h2 id="s13">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វីកម្មវិធីរុករកមិនឃើញកូដ PHP?</li>
+<li><code>echo 10 % 4 + 2 ** 3;</code> បង្ហាញអ្វី?</li>
+<li>តើថេរខុសពីអថេរដូចម្តេច?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ព្រោះម៉ាស៊ីនមេដំណើរការកូដជាមុន ហើយផ្ញើតែលទ្ធផល HTML។</li>
+<li><code>10</code>។ គណនា <code>2 ** 3 = 8</code> និង
+<code>10 % 4 = 2</code> រួចបូក។</li>
+<li>តម្លៃថេរមិនអាចផ្លាស់ប្តូរ ហើយឈ្មោះវាគ្មានសញ្ញា <code>$</code>។</li>
+</ol>
+<p><strong>ចម្លើយលំហាត់ ៣៖</strong> ២ ម៉ោង ៣ នាទី ៤ វិនាទី។</p>
+</div>
+</details>
+<h2 id="s14">សង្ខេប</h2>
+<ul>
+<li>PHP ដំណើរការលើម៉ាស៊ីនមេ ហើយបង្កើត HTML សម្រាប់កម្មវិធីរុករក។</li>
+<li>អថេរផ្តើមដោយ <code>$</code> ហើយអាចប្តូរតម្លៃ។ ថេរមិនអាចប្តូរទេ។</li>
+<li>សារកំហុសប្រាប់ប្រភេទ មូលហេតុ និងលេខបន្ទាត់។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ១; Bramer ជំពូក ១, ២; Wenz និង
+Hauser ជំពូក ១, ២, ៤។</p>
+<div class="pager"><a class="btn" href="../syllabus.html">← មាតិកា</a><button class="btn" id="done" type="button" data-id="1">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-02.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៧៖ Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</title>
+<meta name="description" content="មេរៀនទី ៧៖ Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html" aria-current=page>៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៧.១ HTTP គ្មានការចងចាំ</a></li><li><a href="#s3">៧.២ Cookie</a></li><li><a href="#s4">៧.៣ Session</a></li><li><a href="#s5">៧.៤ សារម្តង (flash message)</a></li><li><a href="#s6">៧.៥ Front controller</a></li><li><a href="#s7">អនុវត្ត៖ កន្ត្រកទំនិញ</a></li><li><a href="#s8">លំហាត់</a></li><li><a href="#s9">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s10">សង្ខេប</a></li></ol></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៧-cookie-session-នងរចនសមពនធកមមវធវប">មេរៀនទី ៧៖ Cookie,
+session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>ពន្យល់ហេតុអ្វី HTTP ត្រូវការ cookie និង session</li>
+<li>បង្កើត អាន និងលុប cookie ដោយជម្រើសសុវត្ថិភាព</li>
+<li>រក្សាទិន្នន័យអ្នកប្រើដោយ session</li>
+<li>រៀបចំកម្មវិធីដោយ front controller និងពុម្ពបង្ហាញដាច់ដោយឡែក</li>
+</ul>
+<h2 id="s2">៧.១ HTTP គ្មានការចងចាំ</h2>
+<p>សំណើ HTTP នីមួយៗឯករាជ្យពីគ្នា។ ម៉ាស៊ីនមេមិនដឹងថាសំណើទី ២ មកពីអ្នកប្រើដដែលទេ។
+គេហៅលក្ខណៈនេះថា <strong>stateless</strong>។ ប៉ុន្តែហាងអនឡាញត្រូវចាំកន្ត្រកទំនិញ
+ហើយប្រព័ន្ធគណនីត្រូវចាំថាអ្នកណាបានចូល។</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Cookie</th>
+<th>Session</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ទីតាំងទិន្នន័យ</td>
+<td>ក្នុងកម្មវិធីរុករក</td>
+<td>លើម៉ាស៊ីនមេ</td>
+</tr>
+<tr class="even">
+<td>អ្នកប្រើកែបាន</td>
+<td>បាន</td>
+<td>មិនបាន</td>
+</tr>
+<tr class="odd">
+<td>ទំហំ</td>
+<td>ប្រហែល ៤ KB</td>
+<td>ធំជាង</td>
+</tr>
+<tr class="even">
+<td>សមសម្រាប់</td>
+<td>ភាសា ពណ៌ទំព័រ</td>
+<td>ការចូលគណនី កន្ត្រកទំនិញ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">៧.២ Cookie</h2>
+<div class="code"><div class="cap"><a href="../code/lesson07/language.php" download>lesson07/language.php</a></div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">const</span> <span class="cn">LANGUAGES</span> <span class="op">=</span> [<span class="st">&#39;km&#39;</span> =&gt; <span class="st">&#39;ខ្មែរ&#39;</span><span class="ot">,</span> <span class="st">&#39;en&#39;</span> =&gt; <span class="st">&#39;English&#39;</span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$lang</span> <span class="op">=</span> <span class="va">$_COOKIE</span>[<span class="st">&#39;lang&#39;</span>] <span class="op">??</span> <span class="st">&#39;km&#39;</span><span class="ot">;</span></span>
+<span><span class="cf">if</span> (<span class="kw">isset</span>(<span class="va">$_GET</span>[<span class="st">&#39;lang&#39;</span>]) <span class="op">&amp;&amp;</span> <span class="fu">is_string</span>(<span class="va">$_GET</span>[<span class="st">&#39;lang&#39;</span>])) {</span>
+<span>    <span class="va">$lang</span> <span class="op">=</span> <span class="va">$_GET</span>[<span class="st">&#39;lang&#39;</span>]<span class="ot">;</span></span>
+<span>}</span>
+<span><span class="cf">if</span> (<span class="op">!</span><span class="fu">is_string</span>(<span class="va">$lang</span>) <span class="op">||</span> <span class="op">!</span><span class="kw">isset</span>(<span class="cn">LANGUAGES</span>[<span class="va">$lang</span>])) {</span>
+<span>    <span class="va">$lang</span> <span class="op">=</span> <span class="st">&#39;km&#39;</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="fu">setcookie</span>(<span class="st">&#39;lang&#39;</span><span class="ot">,</span> <span class="va">$lang</span><span class="ot">,</span> [</span>
+<span>    <span class="st">&#39;expires&#39;</span> =&gt; <span class="fu">time</span>() <span class="op">+</span> <span class="dv">30</span> <span class="op">*</span> <span class="dv">24</span> <span class="op">*</span> <span class="dv">60</span> <span class="op">*</span> <span class="dv">60</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;path&#39;</span> =&gt; <span class="st">&#39;/&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;httponly&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;samesite&#39;</span> =&gt; <span class="st">&#39;Lax&#39;</span><span class="ot">,</span></span>
+<span>])<span class="ot">;</span></span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$lang</span><span class="st"> ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>ភាសា<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$lang</span> <span class="op">===</span> <span class="st">&#39;km&#39;</span> <span class="ot">?</span> <span class="st">&#39;សូមស្វាគមន៍&#39;</span> <span class="ot">:</span> <span class="st">&#39;Welcome&#39;</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="cn">LANGUAGES</span> <span class="kw">as</span> <span class="va">$code</span> =&gt; <span class="va">$label</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">&quot;?lang=&lt;?= </span><span class="va">$code</span><span class="st"> ?&gt;&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$label</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<ul>
+<li><code>setcookie()</code> ផ្ញើ header
+ដូច្នេះត្រូវហៅ<strong>មុន</strong>ការបង្ហាញអ្វីទាំងអស់។</li>
+<li>Cookie លេចក្នុង <code>$_COOKIE</code> នៅ<strong>សំណើបន្ទាប់</strong>
+មិនមែនភ្លាមទេ។</li>
+<li>ដើម្បីលុប ត្រូវកំណត់ <code>expires</code> ទៅអតីតកាល ដោយប្រើ <code>path</code>
+ដដែល។</li>
+<li><code>httponly</code> ហាម JavaScript អាន cookie។ លើ HTTPS ត្រូវបន្ថែម
+<code>'secure' =&gt; true</code>។</li>
+</ul>
+<div class="warn">
+<p>កុំរក្សាពាក្យសម្ងាត់ តម្លៃទំនិញ ឬតួនាទីអ្នកប្រើក្នុង cookie ព្រោះអ្នកប្រើអាចកែវា។</p>
+</div>
+<h2 id="s4">៧.៣ Session</h2>
+<p>Session ដំណើរការដូចនេះ៖</p>
+<ol type="1">
+<li><code>session_start()</code> បង្កើតលេខសម្គាល់ចៃដន្យ។</li>
+<li>PHP ផ្ញើលេខនោះទៅកម្មវិធីរុករកជា cookie ឈ្មោះ <code>PHPSESSID</code>។</li>
+<li>ទិន្នន័យពិតនៅលើម៉ាស៊ីនមេ ក្នុង <code>$_SESSION</code>។</li>
+<li>សំណើបន្ទាប់ផ្ញើលេខមកវិញ ហើយ PHP ផ្ទុកទិន្នន័យដដែល។</li>
+</ol>
+<div class="code"><div class="cap"><a href="../code/lesson07/counter.php" download>lesson07/counter.php</a></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="fu">session_start</span>()<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="kw">isset</span>(<span class="va">$_GET</span>[<span class="st">&#39;reset&#39;</span>])) {</span>
+<span>    <span class="kw">unset</span>(<span class="va">$_SESSION</span>[<span class="st">&#39;visits&#39;</span>])<span class="ot">;</span></span>
+<span>    <span class="fu">header</span>(<span class="st">&#39;Location: counter.php&#39;</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">exit</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$_SESSION</span>[<span class="st">&#39;visits&#39;</span>] <span class="op">=</span> (<span class="va">$_SESSION</span>[<span class="st">&#39;visits&#39;</span>] <span class="op">??</span> <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span><span class="ot">;</span></span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>រាប់ចំនួន<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>p<span class="op">&gt;</span>អ្នកបានបើកទំព័រនេះ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$_SESSION</span>[<span class="st">&#39;visits&#39;</span>] <span class="kw">?&gt;</span> ដង។<span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>a href<span class="op">=</span><span class="st">&quot;?reset=1&quot;</span><span class="op">&gt;</span>ចាប់ផ្តើមឡើងវិញ<span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p><strong>បញ្ចប់ session ទាំងស្រុង</strong> (ពេលចាកចេញពីគណនី)៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson07/destroy_session.php" download>lesson07/destroy_session.php</a></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> destroySession()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    <span class="va">$_SESSION</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span>    <span class="va">$p</span> <span class="op">=</span> <span class="fu">session_get_cookie_params</span>()<span class="ot">;</span></span>
+<span>    <span class="fu">setcookie</span>(<span class="fu">session_name</span>()<span class="ot">,</span> <span class="st">&#39;&#39;</span><span class="ot">,</span> [</span>
+<span>        <span class="st">&#39;expires&#39;</span> =&gt; <span class="fu">time</span>() <span class="op">-</span> <span class="dv">3600</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;path&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;path&#39;</span>]<span class="ot">,</span></span>
+<span>        <span class="st">&#39;domain&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;domain&#39;</span>]<span class="ot">,</span></span>
+<span>        <span class="st">&#39;secure&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;secure&#39;</span>]<span class="ot">,</span></span>
+<span>        <span class="st">&#39;httponly&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;httponly&#39;</span>]<span class="ot">,</span></span>
+<span>    ])<span class="ot">;</span></span>
+<span>    <span class="fu">session_destroy</span>()<span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p><strong>កំហុសញឹកញាប់៖</strong>
+<code>Cannot modify header information - headers already sent</code>។
+មូលហេតុគឺមាន HTML ចន្លោះ ឬ <code>echo</code> មុន
+<code>session_start()</code>, <code>setcookie()</code> ឬ
+<code>header()</code>។ ដំណោះស្រាយ៖ ដាក់កូដ PHP ទាំងនោះនៅដើមឯកសារ
+ហើយរក្សាទុកឯកសារជា UTF-8 <strong>គ្មាន BOM</strong>។</p>
+<h2 id="s5">៧.៤ សារម្តង (flash message)</h2>
+<p>ក្រោយបញ្ជូនបន្ត យើងចង់បង្ហាញ “រក្សាទុកជោគជ័យ” តែម្តង។</p>
+<div class="code"><div class="cap"><a href="../code/lesson07/flash.php" download>lesson07/flash.php</a></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> setFlash(<span class="dt">string</span> <span class="va">$message</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    <span class="va">$_SESSION</span>[<span class="st">&#39;flash&#39;</span>] <span class="op">=</span> <span class="va">$message</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> takeFlash()<span class="ot">:</span> <span class="ot">?</span><span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="va">$message</span> <span class="op">=</span> <span class="va">$_SESSION</span>[<span class="st">&#39;flash&#39;</span>] <span class="op">??</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    <span class="kw">unset</span>(<span class="va">$_SESSION</span>[<span class="st">&#39;flash&#39;</span>])<span class="ot">;</span></span>
+<span>    <span class="cf">return</span> <span class="va">$message</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<h2 id="s6">៧.៥ Front controller</h2>
+<p>ពេលកម្មវិធីធំឡើង កូដដដែលៗ (session, header, footer) រាយប៉ាយពេញឯកសារ។
+<strong>Front controller</strong> ជាឯកសារតែមួយដែលទទួលសំណើទាំងអស់
+រួចសម្រេចថាត្រូវធ្វើអ្វី។</p>
+<div class="code">
+<pre class="text"><code>shop/
+├── src/
+│   ├── cart.php        ← តក្កកម្មវិធី
+│   └── products.php    ← ទិន្នន័យ
+├── templates/
+│   ├── header.php      ← ការបង្ហាញ
+│   ├── home.php
+│   ├── cart.php
+│   └── footer.php
+└── public/
+    └── index.php       ← front controller</code></pre>
+</div>
+<p><strong>គោលការណ៍៖</strong> ឯកសារតក្កមិនបង្ហាញ HTML។ ពុម្ពមិនកែទិន្នន័យ។ Front
+controller ភ្ជាប់ទាំងពីរ។</p>
+<div class="warn">
+<p>កុំសរសេរ <code>require $_GET['page'] . '.php';</code>។
+អ្នកវាយប្រហារអាចបើកឯកសារផ្សេងបាន។ ប្រើ <code>match</code>
+ឬបញ្ជីអនុញ្ញាតជានិច្ច។</p>
+</div>
+<h2 id="s7">អនុវត្ត៖ កន្ត្រកទំនិញ</h2>
+<p><strong>គោលដៅ៖</strong> បង្កើតហាងតូចដែលអាចបន្ថែម កែចំនួន
+និងលុបទំនិញក្នុងកន្ត្រក។</p>
+<p><strong>ជំហានទី ១៖ ទិន្នន័យផលិតផល។</strong> តម្លៃរក្សាជាសេន។</p>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/src/products.php" download>lesson07/shop/src/products.php</a></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> allProducts()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> [</span>
+<span>        <span class="dv">1</span> =&gt; [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;ក្តារចុច&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">1500</span>]<span class="ot">,</span></span>
+<span>        <span class="dv">2</span> =&gt; [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;កណ្តុរ&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">850</span>]<span class="ot">,</span></span>
+<span>        <span class="dv">3</span> =&gt; [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;អេក្រង់&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">12000</span>]<span class="ot">,</span></span>
+<span>    ]<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> money(<span class="dt">int</span> <span class="va">$cents</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="st">&#39;$&#39;</span> <span class="op">.</span> <span class="fu">number_format</span>(<span class="va">$cents</span> <span class="op">/</span> <span class="dv">100</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p><strong>ជំហានទី ២៖ តក្កកន្ត្រក។</strong> យើងរក្សាតែលេខផលិតផល និងចំនួន។
+តម្លៃយកពីម៉ាស៊ីនមេជានិច្ច។</p>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/src/cart.php" download>lesson07/shop/src/cart.php</a></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> addToCart(<span class="dt">array</span> <span class="va">$cart</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$id</span><span class="ot">,</span> <span class="dt">array</span> <span class="va">$products</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="kw">isset</span>(<span class="va">$products</span>[<span class="va">$id</span>])) {</span>
+<span>        <span class="va">$cart</span>[<span class="va">$id</span>] <span class="op">=</span> <span class="fu">min</span>((<span class="va">$cart</span>[<span class="va">$id</span>] <span class="op">??</span> <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">99</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> <span class="va">$cart</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> setQuantity(<span class="dt">array</span> <span class="va">$cart</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$id</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$qty</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="va">$qty</span> <span class="op">&lt;=</span> <span class="dv">0</span>) {</span>
+<span>        <span class="kw">unset</span>(<span class="va">$cart</span>[<span class="va">$id</span>])<span class="ot">;</span></span>
+<span>    } <span class="cf">elseif</span> (<span class="kw">isset</span>(<span class="va">$cart</span>[<span class="va">$id</span>])) {</span>
+<span>        <span class="va">$cart</span>[<span class="va">$id</span>] <span class="op">=</span> <span class="fu">min</span>(<span class="va">$qty</span><span class="ot">,</span> <span class="dv">99</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> <span class="va">$cart</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> cartTotal(<span class="dt">array</span> <span class="va">$cart</span><span class="ot">,</span> <span class="dt">array</span> <span class="va">$products</span>)<span class="ot">:</span> <span class="dt">int</span></span>
+<span>{</span>
+<span>    <span class="va">$total</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span>    <span class="cf">foreach</span> (<span class="va">$cart</span> <span class="kw">as</span> <span class="va">$id</span> =&gt; <span class="va">$qty</span>) {</span>
+<span>        <span class="va">$total</span> <span class="op">+=</span> <span class="va">$products</span>[<span class="va">$id</span>][<span class="st">&#39;price&#39;</span>] <span class="op">*</span> <span class="va">$qty</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> <span class="va">$total</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p><strong>ជំហានទី ៣៖ front controller។</strong></p>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/public/index.php" download>lesson07/shop/public/index.php</a></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/products.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/cart.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">session_start</span>([<span class="st">&#39;cookie_httponly&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span> <span class="st">&#39;cookie_samesite&#39;</span> =&gt; <span class="st">&#39;Lax&#39;</span>])<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$products</span> <span class="op">=</span> allProducts()<span class="ot">;</span></span>
+<span><span class="va">$cart</span> <span class="op">=</span> <span class="va">$_SESSION</span>[<span class="st">&#39;cart&#39;</span>] <span class="op">??</span> []<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    <span class="va">$id</span> <span class="op">=</span> (<span class="dt">int</span>) (<span class="va">$_POST</span>[<span class="st">&#39;id&#39;</span>] <span class="op">??</span> <span class="dv">0</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$qty</span> <span class="op">=</span> (<span class="dt">int</span>) (<span class="va">$_POST</span>[<span class="st">&#39;qty&#39;</span>] <span class="op">??</span> <span class="dv">0</span>)<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="va">$_SESSION</span>[<span class="st">&#39;cart&#39;</span>] <span class="op">=</span> <span class="cf">match</span> (<span class="va">$_POST</span>[<span class="st">&#39;action&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>) {</span>
+<span>        <span class="st">&#39;add&#39;</span> =&gt; addToCart(<span class="va">$cart</span><span class="ot">,</span> <span class="va">$id</span><span class="ot">,</span> <span class="va">$products</span>)<span class="ot">,</span></span>
+<span>        <span class="st">&#39;update&#39;</span> =&gt; setQuantity(<span class="va">$cart</span><span class="ot">,</span> <span class="va">$id</span><span class="ot">,</span> <span class="va">$qty</span>)<span class="ot">,</span></span>
+<span>        <span class="st">&#39;remove&#39;</span> =&gt; setQuantity(<span class="va">$cart</span><span class="ot">,</span> <span class="va">$id</span><span class="ot">,</span> <span class="dv">0</span>)<span class="ot">,</span></span>
+<span>        <span class="st">&#39;clear&#39;</span> =&gt; []<span class="ot">,</span></span>
+<span>        <span class="cf">default</span> =&gt; <span class="va">$cart</span><span class="ot">,</span></span>
+<span>    }<span class="ot">;</span></span>
+<span>    <span class="fu">header</span>(<span class="st">&#39;Location: ?page=cart&#39;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> <span class="dv">303</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">exit</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$template</span> <span class="op">=</span> <span class="cf">match</span> (<span class="va">$_GET</span>[<span class="st">&#39;page&#39;</span>] <span class="op">??</span> <span class="st">&#39;home&#39;</span>) {</span>
+<span>    <span class="st">&#39;home&#39;</span> =&gt; <span class="st">&#39;home.php&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;cart&#39;</span> =&gt; <span class="st">&#39;cart.php&#39;</span><span class="ot">,</span></span>
+<span>    <span class="cf">default</span> =&gt; <span class="kw">null</span><span class="ot">,</span></span>
+<span>}<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$template</span> <span class="op">===</span> <span class="kw">null</span>) {</span>
+<span>    <span class="fu">http_response_code</span>(<span class="dv">404</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$template</span> <span class="op">=</span> <span class="st">&#39;not_found.php&#39;</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$views</span> <span class="op">=</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../templates&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require</span> <span class="va">$views</span> <span class="op">.</span> <span class="st">&#39;/header.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require</span> <span class="va">$views</span> <span class="op">.</span> <span class="st">&#39;/&#39;</span> <span class="op">.</span> <span class="va">$template</span><span class="ot">;</span></span>
+<span><span class="kw">require</span> <span class="va">$views</span> <span class="op">.</span> <span class="st">&#39;/footer.php&#39;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<p><strong>ជំហានទី ៤៖ ពុម្ព។</strong></p>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/templates/header.php" download>lesson07/shop/templates/header.php</a></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>ហាងតូច<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>nav<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">&quot;?page=home&quot;</span><span class="op">&gt;</span>ទំព័រដើម<span class="op">&lt;/</span>a<span class="op">&gt;</span> <span class="op">|</span></span>
+<span>    <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">&quot;?page=cart&quot;</span><span class="op">&gt;</span>កន្ត្រក (<span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">array_sum</span>(<span class="va">$cart</span>) <span class="kw">?&gt;</span>)<span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>nav<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/templates/home.php" download>lesson07/shop/templates/home.php</a></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="op">&lt;</span>h1<span class="op">&gt;</span>ផលិតផល<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="va">$products</span> <span class="kw">as</span> <span class="va">$id</span> =&gt; <span class="va">$p</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span><span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">htmlspecialchars</span>(<span class="va">$p</span>[<span class="st">&#39;name&#39;</span>]) <span class="kw">?&gt;</span> <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> money(<span class="va">$p</span>[<span class="st">&#39;price&#39;</span>]) <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;hidden&quot;</span> name<span class="op">=</span><span class="st">&quot;action&quot;</span> value<span class="op">=</span><span class="st">&quot;add&quot;</span><span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;hidden&quot;</span> name<span class="op">=</span><span class="st">&quot;id&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$id</span><span class="st"> ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>button<span class="op">&gt;</span>ដាក់ក្នុងកន្ត្រក<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/templates/cart.php" download>lesson07/shop/templates/cart.php</a></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="op">&lt;</span>h1<span class="op">&gt;</span>កន្ត្រកទំនិញ<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="va">$cart</span> <span class="op">===</span> [])<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>កន្ត្រកទទេ។<span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">else</span><span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="va">$cart</span> <span class="kw">as</span> <span class="va">$id</span> =&gt; <span class="va">$qty</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span><span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">htmlspecialchars</span>(<span class="va">$products</span>[<span class="va">$id</span>][<span class="st">&#39;name&#39;</span>]) <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;hidden&quot;</span> name<span class="op">=</span><span class="st">&quot;id&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$id</span><span class="st"> ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;number&quot;</span> name<span class="op">=</span><span class="st">&quot;qty&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$qty</span><span class="st"> ?&gt;&quot;</span> <span class="fu">min</span><span class="op">=</span><span class="st">&quot;0&quot;</span> <span class="fu">max</span><span class="op">=</span><span class="st">&quot;99&quot;</span><span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>button name<span class="op">=</span><span class="st">&quot;action&quot;</span> value<span class="op">=</span><span class="st">&quot;update&quot;</span><span class="op">&gt;</span>កែចំនួន<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>button name<span class="op">=</span><span class="st">&quot;action&quot;</span> value<span class="op">=</span><span class="st">&quot;remove&quot;</span><span class="op">&gt;</span>លុប<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> money(<span class="va">$products</span>[<span class="va">$id</span>][<span class="st">&#39;price&#39;</span>] <span class="op">*</span> <span class="va">$qty</span>) <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>strong<span class="op">&gt;</span>សរុប៖ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> money(cartTotal(<span class="va">$cart</span><span class="ot">,</span> <span class="va">$products</span>)) <span class="kw">?&gt;</span><span class="op">&lt;/</span>strong<span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span><span class="op">&gt;&lt;</span>button name<span class="op">=</span><span class="st">&quot;action&quot;</span> value<span class="op">=</span><span class="st">&quot;clear&quot;</span><span class="op">&gt;</span>សម្អាតកន្ត្រក<span class="op">&lt;/</span>button<span class="op">&gt;&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/templates/not_found.php" download>lesson07/shop/templates/not_found.php</a></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="op">&lt;</span>h1<span class="op">&gt;</span><span class="dv">404</span><span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>p<span class="op">&gt;</span>រកទំព័រនេះមិនឃើញទេ។<span class="op">&lt;/</span>p<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson07/shop/templates/footer.php" download>lesson07/shop/templates/footer.php</a></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="op">&lt;</span>footer<span class="op">&gt;&lt;</span>small<span class="op">&gt;</span>ហាងតូច <span class="op">&amp;</span><span class="fu">copy</span><span class="ot">;</span> <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">date</span>(<span class="st">&#39;Y&#39;</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>small<span class="op">&gt;&lt;/</span>footer<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p>ដំណើរការ៖ <code>php -S localhost:8000 -t public</code> ក្នុងថត
+<code>shop</code>។</p>
+<p><strong>សង្កេត៖</strong> អនុគមន៍កន្ត្រកមិនប៉ះ <code>$_SESSION</code>
+ដោយផ្ទាល់ទេ។ វាទទួលអារេ ហើយឱ្យអារេថ្មី។
+ដូច្នេះអាចសាកល្បងដោយមិនចាំបាច់បើកកម្មវិធីរុករក។</p>
+<h2 id="s8">លំហាត់</h2>
+<ol type="1">
+<li>ប្រើ <code>setFlash()</code> ដើម្បីបង្ហាញ “បានបន្ថែមទៅកន្ត្រក”។</li>
+<li>បន្ថែមបញ្ចុះតម្លៃ ១០% ពេលសរុបលើស ១០០ ដុល្លារ។</li>
+<li>បង្កើតទំព័រលម្អិត <code>?page=product&amp;id=2</code> ដែលឱ្យ 404
+ពេលលេខមិនមាន។</li>
+<li>រក្សាទំព័រចុងក្រោយ ៣ ដែលអ្នកប្រើបានមើលក្នុង session។</li>
+</ol>
+<h2 id="s9">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ទិន្នន័យ session រក្សានៅឯណា ហើយអ្វីនៅក្នុងកម្មវិធីរុករក?</li>
+<li>ហេតុអ្វីមិនទទួលតម្លៃទំនិញពីប្រអប់ <code>hidden</code>?</li>
+<li>Front controller មានប្រយោជន៍អ្វី?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ទិន្នន័យនៅលើម៉ាស៊ីនមេ។ កម្មវិធីរុករកមានតែលេខសម្គាល់ session។</li>
+<li>ព្រោះអ្នកប្រើអាចកែ HTML ហើយផ្ញើតម្លៃ ១ សេន។</li>
+<li>កូដរួម ដូចជា session និងការពិនិត្យសិទ្ធិ នៅកន្លែងតែមួយ
+ហើយមានតែឯកសារមួយដែលបើកជាសាធារណៈ។</li>
+</ol>
+</div>
+</details>
+<h2 id="s10">សង្ខេប</h2>
+<ul>
+<li>Cookie នៅក្នុងកម្មវិធីរុករក ហើយ session នៅលើម៉ាស៊ីនមេ។</li>
+<li><code>session_start()</code>, <code>setcookie()</code> និង
+<code>header()</code> ត្រូវនៅមុនការបង្ហាញ។</li>
+<li>បំបែកតក្ក ពុម្ព និង front controller ចេញពីគ្នា។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ១៣, ១៤, ១៥; Bramer ជំពូក ១០; Wenz
+និង Hauser ជំពូក ១៤, ១៥។</p>
+<div class="pager"><a class="btn" href="lesson-06.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="7">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-08.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

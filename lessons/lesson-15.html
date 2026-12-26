@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ១៥៖ បទបង្ហាញគម្រោង និងរំឭកមេរៀន</title>
+<meta name="description" content="មេរៀនទី ១៥៖ បទបង្ហាញគម្រោង និងរំឭកមេរៀន">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html" aria-current=page>១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">១៥.១ ត្រៀមគម្រោងមុនបង្ហាញ</a></li><li><a href="#s3">១៥.២ គំរូ README</a></li><li><a href="#s4">១៥.៣ រចនាសម្ព័ន្ធបទបង្ហាញ ១៥ នាទី</a></li><li><a href="#s5">១៥.៤ រំឭកមេរៀន OOP</a></li><li><a href="#s6">១៥.៥ រំឭកមេរៀនមូលដ្ឋានទិន្នន័យ</a></li><li><a href="#s7">១៥.៦ រំឭកមេរៀនសុវត្ថិភាព</a></li><li><a href="#s8">អនុវត្ត៖ ដាក់ប្រគល់គម្រោង</a></li><li><a href="#s9">ប្រឡងសាកល្បង</a></li><li><a href="#s10">១៥.៧ រៀនបន្តអ្វីទៀត?</a></li><li><a href="#s11">សង្ខេប</a></li></ol></li></ol></nav><main id="main">
+<h1 id="មរនទ-១៥-បទបងហញគមរង-នងរឭកមរន">មេរៀនទី ១៥៖ បទបង្ហាញគម្រោង
+និងរំឭកមេរៀន</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>បង្ហាញគម្រោងក្រុមច្បាស់លាស់ក្នុងរយៈពេល ១៥ នាទី</li>
+<li>រៀបចំឯកសារដែលអ្នកផ្សេងអាចដំឡើងគម្រោងបាន</li>
+<li>ពន្យល់កូដផ្ទាល់ខ្លួន និងឆ្លើយសំណួរបច្ចេកទេស</li>
+<li>រំឭកចំណុចសំខាន់សម្រាប់ប្រឡងបញ្ចប់</li>
+</ul>
+<h2 id="s2">១៥.១ ត្រៀមគម្រោងមុនបង្ហាញ</h2>
+<p><strong>លក្ខខណ្ឌអប្បបរមា៖</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>លក្ខខណ្ឌ</th>
+<th>មេរៀន</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>តារាងយ៉ាងតិច ៤ ដែលមាន foreign key</td>
+<td>១១</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>CRUD ពេញលេញដោយ PDO និង prepared statement</td>
+<td>១២</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>ការចូលគណនីដែលមានតួនាទីយ៉ាងតិច ២</td>
+<td>១៣</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>ការពារ XSS និង CSRF លើទម្រង់ដែលកែប្រែទិន្នន័យ</td>
+<td>៥, ១៣</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>កូដ OOP តាម MVC និង Composer</td>
+<td>១០, ១៤</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>តេស្ត PHPUnit យ៉ាងតិច ៥</td>
+<td>១៤</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>ប្រវត្តិ commit របស់សមាជិកគ្រប់រូប</td>
+<td>៨</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>តេស្តដំឡើងស្អាត៖</strong> ឱ្យមិត្តម្នាក់ <code>git clone</code>
+គម្រោងលើកុំព្យូទ័រថ្មី ហើយធ្វើតាម README តែប៉ុណ្ណោះ។ បើគាត់ត្រូវសួរ README
+មិនទាន់គ្រប់គ្រាន់ទេ។</p>
+<h2 id="s3">១៥.២ គំរូ README</h2>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span><span class="fu"># ប្រព័ន្ធបណ្ណាល័យ</span></span>
+<span></span>
+<span>ប្រព័ន្ធសម្រាប់ខ្ចី និងសងសៀវភៅ។</span>
+<span></span>
+<span><span class="fu">## តម្រូវការ</span></span>
+<span><span class="ss">- </span>PHP 8.4, MySQL 8, Composer</span>
+<span></span>
+<span><span class="fu">## ការដំឡើង</span></span>
+<span><span class="ss">1. </span><span class="in">`git clone ...`</span> រួច <span class="in">`composer install`</span></span>
+<span><span class="ss">2. </span><span class="in">`mysql -u root -p &lt; database/schema.sql`</span></span>
+<span><span class="ss">3. </span>ចម្លង <span class="in">`.env.example`</span> ទៅ <span class="in">`.env`</span> ហើយបំពេញតម្លៃ</span>
+<span><span class="ss">4. </span><span class="in">`php -S localhost:8000 -t public`</span></span>
+<span></span>
+<span><span class="fu">## គណនីសាកល្បង</span></span>
+<span>បង្កើតដោយ <span class="in">`php bin/create_user.php`</span></span>
+<span></span>
+<span><span class="fu">## តេស្ត</span></span>
+<span><span class="in">`vendor/bin/phpunit`</span></span>
+<span></span>
+<span><span class="fu">## សមាជិក និងការទទួលខុសត្រូវ</span></span>
+<span>| ឈ្មោះ | ផ្នែក |</span>
+<span>|---|---|</span>
+<span>| ... | ... |</span></code></pre></div>
+</div>
+<h2 id="s4">១៥.៣ រចនាសម្ព័ន្ធបទបង្ហាញ ១៥ នាទី</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>នាទី</th>
+<th>ខ្លឹមសារ</th>
+<th>គន្លឹះ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>០–២</td>
+<td>បញ្ហា និងអ្នកប្រើ</td>
+<td>ប្រាប់ស្ថានភាពពិតមួយ</td>
+</tr>
+<tr class="even">
+<td>២–៧</td>
+<td>បង្ហាញកម្មវិធីផ្ទាល់</td>
+<td>ដើរតាមរឿងអ្នកប្រើម្នាក់ពីដើមដល់ចប់</td>
+</tr>
+<tr class="odd">
+<td>៧–៩</td>
+<td>ដ្យាក្រាម ER និងស្ថាបត្យកម្ម</td>
+<td>ពន្យល់ការសម្រេចចិត្ត មិនមែនអានតារាង</td>
+</tr>
+<tr class="even">
+<td>៩–១១</td>
+<td>កូដមួយផ្នែកដែលមោទនភាព និងសុវត្ថិភាព</td>
+<td>ជ្រើសតែ ១ ឬ ២ ឧទាហរណ៍</td>
+</tr>
+<tr class="odd">
+<td>១១–១៥</td>
+<td>សំណួរ និងចម្លើយ</td>
+<td>សមាជិកគ្រប់រូបឆ្លើយ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ត្រៀមផែនការបម្រុង៖</strong> រូបថតអេក្រង់ ឬវីដេអូខ្លី ករណីអ៊ីនធឺណិត
+ឬម៉ាស៊ីនមានបញ្ហា។ បញ្ចូលទិន្នន័យគំរូជាមុន ហើយពង្រីកអក្សរក្នុងកម្មវិធីសរសេរកូដ។</p>
+<p><strong>សំណួរដែលគេតែងសួរ៖</strong></p>
+<ul>
+<li>បង្ហាញកូដដែលអ្នកសរសេរផ្ទាល់ ហើយពន្យល់មួយបន្ទាត់ម្តង។</li>
+<li>ហេតុអ្វីតារាងនេះបំបែកជាពីរ?</li>
+<li>បើខ្ញុំប្តូរ <code>id</code> ក្នុង URL តើមានអ្វីកើតឡើង?</li>
+<li>បើមានពេល ៧ ថ្ងៃបន្ថែម តើអ្នកនឹងកែអ្វីមុនគេ?</li>
+</ul>
+<p>ពេលមិនដឹងចម្លើយ ចូរនិយាយត្រង់ៗ ហើយពន្យល់ពីរបៀបដែលអ្នកនឹងស្វែងរក។</p>
+<h2 id="s5">១៥.៤ រំឭកមេរៀន OOP</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>គំនិត</th>
+<th>ចងចាំ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Encapsulation</td>
+<td><code>private</code> និង method ដែលពិនិត្យច្បាប់</td>
+</tr>
+<tr class="even">
+<td>ការបន្តពូជ</td>
+<td>ទំនាក់ទំនង “ជាប្រភេទមួយនៃ”</td>
+</tr>
+<tr class="odd">
+<td>Interface</td>
+<td>កិច្ចសន្យា ហើយថ្នាក់មួយអាចមានច្រើន</td>
+</tr>
+<tr class="even">
+<td>Polymorphism</td>
+<td>ហៅ method ដដែលលើវត្ថុប្រភេទខុសគ្នា</td>
+</tr>
+<tr class="odd">
+<td>Exception</td>
+<td><code>throw</code>, <code>catch</code> តាមប្រភេទ,
+<code>finally</code></td>
+</tr>
+<tr class="even">
+<td>PSR-4</td>
+<td><code>App\A\B</code> នៅ <code>src/A/B.php</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">១៥.៥ រំឭកមេរៀនមូលដ្ឋានទិន្នន័យ</h2>
+<ul>
+<li>1NF៖ មួយក្រឡា មួយតម្លៃ។ 2NF៖ ពឹងលើ key ទាំងមូល។ 3NF៖ មិនពឹងលើលក្ខណៈមិនមែន
+key។</li>
+<li>M:N ត្រូវការតារាងកណ្តាល។</li>
+<li><code>INNER JOIN</code> យកតែជួរត្រូវគ្នា ហើយ <code>LEFT JOIN</code>
+រក្សាខាងឆ្វេងទាំងអស់។</li>
+<li><code>WHERE</code> មុនដាក់ជាក្រុម ហើយ <code>HAVING</code> ក្រោយ។</li>
+<li>Transaction៖ <code>beginTransaction()</code>, <code>commit()</code>,
+<code>rollBack()</code>។</li>
+</ul>
+<h2 id="s7">១៥.៦ រំឭកមេរៀនសុវត្ថិភាព</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ការវាយប្រហារ</th>
+<th>មូលហេតុ</th>
+<th>ការការពារ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL Injection</td>
+<td>ទិន្នន័យលាយជាមួយ SQL</td>
+<td>Prepared statement</td>
+</tr>
+<tr class="even">
+<td>XSS</td>
+<td>ទិន្នន័យលាយជាមួយ HTML</td>
+<td><code>htmlspecialchars()</code> ឬ Twig</td>
+</tr>
+<tr class="odd">
+<td>CSRF</td>
+<td>ម៉ាស៊ីនមេមិនដឹងប្រភពសំណើ</td>
+<td>Token និង <code>SameSite</code></td>
+</tr>
+<tr class="even">
+<td>Session fixation</td>
+<td>លេខ session មិនប្តូរ</td>
+<td><code>session_regenerate_id(true)</code></td>
+</tr>
+<tr class="odd">
+<td>ឯកសារគ្រោះថ្នាក់</td>
+<td>ជឿឈ្មោះ និងប្រភេទពីអ្នកប្រើ</td>
+<td><code>finfo</code> និងឈ្មោះថ្មី</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8">អនុវត្ត៖ ដាក់ប្រគល់គម្រោង</h2>
+<ol type="1">
+<li>បញ្ចូល branch ទាំងអស់ទៅ <code>main</code> ហើយដំណើរការតេស្ត។</li>
+<li>ធ្វើតេស្តដំឡើងស្អាតលើកុំព្យូទ័រមួយទៀត។</li>
+<li>ពិនិត្យថាគ្មាន <code>.env</code> ឬពាក្យសម្ងាត់ក្នុងឃ្លាំងកូដ។</li>
+<li>បង្កើតស្លាកជំនាន់៖ <code>git tag -a v1.0 -m "Final submission"</code> រួច
+<code>git push origin v1.0</code>។</li>
+<li>ដាក់ប្រគល់តំណ GitHub, README និងឯកសារ SQL។</li>
+</ol>
+<h2 id="s9">ប្រឡងសាកល្បង</h2>
+<p><strong>ផ្នែក ក៖ សំណួរខ្លី</strong></p>
+<ol type="1">
+<li>ពន្យល់ភាពខុសគ្នារវាងថ្នាក់អរូបី និង interface។</li>
+<li>តារាង
+<code>enrollments(student_id, course_id, course_title, grade)</code> មាន
+PK <code>(student_id, course_id)</code>។ វាបំពានទម្រង់ណា? កែវា។</li>
+<li>ហេតុអ្វី <code>ORDER BY :sort</code> មិនដំណើរការដូចការរំពឹងទុក?</li>
+</ol>
+<p><strong>ផ្នែក ខ៖ រកកំហុស</strong></p>
+<ol start="4" type="1">
+<li>រកចំណុចខ្សោយយ៉ាងតិច ៣ ក្នុងកូដនេះ៖</li>
+</ol>
+<div class="code">
+<pre class="text"><code>$id = $_GET[&#39;id&#39;];
+$pdo-&gt;query(&quot;DELETE FROM comments WHERE id = $id&quot;);
+echo &quot;បានលុប &quot; . $_GET[&#39;title&#39;];</code></pre>
+</div>
+<p><strong>ផ្នែក គ៖ សរសេរ SQL និងកូដ</strong></p>
+<ol start="5" type="1">
+<li>ប្រើ <code>shop</code> សរសេរ SQL បង្ហាញអតិថិជនទាំងអស់ និងចំនួនការបញ្ជាទិញ
+រួមទាំងអ្នកដែលមាន ០។</li>
+<li>សរសេរថ្នាក់ <code>Cart</code> ដែលមាន
+<code>add(int $productId, int $qty): void</code> និង
+<code>count(): int</code> ហើយបោះ exception ពេលចំនួនមិនត្រឹមត្រូវ។</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li><p>ថ្នាក់អរូបីអាចមានកូដ និងស្ថានភាពរួម តែបន្តពូជបានមួយ។ Interface កំណត់តែ method
+ហើយអាចអនុវត្តបានច្រើន។</p></li>
+<li><p>បំពាន 2NF ព្រោះ <code>course_title</code> ពឹងតែលើ
+<code>course_id</code>។ ផ្លាស់វាទៅតារាង
+<code>courses(id, title)</code>។</p></li>
+<li><p>ព្រោះ placeholder ជាតម្លៃ មិនមែនឈ្មោះជួរឈរ។ MySQL តម្រៀបតាមតម្លៃថេរ។
+ប្រើបញ្ជីអនុញ្ញាត។</p></li>
+<li><p>SQL Injection តាម <code>$id</code>; XSS តាម <code>title</code>;
+លុបដោយ GET; គ្មាន CSRF token; គ្មានការពិនិត្យសិទ្ធិ។</p></li>
+<li><p><code>SELECT c.name, COUNT(o.id) AS total FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name;</code></p></li>
+<li><p>កូដ៖</p></li>
+</ol>
+</div>
+</details>
+<div class="code"><div class="cap"><a href="../code/lesson15/Cart.php" download>lesson15/Cart.php</a></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">C</span>art</span>
+<span>{</span>
+<span>    <span class="co">/** </span><span class="an">@var</span><span class="co"> </span><span class="do">array</span><span class="kw">&lt;int</span><span class="ot">,int</span><span class="kw">&gt;</span><span class="co"> */</span></span>
+<span>    <span class="kw">private</span> <span class="dt">array</span> <span class="va">$items</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> add(<span class="dt">int</span> <span class="va">$productId</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$qty</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="cf">if</span> (<span class="va">$qty</span> <span class="op">&lt;=</span> <span class="dv">0</span>) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;ចំនួនត្រូវធំជាងសូន្យ&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="va">$this</span>-&gt;items[<span class="va">$productId</span>] <span class="op">=</span> (<span class="va">$this</span>-&gt;items[<span class="va">$productId</span>] <span class="op">??</span> <span class="dv">0</span>) <span class="op">+</span> <span class="va">$qty</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="fu">count</span>()<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="fu">array_sum</span>(<span class="va">$this</span>-&gt;items)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="va">$cart</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">C</span>art()<span class="ot">;</span></span>
+<span><span class="va">$cart</span>-&gt;add(<span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">;</span></span>
+<span><span class="va">$cart</span>-&gt;add(<span class="dv">1</span><span class="ot">,</span> <span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="va">$cart</span>-&gt;add(<span class="dv">5</span><span class="ot">,</span> <span class="dv">4</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$cart</span>-&gt;<span class="fu">count</span>()<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>7</code></pre>
+</div>
+<h2 id="s10">១៥.៧ រៀនបន្តអ្វីទៀត?</h2>
+<ul>
+<li><strong>Framework៖</strong> Laravel ឬ Symfony។ អ្នកនឹងស្គាល់ MVC, DI និង
+repository រួចហើយ។</li>
+<li><strong>API៖</strong> បង្កើតសេវា REST ដែលឱ្យ JSON។</li>
+<li><strong>ឧបករណ៍៖</strong> Docker, GitHub Actions និង PHPStan។</li>
+<li><strong>លំនាំរចនាបន្ថែម៖</strong> Strategy, Observer និង Decorator។</li>
+</ul>
+<h2 id="s11">សង្ខេប</h2>
+<ul>
+<li>គម្រោងល្អដំឡើងបានតាម README ដោយគ្មានជំនួយ។</li>
+<li>សមាជិកម្នាក់ៗត្រូវពន្យល់កូដរបស់ខ្លួនបាន។</li>
+<li>រំឭកដោយសរសេរកូដ និង SQL ផ្ទាល់ដៃ មិនមែនអានតែម្យ៉ាងទេ។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> កំណត់ចំណាំក្នុងថ្នាក់ និងកូដគម្រោងក្រុម។</p>
+<div class="pager"><a class="btn" href="lesson-14.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="15">សម្គាល់ថារៀនចប់</button><a class="btn main" href="../index.html">ត្រឡប់ទៅទំព័រដើម</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

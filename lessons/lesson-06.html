@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៦៖ ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</title>
+<meta name="description" content="មេរៀនទី ៦៖ ឯកសារ JSON និងការផ្ទុកឯកសារឡើង">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html" aria-current=page>៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៦.១ អាន និងសរសេរឯកសារ</a></li><li><a href="#s3">៦.២ ពិនិត្យមុនប្រើ</a></li><li><a href="#s4">៦.៣ JSON</a></li><li><a href="#s5">៦.៤ ការផ្ទុកឯកសារឡើង</a></li><li><a href="#s6">អនុវត្ត៖ សៀវភៅភ្ញៀវ</a></li><li><a href="#s7">៦.៥ ដែនកំណត់នៃឯកសារ</a></li><li><a href="#s8">លំហាត់</a></li><li><a href="#s9">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s10">សង្ខេប</a></li></ol></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៦-ឯកសរ-json-នងករផទកឯកសរឡង">មេរៀនទី ៦៖ ឯកសារ JSON
+និងការផ្ទុកឯកសារឡើង</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>អាន និងសរសេរឯកសារអត្ថបទដោយពិនិត្យកំហុស</li>
+<li>បម្លែងទិន្នន័យរវាងអារេ PHP និង JSON</li>
+<li>ទទួលឯកសារដែលអ្នកប្រើផ្ទុកឡើងដោយសុវត្ថិភាព</li>
+<li>ពន្យល់ដែនកំណត់នៃការរក្សាទុកទិន្នន័យក្នុងឯកសារ</li>
+</ul>
+<h2 id="s2">៦.១ អាន និងសរសេរឯកសារ</h2>
+<p>អថេរបាត់បង់ពេលកម្មវិធីចប់។ ឯកសាររក្សាទិន្នន័យទុកសម្រាប់លើកក្រោយ។</p>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$file</span> <span class="op">=</span> <span class="fu">sys_get_temp_dir</span>() <span class="op">.</span> <span class="st">&#39;/note.txt&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">file_put_contents</span>(<span class="va">$file</span><span class="ot">,</span> <span class="st">&quot;ជួរទី ១</span><span class="sc">\n</span><span class="st">&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">file_put_contents</span>(<span class="va">$file</span><span class="ot">,</span> <span class="st">&quot;ជួរទី ២</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="cn">FILE_APPEND</span> <span class="op">|</span> <span class="cn">LOCK_EX</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">echo</span> <span class="fu">file_get_contents</span>(<span class="va">$file</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$lines</span> <span class="op">=</span> <span class="fu">file</span>(<span class="va">$file</span><span class="ot">,</span> <span class="cn">FILE_IGNORE_NEW_LINES</span> <span class="op">|</span> <span class="cn">FILE_SKIP_EMPTY_LINES</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">count</span>(<span class="va">$lines</span>)<span class="ot">,</span> <span class="st">&quot; ជួរ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="fu">unlink</span>(<span class="va">$file</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">file_exists</span>(<span class="va">$file</span>))<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ជួរទី ១
+ជួរទី ២
+2 ជួរ
+bool(false)</code></pre>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>អនុគមន៍</th>
+<th>តួនាទី</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>file_get_contents()</code></td>
+<td>អានឯកសារទាំងមូលជាខ្សែអក្សរ</td>
+</tr>
+<tr class="even">
+<td><code>file_put_contents()</code></td>
+<td>សរសេរ (ជំនួសខ្លឹមសារចាស់)</td>
+</tr>
+<tr class="odd">
+<td><code>FILE_APPEND</code></td>
+<td>បន្ថែមនៅចុង ជំនួសការសរសេរជាន់លើ</td>
+</tr>
+<tr class="even">
+<td><code>LOCK_EX</code></td>
+<td>ចាក់សោឯកសារពេលសរសេរ</td>
+</tr>
+<tr class="odd">
+<td><code>file()</code></td>
+<td>អានជាអារេនៃជួរ</td>
+</tr>
+<tr class="even">
+<td><code>unlink()</code></td>
+<td>លុបឯកសារ</td>
+</tr>
+</tbody>
+</table></div>
+<p>ឯកសារធំៗគួរអានម្តងមួយជួរ ដោយ <code>fopen()</code>, <code>fgets()</code> និង
+<code>fclose()</code> ដើម្បីកុំឱ្យអស់អង្គចងចាំ។</p>
+<h2 id="s3">៦.២ ពិនិត្យមុនប្រើ</h2>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$dir</span> <span class="op">=</span> <span class="fu">sys_get_temp_dir</span>() <span class="op">.</span> <span class="st">&#39;/course-data&#39;</span><span class="ot">;</span></span>
+<span><span class="cf">if</span> (<span class="op">!</span><span class="fu">is_dir</span>(<span class="va">$dir</span>)) {</span>
+<span>    <span class="fu">mkdir</span>(<span class="va">$dir</span><span class="ot">,</span> <span class="bn">0755</span><span class="ot">,</span> <span class="kw">true</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span><span class="fu">var_dump</span>(<span class="fu">is_dir</span>(<span class="va">$dir</span>)<span class="ot">,</span> <span class="fu">is_writable</span>(<span class="va">$dir</span>))<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$path</span> <span class="op">=</span> <span class="va">$dir</span> <span class="op">.</span> <span class="st">&#39;/missing.txt&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">is_readable</span>(<span class="va">$path</span>) <span class="ot">?</span> <span class="st">&#39;អានបាន&#39;</span> <span class="ot">:</span> <span class="st">&#39;អានមិនបាន&#39;</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="fu">rmdir</span>(<span class="va">$dir</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>bool(true)
+bool(true)
+អានមិនបាន</code></pre>
+</div>
+<p>លេខ <code>0755</code> ជាសិទ្ធិក្នុង Linux៖ ម្ចាស់អាចសរសេរ
+ហើយអ្នកផ្សេងអាចតែអាន។ កុំប្រើ <code>0777</code> លើម៉ាស៊ីនមេពិត
+ព្រោះវាឱ្យអ្នកណាក៏សរសេរបាន។</p>
+<p><strong>ទីតាំងរក្សាទុក។</strong>
+ទិន្នន័យឯកជនត្រូវនៅ<strong>ក្រៅ</strong>ថតដែលម៉ាស៊ីនមេបង្ហាញជាសាធារណៈ។
+គម្រោងគំរូ៖</p>
+<div class="code">
+<pre class="text"><code>guestbook/
+├── data/          ← ឯកសារ JSON (មិនបើកតាមវេប)
+└── public/        ← ម៉ាស៊ីនមេបង្ហាញតែថតនេះ
+    ├── index.php
+    └── uploads/</code></pre>
+</div>
+<p>បើកម៉ាស៊ីនមេដោយ <code>php -S localhost:8000 -t public</code>។</p>
+<h2 id="s4">៦.៣ JSON</h2>
+<p><strong>JSON</strong> ជាទម្រង់អត្ថបទសម្រាប់ផ្លាស់ប្តូរទិន្នន័យ។
+ភាសាស្ទើរតែទាំងអស់អានវាបាន។</p>
+<div class="code">
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$book</span> <span class="op">=</span> [<span class="st">&#39;title&#39;</span> =&gt; <span class="st">&#39;រៀន PHP&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="fl">12.5</span><span class="ot">,</span> <span class="st">&#39;tags&#39;</span> =&gt; [<span class="st">&#39;web&#39;</span><span class="ot">,</span> <span class="st">&#39;php&#39;</span>]]<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$json</span> <span class="op">=</span> <span class="fu">json_encode</span>(<span class="va">$book</span><span class="ot">,</span> <span class="cn">JSON_PRETTY_PRINT</span> <span class="op">|</span> <span class="cn">JSON_UNESCAPED_UNICODE</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$json</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$back</span> <span class="op">=</span> <span class="fu">json_decode</span>(<span class="va">$json</span><span class="ot">,</span> <span class="kw">true</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$back</span>[<span class="st">&#39;tags&#39;</span>][<span class="dv">1</span>]<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>{
+    &quot;title&quot;: &quot;រៀន PHP&quot;,
+    &quot;price&quot;: 12.5,
+    &quot;tags&quot;: [
+        &quot;web&quot;,
+        &quot;php&quot;
+    ]
+}
+php</code></pre>
+</div>
+<ul>
+<li><code>JSON_UNESCAPED_UNICODE</code> រក្សាអក្សរខ្មែរឱ្យអានបាន ជំនួសទម្រង់
+<code>\u179a</code>។</li>
+<li>អាគុយម៉ង់ <code>true</code> ក្នុង <code>json_decode()</code>
+ឱ្យលទ្ធផលជាអារេ ជំនួសវត្ថុ។</li>
+</ul>
+<p>បើ JSON ខូច <code>json_decode()</code> ឱ្យ <code>null</code>
+ដោយស្ងៀមស្ងាត់។ បន្ថែម <code>JSON_THROW_ON_ERROR</code> ដើម្បីឱ្យវាបោះ
+exception៖</p>
+<div class="code">
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="cf">try</span> {</span>
+<span>    <span class="fu">json_decode</span>(<span class="st">&#39;{&quot;name&quot;: }&#39;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> flags<span class="ot">:</span> <span class="cn">JSON_THROW_ON_ERROR</span>)<span class="ot">;</span></span>
+<span>} <span class="cf">catch</span> (<span class="bu">JsonException</span> <span class="va">$e</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="st">&quot;JSON ខូច៖ &quot;</span><span class="ot">,</span> <span class="va">$e</span>-&gt;getMessage()<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>JSON ខូច៖ Syntax error</code></pre>
+</div>
+<p>យើងនឹងរៀន <code>try</code> និង <code>catch</code> លម្អិតនៅមេរៀនទី ១០។</p>
+<h2 id="s5">៦.៤ ការផ្ទុកឯកសារឡើង</h2>
+<p>ទម្រង់ត្រូវមាន <code>method="post"</code> និង
+<code>enctype="multipart/form-data"</code>។ បើភ្លេច <code>enctype</code>
+PHP ទទួលបានតែឈ្មោះឯកសារ។</p>
+<div class="code">
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode html"><code class="sourceCode html"><span><span class="dt">&lt;</span><span class="kw">form</span> <span class="er">method</span><span class="ot">=</span><span class="st">&quot;post&quot;</span> <span class="er">enctype</span><span class="ot">=</span><span class="st">&quot;multipart/form-data&quot;</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;file&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;photo&quot;</span> <span class="er">accept</span><span class="ot">=</span><span class="st">&quot;image/*&quot;</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">button</span><span class="dt">&gt;</span>ផ្ញើ<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div>
+</div>
+<p>PHP ដាក់ព័ត៌មានក្នុង <code>$_FILES['photo']</code>៖</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>កូនសោ</th>
+<th>ន័យ</th>
+<th>ជឿបានទេ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td>ឈ្មោះដើមពីអ្នកប្រើ</td>
+<td>មិនបាន</td>
+</tr>
+<tr class="even">
+<td><code>type</code></td>
+<td>ប្រភេទដែលកម្មវិធីរុករកប្រាប់</td>
+<td>មិនបាន</td>
+</tr>
+<tr class="odd">
+<td><code>tmp_name</code></td>
+<td>ទីតាំងបណ្តោះអាសន្ន</td>
+<td>បាន</td>
+</tr>
+<tr class="even">
+<td><code>error</code></td>
+<td>កូដកំហុស (<code>UPLOAD_ERR_OK</code> = 0)</td>
+<td>បាន</td>
+</tr>
+<tr class="odd">
+<td><code>size</code></td>
+<td>ទំហំជាបៃ</td>
+<td>បាន</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ហានិភ័យ៖</strong> បើអ្នកវាយប្រហារផ្ទុក <code>shell.php</code>
+ចូលក្នុងថតសាធារណៈ គាត់អាចដំណើរការកូដលើម៉ាស៊ីនមេ។ ដូច្នេះត្រូវអនុវត្តទាំង ៥ ចំណុច៖</p>
+<ol type="1">
+<li>ពិនិត្យ <code>error</code>។</li>
+<li>កំណត់ទំហំអតិបរមា។</li>
+<li>ពិនិត្យប្រភេទពិតពី<strong>ខ្លឹមសារ</strong>ឯកសារ ដោយ
+<code>finfo</code>។</li>
+<li>បង្កើតឈ្មោះថ្មីដោយចៃដន្យ និងជ្រើសកន្ទុយពីបញ្ជីអនុញ្ញាត។</li>
+<li>ផ្លាស់ទីដោយ <code>move_uploaded_file()</code>។</li>
+</ol>
+<p>ទំហំក៏ត្រូវបានកំណត់ក្នុង <code>php.ini</code> ដោយ
+<code>upload_max_filesize</code> និង <code>post_max_size</code>
+ផងដែរ។</p>
+<h2 id="s6">អនុវត្ត៖ សៀវភៅភ្ញៀវ</h2>
+<p><strong>គោលដៅ៖</strong> អ្នកប្រើទុកឈ្មោះ សារ និងរូបភាព។ ទិន្នន័យរក្សាជា
+JSON។</p>
+<p>ឯកសារទី ១ ផ្ទុកអនុគមន៍៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson06/guestbook.php" download>lesson06/guestbook.php</a></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">const</span> <span class="cn">DATA_FILE</span> <span class="op">=</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/data/messages.json&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">const</span> <span class="cn">UPLOAD_DIR</span> <span class="op">=</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/public/uploads&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">const</span> <span class="cn">MAX_SIZE</span> <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">1024</span> <span class="op">*</span> <span class="dv">1024</span><span class="ot">;</span> <span class="co">// 2 MB</span></span>
+<span><span class="kw">const</span> <span class="cn">IMAGE_TYPES</span> <span class="op">=</span> [</span>
+<span>    <span class="st">&#39;image/jpeg&#39;</span> =&gt; <span class="st">&#39;jpg&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;image/png&#39;</span> =&gt; <span class="st">&#39;png&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;image/webp&#39;</span> =&gt; <span class="st">&#39;webp&#39;</span><span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> loadMessages()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">is_file</span>(<span class="cn">DATA_FILE</span>)) {</span>
+<span>        <span class="cf">return</span> []<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> <span class="fu">json_decode</span>(<span class="fu">file_get_contents</span>(<span class="cn">DATA_FILE</span>)<span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> flags<span class="ot">:</span> <span class="cn">JSON_THROW_ON_ERROR</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> saveMessage(<span class="dt">string</span> <span class="va">$name</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$text</span><span class="ot">,</span> <span class="ot">?</span><span class="dt">string</span> <span class="va">$photo</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">is_dir</span>(<span class="fu">dirname</span>(<span class="cn">DATA_FILE</span>))) {</span>
+<span>        <span class="fu">mkdir</span>(<span class="fu">dirname</span>(<span class="cn">DATA_FILE</span>)<span class="ot">,</span> <span class="bn">0755</span><span class="ot">,</span> <span class="kw">true</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="va">$messages</span> <span class="op">=</span> loadMessages()<span class="ot">;</span></span>
+<span>    <span class="fu">array_unshift</span>(<span class="va">$messages</span><span class="ot">,</span> [</span>
+<span>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;text&#39;</span> =&gt; <span class="va">$text</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;photo&#39;</span> =&gt; <span class="va">$photo</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;time&#39;</span> =&gt; <span class="fu">date</span>(<span class="st">&#39;Y-m-d H:i&#39;</span>)<span class="ot">,</span></span>
+<span>    ])<span class="ot">;</span></span>
+<span>    <span class="va">$json</span> <span class="op">=</span> <span class="fu">json_encode</span>(</span>
+<span>        <span class="va">$messages</span><span class="ot">,</span></span>
+<span>        <span class="cn">JSON_PRETTY_PRINT</span> <span class="op">|</span> <span class="cn">JSON_UNESCAPED_UNICODE</span> <span class="op">|</span> <span class="cn">JSON_THROW_ON_ERROR</span></span>
+<span>    )<span class="ot">;</span></span>
+<span>    <span class="fu">file_put_contents</span>(<span class="cn">DATA_FILE</span><span class="ot">,</span> <span class="va">$json</span><span class="ot">,</span> <span class="cn">LOCK_EX</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="co">/** ពិនិត្យឯកសារ។ ឱ្យ [កន្ទុយ, កំហុស] */</span></span>
+<span><span class="kw">function</span> checkImage(<span class="dt">array</span> <span class="va">$file</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="va">$file</span>[<span class="st">&#39;error&#39;</span>] <span class="op">!==</span> <span class="cn">UPLOAD_ERR_OK</span>) {</span>
+<span>        <span class="cf">return</span> [<span class="kw">null</span><span class="ot">,</span> <span class="st">&#39;ការផ្ទុកឡើងបរាជ័យ&#39;</span>]<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">if</span> (<span class="va">$file</span>[<span class="st">&#39;size&#39;</span>] <span class="op">&gt;</span> <span class="cn">MAX_SIZE</span>) {</span>
+<span>        <span class="cf">return</span> [<span class="kw">null</span><span class="ot">,</span> <span class="st">&#39;រូបភាពធំជាង 2 MB&#39;</span>]<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="va">$mime</span> <span class="op">=</span> (<span class="kw">new</span> <span class="bu">finfo</span>(<span class="cn">FILEINFO_MIME_TYPE</span>))-&gt;<span class="fu">file</span>(<span class="va">$file</span>[<span class="st">&#39;tmp_name&#39;</span>])<span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="kw">isset</span>(<span class="cn">IMAGE_TYPES</span>[<span class="va">$mime</span>])) {</span>
+<span>        <span class="cf">return</span> [<span class="kw">null</span><span class="ot">,</span> <span class="st">&#39;ទទួលតែ JPG, PNG ឬ WebP&#39;</span>]<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> [<span class="cn">IMAGE_TYPES</span>[<span class="va">$mime</span>]<span class="ot">,</span> <span class="kw">null</span>]<span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p>ឯកសារទី ២ ជាទំព័រសាធារណៈ៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson06/public/index.php" download>lesson06/public/index.php</a></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../guestbook.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> e(<span class="dt">string</span> <span class="va">$s</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="fu">htmlspecialchars</span>(<span class="va">$s</span><span class="ot">,</span> <span class="cn">ENT_QUOTES</span><span class="ot">,</span> <span class="st">&#39;UTF-8&#39;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$name</span> <span class="op">=</span> <span class="va">$text</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$errors</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    <span class="va">$name</span> <span class="op">=</span> <span class="fu">trim</span>(<span class="dt">(string)</span> (<span class="va">$_POST</span>[<span class="st">&#39;name&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>))<span class="ot">;</span></span>
+<span>    <span class="va">$text</span> <span class="op">=</span> <span class="fu">trim</span>(<span class="dt">(string)</span> (<span class="va">$_POST</span>[<span class="st">&#39;text&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>))<span class="ot">;</span></span>
+<span>    <span class="va">$photo</span> <span class="op">=</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="va">$name</span> <span class="op">===</span> <span class="st">&#39;&#39;</span> <span class="op">||</span> <span class="fu">mb_strlen</span>(<span class="va">$name</span>) <span class="op">&gt;</span> <span class="dv">60</span>) {</span>
+<span>        <span class="va">$errors</span>[] <span class="op">=</span> <span class="st">&#39;ឈ្មោះត្រូវមាន ១ ដល់ ៦០ តួ&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">if</span> (<span class="va">$text</span> <span class="op">===</span> <span class="st">&#39;&#39;</span> <span class="op">||</span> <span class="fu">mb_strlen</span>(<span class="va">$text</span>) <span class="op">&gt;</span> <span class="dv">500</span>) {</span>
+<span>        <span class="va">$errors</span>[] <span class="op">=</span> <span class="st">&#39;សារត្រូវមាន ១ ដល់ ៥០០ តួ&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="va">$file</span> <span class="op">=</span> <span class="va">$_FILES</span>[<span class="st">&#39;photo&#39;</span>] <span class="op">??</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    <span class="va">$hasFile</span> <span class="op">=</span> <span class="va">$file</span> <span class="op">!==</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> <span class="va">$file</span>[<span class="st">&#39;error&#39;</span>] <span class="op">!==</span> <span class="cn">UPLOAD_ERR_NO_FILE</span><span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (<span class="va">$hasFile</span>) {</span>
+<span>        [<span class="va">$ext</span><span class="ot">,</span> <span class="va">$error</span>] <span class="op">=</span> checkImage(<span class="va">$file</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">if</span> (<span class="va">$error</span> <span class="op">!==</span> <span class="kw">null</span>) {</span>
+<span>            <span class="va">$errors</span>[] <span class="op">=</span> <span class="va">$error</span><span class="ot">;</span></span>
+<span>        }</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="va">$errors</span> <span class="op">===</span> []) {</span>
+<span>        <span class="cf">if</span> (<span class="va">$hasFile</span>) {</span>
+<span>            <span class="cf">if</span> (<span class="op">!</span><span class="fu">is_dir</span>(<span class="cn">UPLOAD_DIR</span>)) {</span>
+<span>                <span class="fu">mkdir</span>(<span class="cn">UPLOAD_DIR</span><span class="ot">,</span> <span class="bn">0755</span><span class="ot">,</span> <span class="kw">true</span>)<span class="ot">;</span></span>
+<span>            }</span>
+<span>            <span class="va">$photo</span> <span class="op">=</span> <span class="fu">bin2hex</span>(<span class="fu">random_bytes</span>(<span class="dv">16</span>)) <span class="op">.</span> <span class="st">&#39;.&#39;</span> <span class="op">.</span> <span class="va">$ext</span><span class="ot">;</span></span>
+<span>            <span class="fu">move_uploaded_file</span>(<span class="va">$file</span>[<span class="st">&#39;tmp_name&#39;</span>]<span class="ot">,</span> <span class="cn">UPLOAD_DIR</span> <span class="op">.</span> <span class="st">&#39;/&#39;</span> <span class="op">.</span> <span class="va">$photo</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        saveMessage(<span class="va">$name</span><span class="ot">,</span> <span class="va">$text</span><span class="ot">,</span> <span class="va">$photo</span>)<span class="ot">;</span></span>
+<span>        <span class="fu">header</span>(<span class="st">&#39;Location: index.php&#39;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> <span class="dv">303</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">exit</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span><span class="va">$messages</span> <span class="op">=</span> loadMessages()<span class="ot">;</span></span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>សៀវភៅភ្ញៀវ<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;</span>សៀវភៅភ្ញៀវ<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="va">$errors</span> <span class="kw">as</span> <span class="va">$error</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p style<span class="op">=</span><span class="st">&quot;color:#b91c1c&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$error</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span></span>
+<span><span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span> enctype<span class="op">=</span><span class="st">&quot;multipart/form-data&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>input name<span class="op">=</span><span class="st">&quot;name&quot;</span> placeholder<span class="op">=</span><span class="st">&quot;ឈ្មោះ&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$name</span><span class="st">) ?&gt;&quot;</span><span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>textarea name<span class="op">=</span><span class="st">&quot;text&quot;</span> placeholder<span class="op">=</span><span class="st">&quot;សារ&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$text</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>textarea<span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>input type<span class="op">=</span><span class="st">&quot;file&quot;</span> name<span class="op">=</span><span class="st">&quot;photo&quot;</span> accept<span class="op">=</span><span class="st">&quot;image/*&quot;</span><span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>button<span class="op">&gt;</span>ផ្ញើ<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="va">$messages</span> <span class="kw">as</span> <span class="va">$m</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>article<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>h3<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$m</span>[<span class="st">&#39;name&#39;</span>]) <span class="kw">?&gt;</span> <span class="op">&lt;</span>small<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$m</span>[<span class="st">&#39;time&#39;</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>small<span class="op">&gt;&lt;/</span>h3<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">nl2br</span>(e(<span class="va">$m</span>[<span class="st">&#39;text&#39;</span>])) <span class="kw">?&gt;</span><span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="va">$m</span>[<span class="st">&#39;photo&#39;</span>] <span class="op">!==</span> <span class="kw">null</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;</span>img src<span class="op">=</span><span class="st">&quot;uploads/&lt;?= e(</span><span class="va">$m</span>[<span class="er">&#39;</span><span class="st">photo&#39;]) ?&gt;&quot;</span> width<span class="op">=</span><span class="st">&quot;200&quot;</span> alt<span class="op">=</span><span class="st">&quot;រូបភាពពី &lt;?= e(</span><span class="va">$m</span>[<span class="er">&#39;</span><span class="st">name&#39;]) ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;/</span>article<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p><code>nl2br()</code> បម្លែងការចុះបន្ទាត់ជា <code>&lt;br&gt;</code>។
+ត្រូវហៅវា<strong>ក្រោយ</strong> <code>e()</code> មិនមែនមុនទេ។</p>
+<p><strong>សាកល្បង៖</strong> ប្តូរឈ្មោះ <code>test.txt</code> ទៅ
+<code>test.jpg</code> រួចផ្ទុកឡើង។ កម្មវិធីត្រូវបដិសេធ ព្រោះ <code>finfo</code>
+អានខ្លឹមសារពិត។</p>
+<h2 id="s7">៦.៥ ដែនកំណត់នៃឯកសារ</h2>
+<p>ពេលអ្នកប្រើពីរនាក់ផ្ញើសារក្នុងពេលតែមួយ ទាំងពីរអាចអានទិន្នន័យចាស់
+ហើយអ្នកទីពីរសរសេរជាន់លើអ្នកទីមួយ។ <code>LOCK_EX</code> ការពារតែពេលសរសេរ
+មិនការពារចន្លោះរវាងអាន និងសរសេរទេ។ លើសពីនេះ ការស្វែងរកត្រូវអានឯកសារទាំងមូល។
+បញ្ហាទាំងនេះជាហេតុផលដែលយើងប្រើ MySQL ចាប់ពីមេរៀនទី ១១។</p>
+<h2 id="s8">លំហាត់</h2>
+<ol type="1">
+<li>បន្ថែមការរាប់ចំនួនអ្នកចូលមើលទំព័រ ដោយរក្សាក្នុង
+<code>data/counter.txt</code>។</li>
+<li>នាំចេញសារទាំងអស់ជា CSV ដោយប្រើ <code>fputcsv()</code>។</li>
+<li>បង្ហាញតែ ៥ សារក្នុងមួយទំព័រ ដោយប្រើ <code>?page=2</code> និង
+<code>array_slice()</code>។</li>
+</ol>
+<h2 id="s9">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វីមិនត្រូវជឿ <code>$_FILES['photo']['type']</code>?</li>
+<li><code>enctype="multipart/form-data"</code> សម្រាប់អ្វី?</li>
+<li>ហេតុអ្វីត្រូវប្តូរឈ្មោះឯកសារដែលផ្ទុកឡើង?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ព្រោះវាមកពីកម្មវិធីរុករក ហើយអ្នកវាយប្រហារអាចកែវាបាន។</li>
+<li>ដើម្បីឱ្យខ្លឹមសារឯកសារត្រូវបានផ្ញើជាមួយទម្រង់។</li>
+<li>ដើម្បីការពារការសរសេរជាន់លើឯកសារចាស់ ឈ្មោះដែលមានទីតាំងថត និងកន្ទុយគ្រោះថ្នាក់ដូចជា
+<code>.php</code>។</li>
+</ol>
+</div>
+</details>
+<h2 id="s10">សង្ខេប</h2>
+<ul>
+<li>ពិនិត្យអត្ថិភាព និងសិទ្ធិមុនអាន ឬសរសេរ។</li>
+<li>JSON រក្សារចនាសម្ព័ន្ធទិន្នន័យ។ ប្រើ <code>JSON_THROW_ON_ERROR</code>។</li>
+<li>ឯកសារពីអ្នកប្រើត្រូវពិនិត្យខ្លឹមសារ ទំហំ និងដាក់ឈ្មោះថ្មី។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ៩; Bramer ជំពូក ៧; Wenz និង Hauser
+ជំពូក ១៣, ២៥។</p>
+<div class="pager"><a class="btn" href="lesson-05.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="6">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-07.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

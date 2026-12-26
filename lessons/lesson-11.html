@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ១១៖ ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</title>
+<meta name="description" content="មេរៀនទី ១១៖ ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html" aria-current=page>១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">១១.១ មូលដ្ឋានទិន្នន័យទំនាក់ទំនង</a></li><li><a href="#s3">១១.២ ពីតម្រូវការទៅដ្យាក្រាម ER</a></li><li><a href="#s4">១១.៣ ការធ្វើឱ្យមានទម្រង់ធម្មតា
+(normalization)</a></li><li><a href="#s5">១១.៤ បង្កើតមូលដ្ឋានទិន្នន័យ</a></li><li><a href="#s6">១១.៥ អានទិន្នន័យដោយ SELECT</a></li><li><a href="#s7">១១.៦ ភ្ជាប់តារាងដោយ JOIN</a></li><li><a href="#s8">១១.៧ សង្ខេបដោយ GROUP BY</a></li><li><a href="#s9">១១.៨ កែ និងលុប</a></li><li><a href="#s10">១១.៩ Index</a></li><li><a href="#s11">អនុវត្ត៖ រចនាមូលដ្ឋានទិន្នន័យគម្រោងក្រុម</a></li><li><a href="#s12">លំហាត់</a></li><li><a href="#s13">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s14">សង្ខេប</a></li></ol></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-១១-កររចនមលដឋនទនននយ-នង-sql">មេរៀនទី ១១៖ ការរចនាមូលដ្ឋានទិន្នន័យ និង
+SQL</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>រចនាតារាង និងទំនាក់ទំនងពីតម្រូវការជាក់ស្តែង</li>
+<li>បម្លែងតារាងមិនល្អឱ្យដល់ទម្រង់ធម្មតាទី ៣ (3NF)</li>
+<li>សរសេរ <code>CREATE</code>, <code>INSERT</code>, <code>SELECT</code>,
+<code>UPDATE</code> និង <code>DELETE</code></li>
+<li>ភ្ជាប់តារាងដោយ <code>JOIN</code> និងសង្ខេបទិន្នន័យដោយ
+<code>GROUP BY</code></li>
+</ul>
+<h2 id="s2">១១.១ មូលដ្ឋានទិន្នន័យទំនាក់ទំនង</h2>
+<p><strong>មូលដ្ឋានទិន្នន័យទំនាក់ទំនង</strong> រក្សាទិន្នន័យក្នុងតារាង។</p>
+<ul>
+<li><strong>ជួរដេក</strong> (row) ជាកំណត់ត្រាមួយ ឧទាហរណ៍ផលិតផលមួយ។</li>
+<li><strong>ជួរឈរ</strong> (column) ជាលក្ខណៈមួយ ឧទាហរណ៍តម្លៃ។</li>
+<li><strong>Primary key (PK)</strong> សម្គាល់ជួរដេកនីមួយៗដោយមិនស្ទួន។</li>
+<li><strong>Foreign key (FK)</strong> ចង្អុលទៅ primary key
+នៃតារាងផ្សេង។</li>
+</ul>
+<p><strong>SQL</strong> ជាភាសាសម្រាប់ធ្វើការជាមួយមូលដ្ឋានទិន្នន័យ។
+អ្នកប្រាប់ថា<strong>ចង់បានអ្វី</strong> ហើយ MySQL សម្រេចវិធីរក។</p>
+<h2 id="s3">១១.២ ពីតម្រូវការទៅដ្យាក្រាម ER</h2>
+<p>តម្រូវការ៖ “ហាងមានផលិតផលតាមប្រភេទ។ អតិថិជនម្នាក់អាចបញ្ជាទិញច្រើនដង។
+ការបញ្ជាទិញមួយមានផលិតផលច្រើន”។</p>
+<ol type="1">
+<li><strong>រកនាម</strong>៖ ប្រភេទ ផលិតផល អតិថិជន ការបញ្ជាទិញ។
+នាមទាំងនេះក្លាយជាតារាង។</li>
+<li><strong>រកទំនាក់ទំនង</strong>៖ តើមួយទៅច្រើន (1:N) ឬច្រើនទៅច្រើន (M:N)?</li>
+<li><strong>ដោះស្រាយ M:N</strong>៖ បង្កើតតារាងកណ្តាល
+<code>order_items</code>។</li>
+</ol>
+<div class="code">
+<pre class="text"><code>categories 1 ----- N products
+customers  1 ----- N orders
+orders     1 ----- N order_items N ----- 1 products
+
++--------------+     +--------------+     +--------------+
+| categories   |     | products     |     | order_items  |
++--------------+     +--------------+     +--------------+
+| PK id        |&lt;-+  | PK id        |&lt;-+  | PK order_id  |--+
+|    name      |  +--| FK category_id|  +--| PK product_id|  |
++--------------+     |    name      |     |    quantity  |  |
+                     |    price     |     |    unit_price|  |
+                     |    stock     |     +--------------+  |
+                     +--------------+                       |
++--------------+     +--------------+                       |
+| customers    |     | orders       |                       |
++--------------+     +--------------+                       |
+| PK id        |&lt;-+  | PK id        |&lt;----------------------+
+|    name      |  +--| FK customer_id|
+|    email     |     |    ordered_at|
++--------------+     +--------------+</code></pre>
+</div>
+<p>FK នៅខាង “ច្រើន” ជានិច្ច។</p>
+<h2 id="s4">១១.៣ ការធ្វើឱ្យមានទម្រង់ធម្មតា
+(normalization)</h2>
+<p>ពិចារណាតារាងមួយដែលដាក់អ្វីៗទាំងអស់ចូលគ្នា៖</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>order_id</th>
+<th>customer</th>
+<th>phone</th>
+<th>products</th>
+<th>category</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>សុខា</td>
+<td>012111</td>
+<td>Mouse, Keyboard</td>
+<td>គ្រឿងបន្ថែម</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>សុខា</td>
+<td>012111</td>
+<td>Monitor</td>
+<td>អេក្រង់</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>បញ្ហា៖</strong> ប្តូរលេខទូរស័ព្ទត្រូវកែច្រើនជួរ (update anomaly)។
+មិនអាចបន្ថែមផលិតផលដែលមិនទាន់លក់ (insert anomaly)។ លុបការបញ្ជាទិញទី ២ បាត់ព័ត៌មាន
+Monitor (delete anomaly)។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>ទម្រង់</th>
+<th>ច្បាប់</th>
+<th>ការកែ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1NF</td>
+<td>ក្រឡានីមួយៗមានតម្លៃតែមួយ</td>
+<td>បំបែក “Mouse, Keyboard” ជាជួរដាច់គ្នា</td>
+</tr>
+<tr class="even">
+<td>2NF</td>
+<td>1NF ហើយលក្ខណៈពឹងលើ PK <strong>ទាំងមូល</strong></td>
+<td>ឈ្មោះផលិតផលពឹងតែលើ <code>product_id</code> ដូច្នេះផ្លាស់ទៅ
+<code>products</code></td>
+</tr>
+<tr class="odd">
+<td>3NF</td>
+<td>2NF ហើយលក្ខណៈមិនពឹងលើលក្ខណៈមិនមែន key</td>
+<td>លេខទូរស័ព្ទពឹងលើអតិថិជន ដូច្នេះផ្លាស់ទៅ <code>customers</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ចងចាំងាយៗ៖ <strong>“រាល់ព័ត៌មានពឹងលើ key, key ទាំងមូល និងគ្មានអ្វីក្រៅពី
+key”</strong>។</p>
+<div class="note">
+<p><code>unit_price</code> ក្នុង <code>order_items</code> មើលទៅស្ទួនជាមួយ
+<code>products.price</code> ប៉ុន្តែវាត្រឹមត្រូវ។
+វារក្សា<strong>តម្លៃនៅពេលទិញ</strong>។ បើហាងឡើងថ្លៃ
+វិក្កយបត្រចាស់មិនត្រូវប្រែប្រួលទេ។</p>
+</div>
+<h2 id="s5">១១.៤ បង្កើតមូលដ្ឋានទិន្នន័យ</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រភេទ</th>
+<th>ប្រើសម្រាប់</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INT UNSIGNED</code></td>
+<td>លេខសម្គាល់ ចំនួន</td>
+</tr>
+<tr class="even">
+<td><code>DECIMAL(10,2)</code></td>
+<td>ប្រាក់ (ជាក់លាក់ មិនដូច <code>FLOAT</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>VARCHAR(100)</code></td>
+<td>អត្ថបទខ្លី</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td>អត្ថបទវែង</td>
+</tr>
+<tr class="odd">
+<td><code>DATE</code>, <code>DATETIME</code></td>
+<td>កាលបរិច្ឆេទ និងពេលវេលា</td>
+</tr>
+<tr class="even">
+<td><code>BOOLEAN</code></td>
+<td>ពិត ឬមិនពិត (រក្សាជា 0 ឬ 1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>ប្រើ <code>utf8mb4</code> ដើម្បីគាំទ្រអក្សរខ្មែរ និងសញ្ញា emoji ទាំងអស់។</p>
+<div class="code"><div class="cap"><a href="../code/lesson11/shop.sql" download>lesson11/shop.sql</a></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">SET</span> NAMES utf8mb4;</span>
+<span><span class="kw">DROP</span> <span class="kw">DATABASE</span> <span class="cf">IF</span> <span class="kw">EXISTS</span> shop;</span>
+<span><span class="kw">CREATE</span> <span class="kw">DATABASE</span> shop <span class="dt">CHARACTER</span> <span class="kw">SET</span> utf8mb4 COLLATE utf8mb4_unicode_ci;</span>
+<span><span class="kw">USE</span> shop;</span>
+<span></span>
+<span><span class="kw">CREATE</span> <span class="kw">TABLE</span> categories (</span>
+<span>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span>    name <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span></span>
+<span>);</span>
+<span></span>
+<span><span class="kw">CREATE</span> <span class="kw">TABLE</span> products (</span>
+<span>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span>    category_id <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    name <span class="dt">VARCHAR</span>(<span class="dv">150</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    price <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    stock <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">0</span>,</span>
+<span>    <span class="kw">CONSTRAINT</span> chk_price <span class="kw">CHECK</span> (price <span class="op">&gt;=</span> <span class="dv">0</span>),</span>
+<span>    <span class="kw">CONSTRAINT</span> fk_product_category</span>
+<span>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (category_id) <span class="kw">REFERENCES</span> categories(<span class="kw">id</span>)</span>
+<span>        <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">RESTRICT</span></span>
+<span>);</span>
+<span></span>
+<span><span class="kw">CREATE</span> <span class="kw">TABLE</span> customers (</span>
+<span>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span>    name <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    email <span class="dt">VARCHAR</span>(<span class="dv">190</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span></span>
+<span>);</span>
+<span></span>
+<span><span class="kw">CREATE</span> <span class="kw">TABLE</span> orders (</span>
+<span>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span>    customer_id <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    ordered_at DATETIME <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span>    <span class="kw">CONSTRAINT</span> fk_order_customer</span>
+<span>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (customer_id) <span class="kw">REFERENCES</span> customers(<span class="kw">id</span>)</span>
+<span>);</span>
+<span></span>
+<span><span class="kw">CREATE</span> <span class="kw">TABLE</span> order_items (</span>
+<span>    order_id <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    product_id <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    quantity <span class="dt">INT</span> UNSIGNED <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    unit_price <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (order_id, product_id),</span>
+<span>    <span class="kw">CONSTRAINT</span> fk_item_order <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (order_id)</span>
+<span>        <span class="kw">REFERENCES</span> orders(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span>,</span>
+<span>    <span class="kw">CONSTRAINT</span> fk_item_product <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (product_id)</span>
+<span>        <span class="kw">REFERENCES</span> products(<span class="kw">id</span>)</span>
+<span>);</span>
+<span></span>
+<span><span class="kw">INSERT</span> <span class="kw">INTO</span> categories (name) <span class="kw">VALUES</span></span>
+<span>    (<span class="st">&#39;គ្រឿងបន្ថែម&#39;</span>), (<span class="st">&#39;អេក្រង់&#39;</span>), (<span class="st">&#39;បណ្តាញ&#39;</span>);</span>
+<span></span>
+<span><span class="kw">INSERT</span> <span class="kw">INTO</span> products (category_id, name, price, stock) <span class="kw">VALUES</span></span>
+<span>    (<span class="dv">1</span>, <span class="st">&#39;Keyboard&#39;</span>, <span class="fl">15.00</span>, <span class="dv">10</span>),</span>
+<span>    (<span class="dv">1</span>, <span class="st">&#39;Mouse&#39;</span>, <span class="fl">8.50</span>, <span class="dv">25</span>),</span>
+<span>    (<span class="dv">2</span>, <span class="st">&#39;Monitor 24&quot;&#39;</span>, <span class="fl">120.00</span>, <span class="dv">4</span>),</span>
+<span>    (<span class="dv">2</span>, <span class="st">&#39;Monitor 27&quot;&#39;</span>, <span class="fl">185.00</span>, <span class="dv">0</span>);</span>
+<span></span>
+<span><span class="kw">INSERT</span> <span class="kw">INTO</span> customers (name, email) <span class="kw">VALUES</span></span>
+<span>    (<span class="st">&#39;សុខា&#39;</span>, <span class="st">&#39;sokha@example.com&#39;</span>),</span>
+<span>    (<span class="st">&#39;ដារ៉ា&#39;</span>, <span class="st">&#39;dara@example.com&#39;</span>),</span>
+<span>    (<span class="st">&#39;បុប្ផា&#39;</span>, <span class="st">&#39;bopha@example.com&#39;</span>);</span>
+<span></span>
+<span><span class="kw">INSERT</span> <span class="kw">INTO</span> orders (customer_id, ordered_at) <span class="kw">VALUES</span></span>
+<span>    (<span class="dv">1</span>, <span class="st">&#39;2026-11-02 09:15:00&#39;</span>),</span>
+<span>    (<span class="dv">1</span>, <span class="st">&#39;2026-11-20 14:40:00&#39;</span>),</span>
+<span>    (<span class="dv">2</span>, <span class="st">&#39;2026-12-05 10:05:00&#39;</span>);</span>
+<span></span>
+<span><span class="kw">INSERT</span> <span class="kw">INTO</span> order_items (order_id, product_id, quantity, unit_price) <span class="kw">VALUES</span></span>
+<span>    (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">15.00</span>),</span>
+<span>    (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">8.50</span>),</span>
+<span>    (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="fl">120.00</span>),</span>
+<span>    (<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="fl">8.50</span>);</span></code></pre></div>
+</div>
+<p>ដំណើរការ៖ <code>mysql -u root -p &lt; shop.sql</code></p>
+<ul>
+<li><code>SET NAMES utf8mb4</code> ប្រាប់ MySQL ថាឯកសារនេះជា UTF-8។ បើភ្លេច
+អក្សរខ្មែរអាចត្រូវរក្សាទុកខុស។</li>
+<li><code>RESTRICT</code> ហាមលុបប្រភេទដែលនៅមានផលិតផល។</li>
+<li><code>CASCADE</code> លុបមុខទំនិញដោយស្វ័យប្រវត្តិ ពេលលុបការបញ្ជាទិញ។</li>
+</ul>
+<div class="warn">
+<p>ជួរ <code>DROP DATABASE</code> លុបទិន្នន័យចាស់ទាំងអស់។ វាសមសម្រាប់តែការរៀន។</p>
+</div>
+<h2 id="s6">១១.៥ អានទិន្នន័យដោយ <code>SELECT</code></h2>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">SELECT</span> name, price</span>
+<span><span class="kw">FROM</span> products</span>
+<span><span class="kw">WHERE</span> price <span class="kw">BETWEEN</span> <span class="dv">5</span> <span class="kw">AND</span> <span class="dv">130</span> <span class="kw">AND</span> stock <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span><span class="kw">ORDER</span> <span class="kw">BY</span> price <span class="kw">DESC</span></span>
+<span><span class="kw">LIMIT</span> <span class="dv">2</span>;</span></code></pre></div>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>name</th>
+<th>price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Monitor 24”</td>
+<td>120.00</td>
+</tr>
+<tr class="even">
+<td>Keyboard</td>
+<td>15.00</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>LIKE 'Mon%'</code> រកអត្ថបទផ្តើមដោយ Mon។ <code>%</code>
+ជំនួសតួអក្សរប៉ុន្មានក៏បាន។</li>
+<li><code>IN (1, 2)</code> រកតម្លៃក្នុងបញ្ជី។</li>
+<li><code>IS NULL</code> រកតម្លៃទទេ។ កុំសរសេរ <code>= NULL</code>
+ព្រោះវាមិនដែលពិត។</li>
+</ul>
+<h2 id="s7">១១.៦ ភ្ជាប់តារាងដោយ <code>JOIN</code></h2>
+<p><code>INNER JOIN</code> ឱ្យតែជួរដែលត្រូវគ្នាទាំងសងខាង៖</p>
+<div class="code">
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">SELECT</span> p.name <span class="kw">AS</span> product, c.name <span class="kw">AS</span> <span class="kw">category</span></span>
+<span><span class="kw">FROM</span> products <span class="kw">AS</span> p</span>
+<span><span class="kw">INNER</span> <span class="kw">JOIN</span> categories <span class="kw">AS</span> c <span class="kw">ON</span> c.<span class="kw">id</span> <span class="op">=</span> p.category_id</span>
+<span><span class="kw">ORDER</span> <span class="kw">BY</span> p.<span class="kw">id</span>;</span></code></pre></div>
+</div>
+<p><code>LEFT JOIN</code> រក្សាជួរទាំងអស់ខាងឆ្វេង ទោះគ្មានអ្វីត្រូវគ្នា។ វាឆ្លើយសំណួរ
+“ប្រភេទណាមិនទាន់មានផលិតផល?”៖</p>
+<div class="code">
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">SELECT</span> c.name</span>
+<span><span class="kw">FROM</span> categories <span class="kw">AS</span> c</span>
+<span><span class="kw">LEFT</span> <span class="kw">JOIN</span> products <span class="kw">AS</span> p <span class="kw">ON</span> p.category_id <span class="op">=</span> c.<span class="kw">id</span></span>
+<span><span class="kw">WHERE</span> p.<span class="kw">id</span> <span class="kw">IS</span> <span class="kw">NULL</span>;</span></code></pre></div>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>បណ្តាញ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8">១១.៧ សង្ខេបដោយ <code>GROUP BY</code></h2>
+<div class="code">
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">SELECT</span> cu.name, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> o.<span class="kw">id</span>) <span class="kw">AS</span> orders,</span>
+<span>       <span class="fu">SUM</span>(oi.quantity <span class="op">*</span> oi.unit_price) <span class="kw">AS</span> total</span>
+<span><span class="kw">FROM</span> customers <span class="kw">AS</span> cu</span>
+<span><span class="kw">JOIN</span> orders <span class="kw">AS</span> o <span class="kw">ON</span> o.customer_id <span class="op">=</span> cu.<span class="kw">id</span></span>
+<span><span class="kw">JOIN</span> order_items <span class="kw">AS</span> oi <span class="kw">ON</span> oi.order_id <span class="op">=</span> o.<span class="kw">id</span></span>
+<span><span class="kw">GROUP</span> <span class="kw">BY</span> cu.<span class="kw">id</span>, cu.name</span>
+<span><span class="kw">HAVING</span> total <span class="op">&gt;</span> <span class="dv">10</span></span>
+<span><span class="kw">ORDER</span> <span class="kw">BY</span> total <span class="kw">DESC</span>;</span></code></pre></div>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>name</th>
+<th>orders</th>
+<th>total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>សុខា</td>
+<td>2</td>
+<td>152.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>WHERE</code> ច្រោះជួរ<strong>មុន</strong>ដាក់ជាក្រុម។
+<code>HAVING</code> ច្រោះក្រុម<strong>ក្រោយ</strong>គណនា។ ដារ៉ាទិញសរុប ៨.៥០
+ដុល្លារ ដូច្នេះ <code>HAVING</code> ដកចេញ។</p>
+<h2 id="s9">១១.៨ កែ និងលុប</h2>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">UPDATE</span> products <span class="kw">SET</span> price <span class="op">=</span> <span class="fl">16.00</span>, stock <span class="op">=</span> stock <span class="op">+</span> <span class="dv">5</span> <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1</span>;</span>
+<span><span class="kw">DELETE</span> <span class="kw">FROM</span> products <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">4</span>;</span></code></pre></div>
+</div>
+<div class="warn">
+<p>បើភ្លេច <code>WHERE</code> ពាក្យបញ្ជាប៉ះពាល់<strong>ជួរទាំងអស់</strong>។
+សរសេរ <code>SELECT</code> ជាមួយ <code>WHERE</code> ដដែលជាមុន ពិនិត្យលទ្ធផល
+រួចទើបប្តូរជា <code>UPDATE</code> ឬ <code>DELETE</code>។</p>
+</div>
+<h2 id="s10">១១.៩ Index</h2>
+<p><strong>Index</strong> ដូចជាបញ្ជីពាក្យនៅចុងសៀវភៅ៖
+វាជួយរកលឿនដោយមិនអានទាំងមូល។</p>
+<div class="code">
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_products_name <span class="kw">ON</span> products (name);</span>
+<span><span class="kw">EXPLAIN</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products <span class="kw">WHERE</span> name <span class="op">=</span> <span class="st">&#39;Mouse&#39;</span>;</span></code></pre></div>
+</div>
+<p>PK, <code>UNIQUE</code> និង FK មាន index រួចហើយ។ បន្ថែម index
+លើជួរឈរដែលស្វែងរកញឹកញាប់។ កុំបន្ថែមគ្រប់កន្លែង ព្រោះវាធ្វើឱ្យការសរសេរយឺត។</p>
+<h2 id="s11">អនុវត្ត៖ រចនាមូលដ្ឋានទិន្នន័យគម្រោងក្រុម</h2>
+<ol type="1">
+<li>សរសេរតម្រូវការ ៥ ទៅ ៨ ប្រយោគ ហើយគូសបន្ទាត់ក្រោមនាម។</li>
+<li>គូសដ្យាក្រាម ER ដែលមានតារាងយ៉ាងតិច ៤។</li>
+<li>ពិនិត្យតារាងនីមួយៗតាម 1NF, 2NF និង 3NF។</li>
+<li>សរសេរ <code>schema.sql</code> ដែលមាន PK, FK, <code>NOT NULL</code>
+និង <code>UNIQUE</code>។</li>
+<li>បញ្ចូលទិន្នន័យគំរូយ៉ាងតិច ៥ ជួរក្នុងមួយតារាង។</li>
+<li>សរសេរសំណួរ SQL ១០ យ៉ាងតិច ៣ ប្រើ <code>JOIN</code> និង ២ ប្រើ
+<code>GROUP BY</code>។</li>
+</ol>
+<h2 id="s12">លំហាត់</h2>
+<p>ប្រើមូលដ្ឋានទិន្នន័យ <code>shop</code>៖</p>
+<ol type="1">
+<li>បង្ហាញផលិតផលដែលអស់ស្តុក។</li>
+<li>រាប់ចំនួនផលិតផលក្នុងប្រភេទនីមួយៗ រួមទាំងប្រភេទដែលមាន ០។</li>
+<li>រកអតិថិជនដែលមិនធ្លាប់ទិញ។</li>
+<li>រកផលិតផលលក់ដាច់ជាងគេតាមចំនួន។</li>
+<li>គណនាចំណូលតាមខែ ដោយប្រើ
+<code>DATE_FORMAT(ordered_at, '%Y-%m')</code>។</li>
+</ol>
+<h2 id="s13">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វី FK នៅខាង “ច្រើន”?</li>
+<li><code>INNER JOIN</code> និង <code>LEFT JOIN</code> ខុសគ្នាដូចម្តេច?</li>
+<li>ហេតុអ្វីប្រើ <code>DECIMAL</code> សម្រាប់ប្រាក់?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ព្រោះជួរនីមួយៗខាង “ច្រើន” ចង្អុលទៅជួរតែមួយខាង “មួយ”។</li>
+<li><code>LEFT JOIN</code> រក្សាជួរខាងឆ្វេងទាំងអស់ ហើយដាក់ <code>NULL</code>
+ពេលគ្មានអ្វីត្រូវគ្នា។</li>
+<li>ព្រោះវារក្សាលេខទសភាគជាក់លាក់ មិនមានកំហុសបង្គត់ដូច <code>FLOAT</code>។</li>
+</ol>
+</div>
+</details>
+<p>ចម្លើយលំហាត់៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson11/answers.sql" download>lesson11/answers.sql</a></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">USE</span> shop;</span>
+<span><span class="co">-- 1</span></span>
+<span><span class="kw">SELECT</span> name <span class="kw">FROM</span> products <span class="kw">WHERE</span> stock <span class="op">=</span> <span class="dv">0</span>;</span>
+<span><span class="co">-- 2</span></span>
+<span><span class="kw">SELECT</span> c.name, <span class="fu">COUNT</span>(p.<span class="kw">id</span>) <span class="kw">AS</span> total</span>
+<span><span class="kw">FROM</span> categories c <span class="kw">LEFT</span> <span class="kw">JOIN</span> products p <span class="kw">ON</span> p.category_id <span class="op">=</span> c.<span class="kw">id</span></span>
+<span><span class="kw">GROUP</span> <span class="kw">BY</span> c.<span class="kw">id</span>, c.name;</span>
+<span><span class="co">-- 3</span></span>
+<span><span class="kw">SELECT</span> cu.name <span class="kw">FROM</span> customers cu</span>
+<span><span class="kw">LEFT</span> <span class="kw">JOIN</span> orders o <span class="kw">ON</span> o.customer_id <span class="op">=</span> cu.<span class="kw">id</span></span>
+<span><span class="kw">WHERE</span> o.<span class="kw">id</span> <span class="kw">IS</span> <span class="kw">NULL</span>;</span>
+<span><span class="co">-- 4</span></span>
+<span><span class="kw">SELECT</span> p.name, <span class="fu">SUM</span>(oi.quantity) <span class="kw">AS</span> sold</span>
+<span><span class="kw">FROM</span> order_items oi <span class="kw">JOIN</span> products p <span class="kw">ON</span> p.<span class="kw">id</span> <span class="op">=</span> oi.product_id</span>
+<span><span class="kw">GROUP</span> <span class="kw">BY</span> p.<span class="kw">id</span>, p.name <span class="kw">ORDER</span> <span class="kw">BY</span> sold <span class="kw">DESC</span> <span class="kw">LIMIT</span> <span class="dv">1</span>;</span>
+<span><span class="co">-- 5</span></span>
+<span><span class="kw">SELECT</span> DATE_FORMAT(o.ordered_at, <span class="st">&#39;%Y-%m&#39;</span>) <span class="kw">AS</span> <span class="dt">month</span>,</span>
+<span>       <span class="fu">SUM</span>(oi.quantity <span class="op">*</span> oi.unit_price) <span class="kw">AS</span> revenue</span>
+<span><span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items oi <span class="kw">ON</span> oi.order_id <span class="op">=</span> o.<span class="kw">id</span></span>
+<span><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="dt">month</span> <span class="kw">ORDER</span> <span class="kw">BY</span> <span class="dt">month</span>;</span></code></pre></div>
+</div>
+<h2 id="s14">សង្ខេប</h2>
+<ul>
+<li>រចនាលើក្រដាសជាមុន រួចទើបសរសេរ SQL។</li>
+<li>3NF កាត់បន្ថយទិន្នន័យស្ទួន និងកំហុសពេលកែ។</li>
+<li>FK, <code>NOT NULL</code> និង <code>UNIQUE</code>
+ឱ្យមូលដ្ឋានទិន្នន័យការពារខ្លួនឯង។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ២៧; Bramer ជំពូក ១២, ១៣, ១៤; Wenz
+និង Hauser ជំពូក ១៧។</p>
+<div class="pager"><a class="btn" href="lesson-10.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="11">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-12.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

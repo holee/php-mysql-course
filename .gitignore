@@ -1,0 +1,6 @@
+vendor/
+.env
+.DS_Store
+.phpunit.cache/
+code/lesson06/data/
+code/lesson06/public/uploads/

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ១៣៖ ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</title>
+<meta name="description" content="មេរៀនទី ១៣៖ ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html" aria-current=page>១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">១៣.១ ពាក្យពីរដែលគេច្រឡំ</a></li><li><a href="#s3">១៣.២ ការរក្សាពាក្យសម្ងាត់</a></li><li><a href="#s4">១៣.៣ តារាងអ្នកប្រើ</a></li><li><a href="#s5">១៣.៤ XSS</a></li><li><a href="#s6">១៣.៥ CSRF</a></li><li><a href="#s7">១៣.៦ ចូល ចេញ និងតួនាទី</a></li><li><a href="#s8">អនុវត្ត៖ បន្ថែមគណនីទៅប្រព័ន្ធផលិតផល</a></li><li><a href="#s9">១៣.៧ ព័ត៌មានសម្ងាត់ក្នុង .env</a></li><li><a href="#s10">១៣.៨ បញ្ជីពិនិត្យសុវត្ថិភាព</a></li><li><a href="#s11">លំហាត់</a></li><li><a href="#s12">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s13">សង្ខេប</a></li></ol></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-១៣-ករផទងផទតអនកបរ-នងសវតថភពវប">មេរៀនទី ១៣៖ ការផ្ទៀងផ្ទាត់អ្នកប្រើ
+និងសុវត្ថិភាពវេប</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>រក្សាពាក្យសម្ងាត់ដោយ <code>password_hash()</code> និងពិនិត្យដោយ
+<code>password_verify()</code></li>
+<li>បង្កើតប្រព័ន្ធចូល និងចេញពីគណនីដែលមានតួនាទី</li>
+<li>វិភាគ និងការពារ SQL Injection, XSS និង CSRF</li>
+<li>ពិនិត្យកូដអ្នកផ្សេងតាមបញ្ជីសុវត្ថិភាព</li>
+</ul>
+<h2 id="s2">១៣.១ ពាក្យពីរដែលគេច្រឡំ</h2>
+<ul>
+<li><strong>Authentication</strong> (ការផ្ទៀងផ្ទាត់)៖
+អ្នកជា<strong>នរណា</strong>? ឧទាហរណ៍ការចូលគណនី។</li>
+<li><strong>Authorization</strong> (ការអនុញ្ញាត)៖
+អ្នកអាច<strong>ធ្វើអ្វី</strong>? ឧទាហរណ៍មានតែអ្នកគ្រប់គ្រងអាចលុបផលិតផល។</li>
+</ul>
+<p>អ្នកដែលបានចូលគណនីមិនមានន័យថាអាចធ្វើអ្វីៗទាំងអស់ទេ។ ត្រូវពិនិត្យទាំងពីរ។</p>
+<h2 id="s3">១៣.២ ការរក្សាពាក្យសម្ងាត់</h2>
+<p><strong>កុំ</strong>រក្សាពាក្យសម្ងាត់ជាអត្ថបទធម្មតា។ បើមូលដ្ឋានទិន្នន័យលេចធ្លាយ
+គណនីទាំងអស់បាត់បង់។ កុំប្រើ <code>md5()</code> ឬ <code>sha1()</code>
+ព្រោះវាលឿនពេក អ្នកវាយប្រហារអាចទាយបានរាប់ពាន់លានដងក្នុងមួយវិនាទី។</p>
+<div class="code"><div class="cap"><a href="../code/lesson13/password_demo.php" download>lesson13/password_demo.php</a></div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$hash</span> <span class="op">=</span> <span class="fu">password_hash</span>(<span class="st">&#39;Kh0mput3r-2026&#39;</span><span class="ot">,</span> <span class="cn">PASSWORD_DEFAULT</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">password_verify</span>(<span class="st">&#39;Kh0mput3r-2026&#39;</span><span class="ot">,</span> <span class="va">$hash</span>))<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">password_verify</span>(<span class="st">&#39;wrong&#39;</span><span class="ot">,</span> <span class="va">$hash</span>))<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="va">$hash</span> <span class="op">===</span> <span class="fu">password_hash</span>(<span class="st">&#39;Kh0mput3r-2026&#39;</span><span class="ot">,</span> <span class="cn">PASSWORD_DEFAULT</span>))<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>bool(true)
+bool(false)
+bool(false)</code></pre>
+</div>
+<p>បន្ទាត់ចុងក្រោយឱ្យ <code>false</code> ព្រោះ <code>password_hash()</code>
+បន្ថែម <strong>salt</strong> ចៃដន្យរាល់ដង។
+ដូច្នេះមនុស្សពីរនាក់ដែលប្រើពាក្យសម្ងាត់ដូចគ្នា មាន hash ខុសគ្នា។ ត្រូវប្រើ
+<code>password_verify()</code> ជានិច្ច កុំប្រៀបធៀប hash ដោយខ្លួនឯង។</p>
+<p>Hash មិនមែនជាការអ៊ិនគ្រីបទេ៖ គ្មានកូនសោសម្រាប់បម្លែងត្រឡប់មកវិញ។ បើអ្នកប្រើភ្លេច
+ត្រូវកំណត់ពាក្យសម្ងាត់ថ្មី។</p>
+<h2 id="s4">១៣.៣ តារាងអ្នកប្រើ</h2>
+<div class="code"><div class="cap"><a href="../code/lesson13/users.sql" download>lesson13/users.sql</a></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">USE</span> shop;</span>
+<span><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> users (</span>
+<span>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span>    email <span class="dt">VARCHAR</span>(<span class="dv">190</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>,</span>
+<span>    password_hash <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span>    <span class="kw">role</span> ENUM(<span class="st">&#39;staff&#39;</span>, <span class="st">&#39;admin&#39;</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="st">&#39;staff&#39;</span>,</span>
+<span>    created_at DATETIME <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span></span>
+<span>);</span></code></pre></div>
+</div>
+<p>ជួរឈរ <code>VARCHAR(255)</code> ទុកកន្លែងសម្រាប់ algorithm
+ថ្មីដែលអាចវែងជាង។</p>
+<p>បង្កើតគណនីដំបូងតាម terminal មិនមែនតាមទំព័រសាធារណៈ៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson13/bin/create_user.php" download>lesson13/bin/create_user.php</a></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/db.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span>[<span class="ot">,</span> <span class="va">$email</span><span class="ot">,</span> <span class="va">$role</span>] <span class="op">=</span> <span class="va">$argv</span> <span class="op">+</span> [<span class="kw">null</span><span class="ot">,</span> <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="st">&#39;staff&#39;</span>]<span class="ot">;</span></span>
+<span><span class="cf">if</span> (<span class="fu">filter_var</span>(<span class="va">$email</span><span class="ot">,</span> <span class="cn">FILTER_VALIDATE_EMAIL</span>) <span class="op">===</span> <span class="kw">false</span> <span class="op">||</span> <span class="op">!</span><span class="fu">in_array</span>(<span class="va">$role</span><span class="ot">,</span> [<span class="st">&#39;staff&#39;</span><span class="ot">,</span> <span class="st">&#39;admin&#39;</span>]<span class="ot">,</span> <span class="kw">true</span>)) {</span>
+<span>    <span class="cf">exit</span>(<span class="st">&quot;របៀបប្រើ៖ php bin/create_user.php EMAIL [staff|admin]</span><span class="sc">\n</span><span class="st">&quot;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">echo</span> <span class="st">&#39;ពាក្យសម្ងាត់ (យ៉ាងតិច ១២ តួ)៖ &#39;</span><span class="ot">;</span></span>
+<span><span class="va">$password</span> <span class="op">=</span> <span class="fu">trim</span>(<span class="dt">(string)</span> <span class="fu">fgets</span>(<span class="cn">STDIN</span>))<span class="ot">;</span></span>
+<span><span class="cf">if</span> (<span class="fu">mb_strlen</span>(<span class="va">$password</span>) <span class="op">&lt;</span> <span class="dv">12</span>) {</span>
+<span>    <span class="cf">exit</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">ពាក្យសម្ងាត់ខ្លីពេក</span><span class="sc">\n</span><span class="st">&quot;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$stmt</span> <span class="op">=</span> connect()-&gt;prepare(</span>
+<span>    <span class="st">&#39;INSERT INTO users (email, password_hash, role) VALUES (:email, :hash, :role)&#39;</span></span>
+<span>)<span class="ot">;</span></span>
+<span><span class="va">$stmt</span>-&gt;execute([</span>
+<span>    <span class="st">&#39;email&#39;</span> =&gt; <span class="fu">mb_strtolower</span>(<span class="va">$email</span>)<span class="ot">,</span></span>
+<span>    <span class="st">&#39;hash&#39;</span> =&gt; <span class="fu">password_hash</span>(<span class="va">$password</span><span class="ot">,</span> <span class="cn">PASSWORD_DEFAULT</span>)<span class="ot">,</span></span>
+<span>    <span class="st">&#39;role&#39;</span> =&gt; <span class="va">$role</span><span class="ot">,</span></span>
+<span>])<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">បានបង្កើតគណនី </span><span class="va">$email</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<h2 id="s5">១៣.៤ XSS</h2>
+<p><strong>Cross-Site Scripting</strong>
+កើតឡើងពេលអត្ថបទអ្នកប្រើក្លាយជាកូដក្នុងទំព័រ។ កូដនោះអាចធ្វើសកម្មភាពជំនួសអ្នកទស្សនា។</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រភេទ</th>
+<th>កូដមកពី</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reflected</td>
+<td>URL ឬទម្រង់ ហើយបង្ហាញភ្លាម</td>
+</tr>
+<tr class="even">
+<td>Stored</td>
+<td>មូលដ្ឋានទិន្នន័យ ហើយប៉ះពាល់អ្នកទស្សនាទាំងអស់</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ការការពារ៖</strong></p>
+<ul>
+<li>ប្រើ <code>e()</code> គ្រប់ពេលបញ្ចេញទៅ HTML ឬប្រើ Twig ដែល escape
+ដោយស្វ័យប្រវត្តិ។</li>
+<li>ដាក់គុណលក្ខណៈ HTML ក្នុងសញ្ញាសម្រង់ជានិច្ច៖
+<code>value="&lt;?= e($x) ?&gt;"</code>។</li>
+<li>សម្រាប់តំណដែលអ្នកប្រើផ្តល់ ត្រូវពិនិត្យថាផ្តើមដោយ <code>https://</code> ព្រោះ
+<code>javascript:</code> អាចឆ្លងកាត់ <code>htmlspecialchars()</code>។</li>
+<li>បញ្ជូនទិន្នន័យទៅ JavaScript ដោយ
+<code>json_encode($x, JSON_HEX_TAG | JSON_HEX_AMP)</code>។</li>
+</ul>
+<h2 id="s6">១៣.៥ CSRF</h2>
+<p><strong>Cross-Site Request Forgery</strong>៖ អ្នកគ្រប់គ្រងកំពុងនៅក្នុងគណនី
+ហើយបើកទំព័រអាក្រក់មួយ។ ទំព័រនោះផ្ញើ POST ទៅ <code>delete.php</code> ដោយស្ងាត់ៗ
+ហើយកម្មវិធីរុករកភ្ជាប់ cookie ដោយស្វ័យប្រវត្តិ។ ម៉ាស៊ីនមេគិតថាអ្នកគ្រប់គ្រងជាអ្នកចុច។</p>
+<p><strong>ដំណោះស្រាយ៖</strong> ដាក់លេខសម្ងាត់ចៃដន្យ (<strong>token</strong>)
+ក្នុងទម្រង់។ ទំព័រអាក្រក់មិនអាចអាន token នោះបាន ដូច្នេះសំណើរបស់វាត្រូវបដិសេធ។</p>
+<div class="code"><div class="cap"><a href="../code/lesson13/src/security.php" download>lesson13/src/security.php</a></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> startSecureSession()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    <span class="va">$https</span> <span class="op">=</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;HTTPS&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>) <span class="op">===</span> <span class="st">&#39;on&#39;</span><span class="ot">;</span></span>
+<span>    <span class="fu">session_start</span>([</span>
+<span>        <span class="st">&#39;cookie_httponly&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;cookie_samesite&#39;</span> =&gt; <span class="st">&#39;Lax&#39;</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;cookie_secure&#39;</span> =&gt; <span class="va">$https</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;use_strict_mode&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span>    ])<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> csrfToken()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="va">$_SESSION</span>[<span class="st">&#39;csrf&#39;</span>] <span class="op">??=</span> <span class="fu">bin2hex</span>(<span class="fu">random_bytes</span>(<span class="dv">32</span>))<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> csrfField()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="st">&#39;&lt;input type=&quot;hidden&quot; name=&quot;csrf&quot; value=&quot;&#39;</span> <span class="op">.</span> csrfToken() <span class="op">.</span> <span class="st">&#39;&quot;&gt;&#39;</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> verifyCsrf()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    <span class="va">$sent</span> <span class="op">=</span> <span class="va">$_POST</span>[<span class="st">&#39;csrf&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">is_string</span>(<span class="va">$sent</span>) <span class="op">||</span> <span class="op">!</span><span class="fu">hash_equals</span>(csrfToken()<span class="ot">,</span> <span class="va">$sent</span>)) {</span>
+<span>        <span class="fu">http_response_code</span>(<span class="dv">403</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">exit</span>(<span class="st">&#39;សំណើមិនត្រឹមត្រូវ។ សូមបើកទំព័រឡើងវិញ។&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<p><code>hash_equals()</code> ប្រៀបធៀបក្នុងរយៈពេលថេរ ដើម្បីកុំឱ្យអ្នកវាយប្រហារទាយ
+token តាមពេលវេលាឆ្លើយតប។ <code>SameSite=Lax</code> ជាស្រទាប់ការពារបន្ថែម
+មិនមែនជំនួស token ទេ។</p>
+<h2 id="s7">១៣.៦ ចូល ចេញ និងតួនាទី</h2>
+<div class="code"><div class="cap"><a href="../code/lesson13/src/auth.php" download>lesson13/src/auth.php</a></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> login(<span class="bu">PDO</span> <span class="va">$pdo</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$email</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$password</span>)<span class="ot">:</span> <span class="dt">bool</span></span>
+<span>{</span>
+<span>    <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$pdo</span>-&gt;prepare(<span class="st">&#39;SELECT id, email, password_hash, role FROM users WHERE email = :email&#39;</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$stmt</span>-&gt;execute([<span class="st">&#39;email&#39;</span> =&gt; <span class="fu">mb_strtolower</span>(<span class="va">$email</span>)])<span class="ot">;</span></span>
+<span>    <span class="va">$user</span> <span class="op">=</span> <span class="va">$stmt</span>-&gt;fetch()<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="co">// ពិនិត្យ hash ជានិច្ច ទោះគ្មានអ្នកប្រើ ដើម្បីឱ្យពេលឆ្លើយតបស្រដៀងគ្នា</span></span>
+<span>    <span class="kw">static</span> <span class="va">$dummy</span> <span class="op">=</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    <span class="va">$dummy</span> <span class="op">??=</span> <span class="fu">password_hash</span>(<span class="st">&#39;not-a-real-password&#39;</span><span class="ot">,</span> <span class="cn">PASSWORD_DEFAULT</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$ok</span> <span class="op">=</span> <span class="fu">password_verify</span>(<span class="va">$password</span><span class="ot">,</span> <span class="va">$user</span>[<span class="st">&#39;password_hash&#39;</span>] <span class="op">??</span> <span class="va">$dummy</span>)<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span> <span class="op">||</span> <span class="op">!</span><span class="va">$ok</span>) {</span>
+<span>        <span class="cf">return</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="fu">session_regenerate_id</span>(<span class="kw">true</span>)<span class="ot">;</span></span>
+<span>    <span class="kw">unset</span>(<span class="va">$_SESSION</span>[<span class="st">&#39;csrf&#39;</span>])<span class="ot">;</span></span>
+<span>    <span class="va">$_SESSION</span>[<span class="st">&#39;user&#39;</span>] <span class="op">=</span> [</span>
+<span>        <span class="st">&#39;id&#39;</span> =&gt; <span class="va">$user</span>[<span class="st">&#39;id&#39;</span>]<span class="ot">,</span></span>
+<span>        <span class="st">&#39;email&#39;</span> =&gt; <span class="va">$user</span>[<span class="st">&#39;email&#39;</span>]<span class="ot">,</span></span>
+<span>        <span class="st">&#39;role&#39;</span> =&gt; <span class="va">$user</span>[<span class="st">&#39;role&#39;</span>]<span class="ot">,</span></span>
+<span>    ]<span class="ot">;</span></span>
+<span>    <span class="cf">return</span> <span class="kw">true</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> currentUser()<span class="ot">:</span> <span class="ot">?</span><span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="va">$_SESSION</span>[<span class="st">&#39;user&#39;</span>] <span class="op">??</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> requireLogin()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (currentUser() <span class="op">===</span> <span class="kw">null</span>) {</span>
+<span>        redirect(<span class="st">&#39;login.php&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> requireRole(<span class="dt">string</span> <span class="va">$role</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>{</span>
+<span>    requireLogin()<span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (currentUser()[<span class="st">&#39;role&#39;</span>] <span class="op">!==</span> <span class="va">$role</span>) {</span>
+<span>        <span class="fu">http_response_code</span>(<span class="dv">403</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">exit</span>(<span class="st">&#39;អ្នកគ្មានសិទ្ធិធ្វើសកម្មភាពនេះទេ&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<p><code>session_regenerate_id(true)</code> ប្តូរលេខសម្គាល់ session
+ក្រោយចូលគណនី។ វាការពារ <strong>session fixation</strong>
+ដែលអ្នកវាយប្រហារឱ្យជនរងគ្រោះប្រើលេខ session ដែលគាត់ស្គាល់ជាមុន។</p>
+<h2 id="s8">អនុវត្ត៖ បន្ថែមគណនីទៅប្រព័ន្ធផលិតផល</h2>
+<p>ចម្លងថត <code>lesson12</code> ទៅ <code>lesson13</code>
+រួចធ្វើជំហានខាងក្រោម។</p>
+<p><strong>ជំហានទី ១៖</strong> ដំណើរការ <code>users.sql</code>
+រួចបង្កើតគណនី៖</p>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="ex">mysql</span> <span class="at">-u</span> root <span class="at">-p</span> <span class="op">&lt;</span> users.sql</span>
+<span><span class="va">DB_PASS</span><span class="op">=</span><span class="st">&#39;...&#39;</span> <span class="ex">php</span> bin/create_user.php admin@example.com admin</span></code></pre></div>
+</div>
+<p><strong>ជំហានទី ២៖</strong> ជំនួស <code>src/bootstrap.php</code>។ ឥឡូវ
+POST ទាំងអស់ត្រូវពិនិត្យ CSRF នៅកន្លែងតែមួយ ដូច្នេះមិនអាចភ្លេចបាន។</p>
+<div class="code"><div class="cap"><a href="../code/lesson13/src/bootstrap.php" download>lesson13/src/bootstrap.php</a></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/db.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/ProductRepository.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/validate.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/security.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/auth.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">set_exception_handler</span>(<span class="kw">function</span> (<span class="bu">Throwable</span> <span class="va">$e</span>)<span class="ot">:</span> <span class="dt">void</span> {</span>
+<span>    <span class="fu">error_log</span>(<span class="dt">(string)</span> <span class="va">$e</span>)<span class="ot">;</span></span>
+<span>    <span class="fu">http_response_code</span>(<span class="dv">500</span>)<span class="ot">;</span></span>
+<span>    <span class="kw">echo</span> <span class="st">&#39;មានបញ្ហាបច្ចេកទេស។ សូមព្យាយាមម្តងទៀត។&#39;</span><span class="ot">;</span></span>
+<span>})<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> e(<span class="dt">string</span><span class="op">|</span><span class="dt">int</span><span class="op">|</span><span class="kw">null</span> <span class="va">$text</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="fu">htmlspecialchars</span>(<span class="dt">(string)</span> <span class="va">$text</span><span class="ot">,</span> <span class="cn">ENT_QUOTES</span><span class="ot">,</span> <span class="st">&#39;UTF-8&#39;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> redirect(<span class="dt">string</span> <span class="va">$url</span>)<span class="ot">:</span> <span class="dt">never</span></span>
+<span>{</span>
+<span>    <span class="fu">header</span>(<span class="st">&quot;Location: </span><span class="va">$url</span><span class="st">&quot;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> <span class="dv">303</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">exit</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span>startSecureSession()<span class="ot">;</span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    verifyCsrf()<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$pdo</span> <span class="op">=</span> connect()<span class="ot">;</span></span>
+<span><span class="va">$repo</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">P</span>roductRepository(<span class="va">$pdo</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<p><strong>ជំហានទី ៣៖</strong> បង្កើតទំព័រចូល និងចេញ។</p>
+<div class="code"><div class="cap"><a href="../code/lesson13/public/login.php" download>lesson13/public/login.php</a></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/bootstrap.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$email</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$error</span> <span class="op">=</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    <span class="va">$email</span> <span class="op">=</span> <span class="fu">is_string</span>(<span class="va">$_POST</span>[<span class="st">&#39;email&#39;</span>] <span class="op">??</span> <span class="kw">null</span>) <span class="ot">?</span> <span class="fu">trim</span>(<span class="va">$_POST</span>[<span class="st">&#39;email&#39;</span>]) <span class="ot">:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>    <span class="va">$password</span> <span class="op">=</span> <span class="fu">is_string</span>(<span class="va">$_POST</span>[<span class="st">&#39;password&#39;</span>] <span class="op">??</span> <span class="kw">null</span>) <span class="ot">?</span> <span class="va">$_POST</span>[<span class="st">&#39;password&#39;</span>] <span class="ot">:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (login(<span class="va">$pdo</span><span class="ot">,</span> <span class="va">$email</span><span class="ot">,</span> <span class="va">$password</span>)) {</span>
+<span>        redirect(<span class="st">&#39;index.php&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="va">$error</span> <span class="op">=</span> <span class="st">&#39;អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ&#39;</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>ចូលគណនី<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;</span>ចូលគណនី<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="va">$error</span> <span class="op">!==</span> <span class="kw">null</span>)<span class="ot">:</span> <span class="kw">?&gt;</span><span class="op">&lt;</span>p role<span class="op">=</span><span class="st">&quot;alert&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$error</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>p<span class="op">&gt;&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> csrfField() <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>label<span class="op">&gt;</span>អ៊ីមែល <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;email&quot;</span> name<span class="op">=</span><span class="st">&quot;email&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$email</span><span class="st">) ?&gt;&quot;</span> autocomplete<span class="op">=</span><span class="st">&quot;username&quot;</span><span class="op">&gt;&lt;/</span>label<span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>label<span class="op">&gt;</span>ពាក្យសម្ងាត់ <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;password&quot;</span> name<span class="op">=</span><span class="st">&quot;password&quot;</span> autocomplete<span class="op">=</span><span class="st">&quot;current-password&quot;</span><span class="op">&gt;&lt;/</span>label<span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>button<span class="op">&gt;</span>ចូល<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson13/public/logout.php" download>lesson13/public/logout.php</a></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/bootstrap.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    <span class="va">$_SESSION</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span>    <span class="fu">session_regenerate_id</span>(<span class="kw">true</span>)<span class="ot">;</span></span>
+<span>    <span class="fu">session_destroy</span>()<span class="ot">;</span></span>
+<span>}</span>
+<span>redirect(<span class="st">&#39;login.php&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<p>សារកំហុសមិនប្រាប់ថា “អ៊ីមែលនេះមិនមាន” ទេ
+ព្រោះវាជួយអ្នកវាយប្រហារដឹងថាអ្នកណាមានគណនី។</p>
+<p><strong>ជំហានទី ៤៖</strong> ការពារទំព័រចាស់។ បន្ថែមបន្ទាត់បន្ទាប់ពី
+<code>bootstrap.php</code>៖</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ឯកសារ</th>
+<th>បន្ថែម</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>index.php</code></td>
+<td><code>requireLogin();</code></td>
+</tr>
+<tr class="even">
+<td><code>edit.php</code></td>
+<td><code>requireRole('admin');</code></td>
+</tr>
+<tr class="odd">
+<td><code>delete.php</code></td>
+<td><code>requireRole('admin');</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ជំហានទី ៥៖</strong> បន្ថែម <code>&lt;?= csrfField() ?&gt;</code>
+ក្រោយស្លាក <code>&lt;form method="post" ...&gt;</code> ទាំងអស់ក្នុង
+<code>index.php</code> និង <code>edit.php</code>។</p>
+<p><strong>ជំហានទី ៦៖</strong> បន្ថែមប៊ូតុងចាកចេញក្នុង
+<code>index.php</code>៖</p>
+<div class="code">
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode html"><code class="sourceCode html"><span><span class="dt">&lt;</span><span class="kw">form</span> <span class="er">method</span><span class="ot">=</span><span class="st">&quot;post&quot;</span> <span class="er">action</span><span class="ot">=</span><span class="st">&quot;logout.php&quot;</span><span class="dt">&gt;</span></span>
+<span>    <span class="kw">&lt;?</span>= csrfField() <span class="kw">?&gt;</span></span>
+<span>    <span class="kw">&lt;?</span>= e(currentUser()[&#39;email&#39;]) <span class="kw">?&gt;</span> <span class="dt">&lt;</span><span class="kw">button</span><span class="dt">&gt;</span>ចាកចេញ<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div>
+</div>
+<p><strong>សាកល្បង៖</strong></p>
+<ol type="1">
+<li>បើក <code>edit.php</code> ដោយមិនចូលគណនី។ ត្រូវបញ្ជូនទៅ
+<code>login.php</code>។</li>
+<li>ចូលជា <code>staff</code> រួចបើក <code>edit.php</code>។ ត្រូវឃើញ
+403។</li>
+<li>លុប <code>&lt;input name="csrf"&gt;</code> ដោយឧបករណ៍អភិវឌ្ឍន៍ រួចផ្ញើទម្រង់។
+ត្រូវឃើញ 403។</li>
+</ol>
+<div class="note">
+<p>ការលាក់ប៊ូតុង “លុប” ពីបុគ្គលិកធម្មតាជាការងាយស្រួល មិនមែនសុវត្ថិភាពទេ។
+ការពិនិត្យលើម៉ាស៊ីនមេទើបសំខាន់។</p>
+</div>
+<h2 id="s9">១៣.៧ ព័ត៌មានសម្ងាត់ក្នុង <code>.env</code></h2>
+<p>ដំឡើង <code>composer require vlucas/phpdotenv</code> ហើយបង្កើត
+<code>.env</code>៖</p>
+<div class="code">
+<pre class="text"><code>DB_HOST=127.0.0.1
+DB_NAME=shop
+DB_USER=shop_app
+DB_PASS=ពាក្យសម្ងាត់ពិត</code></pre>
+</div>
+<div class="code">
+<pre class="text"><code>$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . &#39;/..&#39;);
+$dotenv-&gt;load();
+$dotenv-&gt;required([&#39;DB_HOST&#39;, &#39;DB_NAME&#39;, &#39;DB_USER&#39;, &#39;DB_PASS&#39;]);
+$pass = $_ENV[&#39;DB_PASS&#39;];</code></pre>
+</div>
+<p>ដាក់ <code>.env</code> ក្នុង <code>.gitignore</code> ហើយ commit តែ
+<code>.env.example</code> ដែលគ្មានតម្លៃពិត។ ឯកសារ <code>.env</code>
+ត្រូវនៅក្រៅថត <code>public</code>។</p>
+<h2 id="s10">១៣.៨ បញ្ជីពិនិត្យសុវត្ថិភាព</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>សំណួរ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>SQL ទាំងអស់ដែលមានតម្លៃប្រែប្រួលប្រើ prepared statement?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>ទិន្នន័យទាំងអស់ត្រូវ escape ពេលបញ្ចេញទៅ HTML?</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>ទម្រង់ POST ទាំងអស់មាន CSRF token?</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>ទំព័រនីមួយៗពិនិត្យការចូលគណនី និងតួនាទី?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>អ្នកប្រើ ក អាចមើលទិន្នន័យអ្នកប្រើ ខ ដោយប្តូរ <code>id</code> ក្នុង URL
+ឬទេ?</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>ពាក្យសម្ងាត់ប្រើ <code>password_hash()</code>?</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>លេខ session ប្តូរក្រោយចូលគណនី?</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>ឯកសារផ្ទុកឡើងត្រូវពិនិត្យខ្លឹមសារ?</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>display_errors</code> បិទលើម៉ាស៊ីនមេពិត?</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>គេហទំព័រប្រើ HTTPS ហើយបណ្ណាល័យទាន់សម័យ?</td>
+</tr>
+</tbody>
+</table></div>
+<div class="warn">
+<p>អនុវត្តការសាកល្បងសុវត្ថិភាពតែលើប្រព័ន្ធរបស់អ្នក ឬប្រព័ន្ធដែលម្ចាស់បានអនុញ្ញាត។
+ការសាកល្បងលើគេហទំព័រអ្នកដទៃដោយគ្មានការអនុញ្ញាតអាចខុសច្បាប់។</p>
+</div>
+<h2 id="s11">លំហាត់</h2>
+<ol type="1">
+<li>ដោះដូរកូដជាមួយក្រុមមួយទៀត ហើយពិនិត្យតាមបញ្ជីទាំង ១០ ចំណុច។ សរសេររបាយការណ៍ ១
+ទំព័រ។</li>
+<li>បន្ថែមតារាង <code>login_attempts</code> ហើយផ្អាក ១៥ នាទីក្រោយព្យាយាមខុស ៥
+ដង។</li>
+<li>បង្កើតទំព័រប្តូរពាក្យសម្ងាត់ ដែលទាមទារពាក្យសម្ងាត់ចាស់។</li>
+</ol>
+<h2 id="s12">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វី <code>md5()</code> មិនសមសម្រាប់ពាក្យសម្ងាត់?</li>
+<li>CSRF token ការពារដោយវិធីណា?</li>
+<li>ហេតុអ្វីត្រូវហៅ <code>session_regenerate_id()</code>?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>វាលឿនពេក ហើយគ្មាន salt ដូច្នេះអាចទាយបានឆាប់។</li>
+<li>ទំព័រផ្សេងមិនអាចអាន token ចៃដន្យក្នុងទម្រង់យើងបាន
+ដូច្នេះមិនអាចផ្ញើសំណើត្រឹមត្រូវ។</li>
+<li>ដើម្បីការពារ session fixation ដោយប្តូរលេខសម្គាល់ពេលសិទ្ធិផ្លាស់ប្តូរ។</li>
+</ol>
+</div>
+</details>
+<h2 id="s13">សង្ខេប</h2>
+<ul>
+<li><code>password_hash()</code> និង <code>password_verify()</code>
+ជាវិធីត្រឹមត្រូវសម្រាប់ពាក្យសម្ងាត់។</li>
+<li>ពិនិត្យសិទ្ធិលើម៉ាស៊ីនមេ គ្រប់ទំព័រ គ្រប់សំណើ។</li>
+<li>សុវត្ថិភាពជាស្រទាប់៖ prepared statement, escape, CSRF token
+និងសិទ្ធិមានកម្រិត។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ១៦, ៣០; Wenz និង Hauser ជំពូក ៣២,
+៣៣។</p>
+<div class="pager"><a class="btn" href="lesson-12.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="13">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-14.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

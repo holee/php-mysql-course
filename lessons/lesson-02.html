@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ២៖ ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</title>
+<meta name="description" content="មេរៀនទី ២៖ ប្រភេទទិន្នន័យ និងខ្សែអក្សរ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html" aria-current=page>២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">២.១ ប្រភេទទិន្នន័យមូលដ្ឋាន</a></li><li><a href="#s3">២.២ ភាពមិនជាក់លាក់នៃចំនួនទសភាគ</a></li><li><a href="#s4">២.៣ ការបម្លែងប្រភេទដោយស្វ័យប្រវត្តិ</a></li><li><a href="#s5">២.៤ ការបម្លែងដោយចេតនា (type
+casting)</a></li><li><a href="#s6">២.៥ == និង ===</a></li><li><a href="#s7">២.៦ របៀបសរសេរខ្សែអក្សរ</a></li><li><a href="#s8">២.៧ អនុគមន៍ខ្សែអក្សរ</a></li><li><a href="#s9">២.៨ ខ្សែអក្សរខ្មែរ និង UTF-8</a></li><li><a href="#s10">២.៩ ការរៀបទម្រង់លទ្ធផល</a></li><li><a href="#s11">អនុវត្ត៖ សម្អាត និងរៀបទម្រង់ឈ្មោះ</a></li><li><a href="#s12">លំហាត់</a></li><li><a href="#s13">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s14">សង្ខេប</a></li></ol></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-២-បរភទទនននយ-នងខសអកសរ">មេរៀនទី ២៖ ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>សម្គាល់ប្រភេទទិន្នន័យមូលដ្ឋាន និងពិនិត្យវាដោយ <code>var_dump()</code></li>
+<li>ពន្យល់ការបម្លែងប្រភេទដោយស្វ័យប្រវត្តិ និងដោយចេតនា</li>
+<li>ជ្រើសរើសរវាង <code>==</code> និង <code>===</code> បានត្រឹមត្រូវ</li>
+<li>កែច្នៃខ្សែអក្សរអង់គ្លេស និងខ្សែអក្សរខ្មែរ</li>
+</ul>
+<h2 id="s2">២.១ ប្រភេទទិន្នន័យមូលដ្ឋាន</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រភេទ</th>
+<th>ន័យ</th>
+<th>ឧទាហរណ៍</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int</code></td>
+<td>ចំនួនគត់</td>
+<td><code>42</code>, <code>-7</code>, <code>1_000_000</code></td>
+</tr>
+<tr class="even">
+<td><code>float</code></td>
+<td>ចំនួនទសភាគ</td>
+<td><code>3.14</code>, <code>2.5e3</code></td>
+</tr>
+<tr class="odd">
+<td><code>string</code></td>
+<td>ខ្សែអក្សរ</td>
+<td><code>"សួស្តី"</code></td>
+</tr>
+<tr class="even">
+<td><code>bool</code></td>
+<td>ពិត ឬមិនពិត</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr class="odd">
+<td><code>null</code></td>
+<td>គ្មានតម្លៃ</td>
+<td><code>null</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ក្រៅពីនេះមាន <code>array</code> (មេរៀនទី ៤) និង <code>object</code>
+(មេរៀនទី ៩)។</p>
+<p><code>var_dump()</code> បង្ហាញទាំងប្រភេទ និងតម្លៃ។
+វាជាឧបករណ៍រកកំហុសដ៏មានប្រយោជន៍បំផុតសម្រាប់អ្នកទើបរៀន។</p>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">var_dump</span>(<span class="dv">42</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fl">3.0</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="st">&quot;42&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="kw">true</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="kw">null</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>int(42)
+float(3)
+string(2) &quot;42&quot;
+bool(true)
+NULL</code></pre>
+</div>
+<p>សង្កេតថា <code>42</code> និង <code>"42"</code> មើលទៅដូចគ្នា
+ប៉ុន្តែប្រភេទខុសគ្នា។ ទិន្នន័យពីទម្រង់វេបតែងមកជា <code>string</code> ជានិច្ច។</p>
+<p>អនុគមន៍ពិនិត្យប្រភេទ៖ <code>is_int()</code>, <code>is_float()</code>,
+<code>is_string()</code>, <code>is_bool()</code>, <code>is_null()</code>
+និង <code>is_numeric()</code>។ <code>get_debug_type()</code>
+ឱ្យឈ្មោះប្រភេទ។</p>
+<h2 id="s3">២.២ ភាពមិនជាក់លាក់នៃចំនួនទសភាគ</h2>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">var_dump</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">abs</span>((<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>) <span class="op">-</span> <span class="fl">0.3</span>) <span class="op">&lt;</span> <span class="fl">0.00001</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">round</span>(<span class="dv">10</span> <span class="op">/</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>bool(false)
+bool(true)
+3.33</code></pre>
+</div>
+<p>កុំព្យូទ័ររក្សា <code>float</code> ជាប្រព័ន្ធគោលពីរ ដូច្នេះ <code>0.1</code>
+មិនអាចរក្សាបានជាក់លាក់ទេ។</p>
+<div class="warn">
+<p>កុំប្រើ <code>float</code> សម្រាប់គណនាប្រាក់ក្នុងប្រព័ន្ធពិត។ ចូររក្សាចំនួនសេនជា
+<code>int</code> (១២.៥០ ដុល្លារ = <code>1250</code> សេន) ហើយក្នុង MySQL
+ប្រើប្រភេទ <code>DECIMAL</code>។</p>
+</div>
+<h2 id="s4">២.៣ ការបម្លែងប្រភេទដោយស្វ័យប្រវត្តិ</h2>
+<p>PHP បម្លែងប្រភេទដោយខ្លួនឯងតាមបរិបទ។ គេហៅវាថា <strong>type
+juggling</strong>។</p>
+<div class="code">
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">var_dump</span>(<span class="st">&quot;5&quot;</span> <span class="op">+</span> <span class="dv">3</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="st">&quot;5&quot;</span> <span class="op">.</span> <span class="dv">3</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="st">&quot;2.5&quot;</span> <span class="op">*</span> <span class="dv">2</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="kw">true</span> <span class="op">+</span> <span class="kw">true</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>int(8)
+string(2) &quot;53&quot;
+float(5)
+int(2)</code></pre>
+</div>
+<p>សញ្ញា <code>+</code> ត្រូវការលេខ ដូច្នេះ PHP បម្លែង <code>"5"</code> ជាលេខ។
+សញ្ញា <code>.</code> ត្រូវការខ្សែអក្សរ ដូច្នេះ PHP បម្លែង <code>3</code>
+ជាខ្សែអក្សរ។ បើសរសេរ <code>"abc" + 1</code> PHP 8 បោះ
+<code>TypeError</code>។</p>
+<p><strong>តម្លៃដែលចាត់ទុកជា <code>false</code>៖</strong>
+<code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>,
+<code>"0"</code>, <code>null</code> និងអារេទទេ <code>[]</code>។
+តម្លៃផ្សេងទៀតស្ទើរតែទាំងអស់ចាត់ទុកជា <code>true</code> រួមទាំង
+<code>"false"</code> និង <code>"0.0"</code>។</p>
+<h2 id="s5">២.៤ ការបម្លែងដោយចេតនា (type
+casting)</h2>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">var_dump</span>((<span class="dt">int</span>) <span class="st">&quot;42 ក្បាល&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>((<span class="dt">int</span>) <span class="fl">9.99</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="dt">(float)</span> <span class="st">&quot;3.5&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="dt">(string)</span> <span class="dv">100</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="dt">(bool)</span> <span class="st">&quot;0&quot;</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>int(42)
+int(9)
+float(3.5)
+string(3) &quot;100&quot;
+bool(false)</code></pre>
+</div>
+<p><code>(int)</code> កាត់ផ្នែកទសភាគចោល វាមិនបង្គត់ទេ។ ប្រើ
+<code>round()</code> ពេលចង់បង្គត់។</p>
+<h2 id="s6">២.៥ <code>==</code> និង <code>===</code></h2>
+<ul>
+<li><code>==</code> ប្រៀបធៀបតម្លៃ ក្រោយបម្លែងប្រភេទ។</li>
+<li><code>===</code> ប្រៀបធៀបទាំងតម្លៃ និងប្រភេទ ដោយមិនបម្លែង។</li>
+</ul>
+<div class="code">
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">var_dump</span>(<span class="dv">5</span> <span class="op">==</span> <span class="st">&quot;5&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="dv">5</span> <span class="op">===</span> <span class="st">&quot;5&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="dv">0</span> <span class="op">==</span> <span class="st">&quot;&quot;</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="kw">null</span> <span class="op">==</span> <span class="kw">false</span>)<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="kw">null</span> <span class="op">===</span> <span class="kw">false</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)</code></pre>
+</div>
+<p><strong>ទម្លាប់ល្អ៖</strong> ប្រើ <code>===</code> និង <code>!==</code>
+ជានិច្ច លើកលែងតែមានហេតុផលច្បាស់លាស់។</p>
+<h2 id="s7">២.៦ របៀបសរសេរខ្សែអក្សរ</h2>
+<div class="code">
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$item</span> <span class="op">=</span> <span class="st">&#39;សៀវភៅ&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$qty</span> <span class="op">=</span> <span class="dv">3</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">echo</span> <span class="st">&#39;តម្លៃ $item\n&#39;</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span>              <span class="co">// សម្រង់ទោល៖ មិនជំនួសអថេរ</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;ទិញ </span><span class="va">$item</span><span class="st"> ចំនួន </span><span class="va">$qty</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span>            <span class="co">// សម្រង់ទ្វេ៖ ជំនួសអថេរ</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;មាន </span>{<span class="va">$qty</span>}<span class="st">ក្បាល</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span>                 <span class="co">// {} កំណត់ព្រំដែនឈ្មោះអថេរ</span></span>
+<span></span>
+<span><span class="va">$html</span> <span class="op">=</span> <span class="ss">&lt;&lt;&lt;HTML</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">div</span> <span class="er">class</span><span class="ot">=</span><span class="st">&quot;item&quot;</span><span class="dt">&gt;</span></span>
+<span>        <span class="dt">&lt;</span><span class="kw">b</span><span class="dt">&gt;</span><span class="va">$item</span><span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> x <span class="va">$qty</span></span>
+<span>    <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span><span class="ss">    HTML</span>;</span>
+<span><span class="kw">echo</span> <span class="va">$html</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>តម្លៃ $item\n
+ទិញ សៀវភៅ ចំនួន 3
+មាន 3ក្បាល
+&lt;div class=&quot;item&quot;&gt;
+    &lt;b&gt;សៀវភៅ&lt;/b&gt; x 3
+&lt;/div&gt;</code></pre>
+</div>
+<p><strong>Heredoc</strong> (<code>&lt;&lt;&lt;HTML</code>)
+សមសម្រាប់អត្ថបទច្រើនបន្ទាត់។ ចំនួនដកឃ្លាមុនពាក្យបិទ <code>HTML;</code>
+ត្រូវបានដកចេញពីគ្រប់បន្ទាត់។ <strong>Nowdoc</strong>
+(<code>&lt;&lt;&lt;'HTML'</code>) ដូចគ្នា ប៉ុន្តែមិនជំនួសអថេរ។</p>
+<div class="warn">
+<p>ភាសាខ្មែរមិនដកឃ្លារវាងពាក្យ ដូច្នេះត្រូវប្រើ <code>{$qty}</code>
+ពេលអក្សរខ្មែរនៅជាប់អថេរ។ បើសរសេរ <code>"$qtyក្បាល"</code> PHP យល់ថាអថេរឈ្មោះ
+<code>$qtyក្បាល</code> ព្រោះអក្សរខ្មែរអាចនៅក្នុងឈ្មោះអថេរបាន។</p>
+</div>
+<h2 id="s8">២.៧ អនុគមន៍ខ្សែអក្សរ</h2>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>អនុគមន៍</th>
+<th>តួនាទី</th>
+<th>ឧទាហរណ៍</th>
+<th>លទ្ធផល</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>strtoupper()</code></td>
+<td>ប្តូរជាអក្សរធំ</td>
+<td><code>strtoupper("php")</code></td>
+<td><code>PHP</code></td>
+</tr>
+<tr class="even">
+<td><code>ucwords()</code></td>
+<td>អក្សរដើមពាក្យជាអក្សរធំ</td>
+<td><code>ucwords("web dev")</code></td>
+<td><code>Web Dev</code></td>
+</tr>
+<tr class="odd">
+<td><code>trim()</code></td>
+<td>ដកចន្លោះសងខាង</td>
+<td><code>trim("  a  ")</code></td>
+<td><code>a</code></td>
+</tr>
+<tr class="even">
+<td><code>str_replace()</code></td>
+<td>ជំនួស</td>
+<td><code>str_replace("a", "o", "cat")</code></td>
+<td><code>cot</code></td>
+</tr>
+<tr class="odd">
+<td><code>str_contains()</code></td>
+<td>មានពាក្យនេះឬទេ</td>
+<td><code>str_contains("php 8", "8")</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>str_starts_with()</code></td>
+<td>ផ្តើមដោយ</td>
+<td><code>str_starts_with("INV-01", "INV")</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="odd">
+<td><code>substr()</code></td>
+<td>កាត់យកផ្នែក</td>
+<td><code>substr("INV-2026", 4)</code></td>
+<td><code>2026</code></td>
+</tr>
+<tr class="even">
+<td><code>strpos()</code></td>
+<td>ទីតាំងដំបូង</td>
+<td><code>strpos("hello", "l")</code></td>
+<td><code>2</code></td>
+</tr>
+<tr class="odd">
+<td><code>str_pad()</code></td>
+<td>បំពេញឱ្យគ្រប់ប្រវែង</td>
+<td><code>str_pad("7", 3, "0", STR_PAD_LEFT)</code></td>
+<td><code>007</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ទីតាំងក្នុងខ្សែអក្សររាប់ពី <code>0</code>។ <code>strpos()</code> ឱ្យ
+<code>false</code> ពេលរកមិនឃើញ ហើយឱ្យ <code>0</code> ពេលឃើញនៅដើម
+ដូច្នេះត្រូវប្រៀបធៀបដោយ <code>!== false</code>។</p>
+<h2 id="s9">២.៨ ខ្សែអក្សរខ្មែរ និង UTF-8</h2>
+<p>អនុគមន៍ <code>strlen()</code> រាប់<strong>បៃ</strong> (byte)
+មិនមែនតួអក្សរទេ។ ក្នុង UTF-8 តួអក្សរខ្មែរនីមួយៗប្រើ ៣ បៃ។</p>
+<div class="code">
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$word</span> <span class="op">=</span> <span class="st">&quot;ខ្មែរ&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">strlen</span>(<span class="va">$word</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">mb_strlen</span>(<span class="va">$word</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">mb_substr</span>(<span class="st">&quot;សុខា ចាន់&quot;</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> <span class="dv">4</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>15
+5
+សុខា</code></pre>
+</div>
+<ul>
+<li><code>strlen()</code> ឱ្យ <code>15</code> (ចំនួនបៃ)។</li>
+<li><code>mb_strlen()</code> ឱ្យ <code>5</code> (ចំនួន code point៖ ខ, ជើង,
+ម, ស្រៈ ែ, រ)។</li>
+<li>បើចង់រាប់តួដែលភ្នែកមើលឃើញ ប្រើ <code>grapheme_strlen()</code> ពីផ្នែកបន្ថែម
+<code>intl</code>។ លទ្ធផលរបស់វាអាស្រ័យលើជំនាន់បណ្ណាល័យ ICU។</li>
+</ul>
+<p><strong>ច្បាប់សម្រាប់អត្ថបទខ្មែរ៖</strong></p>
+<ul>
+<li>រក្សាទុកឯកសារជា UTF-8 និងដាក់
+<code>&lt;meta charset="UTF-8"&gt;</code>។</li>
+<li>ប្រើអនុគមន៍ <code>mb_*</code> ជំនួស <code>strlen</code>,
+<code>substr</code> និង <code>strpos</code>។</li>
+<li>កុំកាត់អត្ថបទខ្មែរដោយ <code>substr()</code> ព្រោះវាអាចបង្កើតតួអក្សរខូច។ សូម្បី
+<code>mb_substr()</code> ក៏អាចផ្តាច់ជើង ឬស្រៈចេញពីព្យញ្ជនៈ
+បើកាត់នៅកណ្តាលព្យាង្គ។</li>
+<li>ក្នុង MySQL ប្រើ <code>utf8mb4</code> (មេរៀនទី ១១)។</li>
+</ul>
+<h2 id="s10">២.៩ ការរៀបទម្រង់លទ្ធផល</h2>
+<div class="code">
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$price</span> <span class="op">=</span> <span class="fl">1234567.891</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">number_format</span>(<span class="va">$price</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">number_format</span>(<span class="va">$price</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="fu">printf</span>(<span class="st">&quot;%-10s|%8.2f|%05d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="st">&quot;Pen&quot;</span><span class="ot">,</span> <span class="fl">1.5</span><span class="ot">,</span> <span class="dv">42</span>)<span class="ot">;</span></span>
+<span><span class="va">$code</span> <span class="op">=</span> <span class="fu">sprintf</span>(<span class="st">&quot;INV-%04d&quot;</span><span class="ot">,</span> <span class="dv">27</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$code</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>1,234,568
+1,234,567.89
+Pen       |    1.50|00042
+INV-0027</code></pre>
+</div>
+<p><code>%s</code> សម្រាប់ខ្សែអក្សរ <code>%d</code> សម្រាប់ចំនួនគត់ និង
+<code>%.2f</code> សម្រាប់ទសភាគ ២ ខ្ទង់។ <code>printf()</code> បង្ហាញភ្លាម ចំណែក
+<code>sprintf()</code> ឱ្យលទ្ធផលជាខ្សែអក្សរ។</p>
+<h2 id="s11">អនុវត្ត៖ សម្អាត និងរៀបទម្រង់ឈ្មោះ</h2>
+<p><strong>គោលដៅ៖</strong> ទទួលឈ្មោះដែលវាយមិនស្អាត រួចបង្កើតឈ្មោះ
+និងលេខសម្គាល់និស្សិតត្រឹមត្រូវ។</p>
+<div class="code"><div class="cap"><a href="../code/lesson02/clean_name.php" download>lesson02/clean_name.php</a></div>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$rawKhmer</span> <span class="op">=</span> <span class="st">&quot;  ចាន់    សុខា &quot;</span><span class="ot">;</span></span>
+<span><span class="va">$rawLatin</span> <span class="op">=</span> <span class="st">&quot;  cHAN   sokHA  &quot;</span><span class="ot">;</span></span>
+<span><span class="va">$number</span> <span class="op">=</span> <span class="dv">27</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="co">// ដកចន្លោះសងខាង រួចបង្រួមចន្លោះច្រើនឱ្យនៅតែមួយ</span></span>
+<span><span class="va">$khmer</span> <span class="op">=</span> <span class="fu">preg_replace</span>(<span class="st">&#39;/\s+/u&#39;</span><span class="ot">,</span> <span class="st">&#39; &#39;</span><span class="ot">,</span> <span class="fu">trim</span>(<span class="va">$rawKhmer</span>))<span class="ot">;</span></span>
+<span><span class="va">$latin</span> <span class="op">=</span> <span class="fu">preg_replace</span>(<span class="st">&#39;/\s+/&#39;</span><span class="ot">,</span> <span class="st">&#39; &#39;</span><span class="ot">,</span> <span class="fu">trim</span>(<span class="va">$rawLatin</span>))<span class="ot">;</span></span>
+<span><span class="va">$latin</span> <span class="op">=</span> <span class="fu">ucwords</span>(<span class="fu">strtolower</span>(<span class="va">$latin</span>))<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$studentId</span> <span class="op">=</span> <span class="fu">sprintf</span>(<span class="st">&#39;IT-%d-%04d&#39;</span><span class="ot">,</span> <span class="dv">2026</span><span class="ot">,</span> <span class="va">$number</span>)<span class="ot">;</span></span>
+<span><span class="va">$email</span> <span class="op">=</span> <span class="fu">str_replace</span>(<span class="st">&#39; &#39;</span><span class="ot">,</span> <span class="st">&#39;.&#39;</span><span class="ot">,</span> <span class="fu">strtolower</span>(<span class="va">$latin</span>)) <span class="op">.</span> <span class="st">&#39;@example.edu.kh&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;ឈ្មោះខ្មែរ៖ [</span><span class="va">$khmer</span><span class="st">] &quot;</span><span class="ot">,</span> <span class="fu">mb_strlen</span>(<span class="va">$khmer</span>)<span class="ot">,</span> <span class="st">&quot; តួ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;ឈ្មោះឡាតាំង៖ </span><span class="va">$latin</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;លេខសម្គាល់៖ </span><span class="va">$studentId</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;អ៊ីមែល៖ </span><span class="va">$email</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ឈ្មោះខ្មែរ៖ [ចាន់ សុខា] 9 តួ
+ឈ្មោះឡាតាំង៖ Chan Sokha
+លេខសម្គាល់៖ IT-2026-0027
+អ៊ីមែល៖ chan.sokha@example.edu.kh</code></pre>
+</div>
+<p><code>preg_replace()</code> ប្រើ<strong>កន្សោមទៀងទាត់</strong> (regular
+expression)។ <code>\s+</code> មានន័យថា “ចន្លោះមួយ ឬច្រើន”។ អក្សរ
+<code>u</code> នៅចុងប្រាប់ឱ្យគាំទ្រ UTF-8។</p>
+<h2 id="s12">លំហាត់</h2>
+<ol type="1">
+<li>ទាយលទ្ធផល រួចពិនិត្យដោយ <code>var_dump()</code>៖
+<code>"10" == "1e1"</code>, <code>"abc" == 0</code>,
+<code>[] == false</code>, <code>"0" == false</code>។</li>
+<li>ឱ្យអ៊ីមែល <code>student@example.edu.kh</code>។ បំបែកយកឈ្មោះអ្នកប្រើ និង
+domain ដោយប្រើ <code>strpos()</code> និង <code>substr()</code>។</li>
+<li>សរសេរកម្មវិធីលាក់លេខទូរស័ព្ទ <code>012345678</code> ឱ្យទៅជា
+<code>012***678</code>។</li>
+<li>បង្ហាញវិក្កយបត្រ ៣ ជួរឱ្យត្រង់គ្នា ដោយប្រើ <code>printf()</code>។</li>
+</ol>
+<h2 id="s13">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វី <code>strlen("ក")</code> ឱ្យ ៣?</li>
+<li><code>"5" + "5"</code> និង <code>"5" . "5"</code> ខុសគ្នាដូចម្តេច?</li>
+<li>ហេតុអ្វីលក្ខខណ្ឌ <code>if (strpos($s, "a"))</code> អាចខុស?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ព្រោះ <code>strlen()</code> រាប់បៃ ហើយ “ក” ប្រើ ៣ បៃក្នុង UTF-8។</li>
+<li>ទី ១ ឱ្យ <code>10</code> (int)។ ទី ២ ឱ្យ <code>"55"</code>
+(string)។</li>
+<li>បើ “a” នៅដើម លទ្ធផលគឺ <code>0</code> ដែលចាត់ទុកជា <code>false</code>។
+ប្រើ <code>str_contains()</code> ឬ <code>!== false</code>។</li>
+</ol>
+<p><strong>ចម្លើយលំហាត់ ១៖</strong> <code>true</code>, <code>false</code>,
+<code>true</code>, <code>true</code>។</p>
+<p><strong>ចម្លើយលំហាត់ ៣៖</strong>
+<code>substr($p, 0, 3) . '***' . substr($p, -3)</code>។</p>
+</div>
+</details>
+<h2 id="s14">សង្ខេប</h2>
+<ul>
+<li>ប្រើ <code>var_dump()</code> ដើម្បីមើលប្រភេទ និងតម្លៃ។</li>
+<li>ប្រើ <code>===</code> ជាទម្លាប់ ហើយកុំប្រៀបធៀប <code>float</code>
+ដោយផ្ទាល់។</li>
+<li>អត្ថបទខ្មែរត្រូវការ UTF-8 និងអនុគមន៍ <code>mb_*</code>។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ២, ៣; Bramer ជំពូក ៥, ៦; Wenz និង
+Hauser ជំពូក ៧។</p>
+<div class="pager"><a class="btn" href="lesson-01.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="2">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-03.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

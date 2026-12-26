@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៩៖ OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</title>
+<meta name="description" content="មេរៀនទី ៩៖ OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html" aria-current=page>៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៩.១ ហេតុអ្វីត្រូវការ OOP?</a></li><li><a href="#s3">៩.២ ថ្នាក់ដំបូង</a></li><li><a href="#s4">៩.៣ Constructor</a></li><li><a href="#s5">៩.៤ ការលាក់ទិន្នន័យ (encapsulation)</a></li><li><a href="#s6">៩.៥ វត្ថុ និង reference</a></li><li><a href="#s7">៩.៦ ការបន្តពូជ (inheritance)</a></li><li><a href="#s8">អនុវត្ត៖ Product, Book និង
+Course</a></li><li><a href="#s9">លំហាត់</a></li><li><a href="#s10">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s11">សង្ខេប</a></li></ol></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៩-oop-ភគ-១-ថនក-វតថ-នងករបនតពជ">មេរៀនទី ៩៖ OOP ភាគ ១ — ថ្នាក់
+វត្ថុ និងការបន្តពូជ</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>ពន្យល់ថ្នាក់ វត្ថុ លក្ខណសម្បត្តិ និង method</li>
+<li>ការពារទិន្នន័យវត្ថុដោយកម្រិតចូលប្រើ និង constructor</li>
+<li>ប្រើការបន្តពូជ និងថ្នាក់អរូបី</li>
+<li>គូសដ្យាក្រាមថ្នាក់ UML សាមញ្ញ</li>
+</ul>
+<h2 id="s2">៩.១ ហេតុអ្វីត្រូវការ OOP?</h2>
+<p>នៅមេរៀនទី ៤ យើងប្រើអារេសម្រាប់ផលិតផល៖
+<code>['name' =&gt; 'Mouse', 'price' =&gt; 850]</code>។ វិធីនេះមានបញ្ហា
+៣៖</p>
+<ul>
+<li>បើវាយ <code>'pirce'</code> ជំនួស <code>'price'</code> PHP
+មិនប្រាប់មុនទេ។</li>
+<li>អ្នកណាក៏អាចដាក់តម្លៃ <code>-5</code> បាន។</li>
+<li>អនុគមន៍ដែលធ្វើការលើផលិតផលរាយប៉ាយគ្រប់កន្លែង។</li>
+</ul>
+<p><strong>ការសរសេរកម្មវិធីបែបវត្ថុ</strong> (OOP) ដាក់ទិន្នន័យ
+និងឥរិយាបថរបស់វានៅជាមួយគ្នា។</p>
+<ul>
+<li><strong>ថ្នាក់</strong> (class) ជាប្លង់។ ឧទាហរណ៍៖ ប្លង់ផ្ទះ។</li>
+<li><strong>វត្ថុ</strong> (object) ជាអ្វីដែលសង់ចេញពីប្លង់។
+ប្លង់មួយអាចសង់ផ្ទះច្រើន។</li>
+<li><strong>លក្ខណសម្បត្តិ</strong> (property) ជាទិន្នន័យរបស់វត្ថុ។</li>
+<li><strong>Method</strong> ជាអនុគមន៍ក្នុងថ្នាក់។</li>
+</ul>
+<h2 id="s3">៩.២ ថ្នាក់ដំបូង</h2>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">S</span>tudent</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="dt">string</span> <span class="va">$name</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>    <span class="kw">public</span> <span class="dt">int</span> <span class="va">$score</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> hasPassed()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;score <span class="op">&gt;=</span> <span class="dv">50</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="va">$a</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">S</span>tudent()<span class="ot">;</span></span>
+<span><span class="va">$a</span>-&gt;name <span class="op">=</span> <span class="st">&#39;សុខា&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$a</span>-&gt;score <span class="op">=</span> <span class="dv">78</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$b</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">S</span>tudent()<span class="ot">;</span></span>
+<span><span class="va">$b</span>-&gt;name <span class="op">=</span> <span class="st">&#39;ដារ៉ា&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$b</span>-&gt;score <span class="op">=</span> <span class="dv">45</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">foreach</span> ([<span class="va">$a</span><span class="ot">,</span> <span class="va">$b</span>] <span class="kw">as</span> <span class="va">$s</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="va">$s</span>-&gt;name<span class="ot">,</span> <span class="st">&#39;: &#39;</span><span class="ot">,</span> <span class="va">$s</span>-&gt;hasPassed() <span class="ot">?</span> <span class="st">&#39;ជាប់&#39;</span> <span class="ot">:</span> <span class="st">&#39;ធ្លាក់&#39;</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>សុខា: ជាប់
+ដារ៉ា: ធ្លាក់</code></pre>
+</div>
+<ul>
+<li><code>new</code> បង្កើតវត្ថុ។</li>
+<li><code>-&gt;</code> ចូលប្រើលក្ខណសម្បត្តិ ឬ method។ សង្កេតថាក្រោយ
+<code>-&gt;</code> គ្មាន <code>$</code> ទេ។</li>
+<li><code>$this</code> សំដៅលើវត្ថុបច្ចុប្បន្ន។</li>
+</ul>
+<h2 id="s4">៩.៣ Constructor</h2>
+<p>ក្នុងឧទាហរណ៍ខាងលើ វត្ថុអាចនៅទទេដោយគ្មានឈ្មោះ។ <strong>Constructor</strong>
+បង្ខំឱ្យផ្តល់ទិន្នន័យតាំងពីដើម។</p>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">P</span>roduct</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(</span>
+<span>        <span class="kw">private</span> <span class="dt">string</span> <span class="va">$name</span><span class="ot">,</span></span>
+<span>        <span class="kw">private</span> <span class="dt">int</span> <span class="va">$priceCents</span><span class="ot">,</span></span>
+<span>    ) {</span>
+<span>        <span class="cf">if</span> (<span class="fu">trim</span>(<span class="va">$name</span>) <span class="op">===</span> <span class="st">&#39;&#39;</span>) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;ឈ្មោះមិនអាចទទេ&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="cf">if</span> (<span class="va">$priceCents</span> <span class="op">&lt;</span> <span class="dv">0</span>) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;តម្លៃមិនអាចអវិជ្ជមាន&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> getName()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;name<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> getPriceCents()<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;priceCents<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="va">$mouse</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">P</span>roduct(<span class="st">&#39;Mouse&#39;</span><span class="ot">,</span> <span class="dv">850</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$mouse</span>-&gt;getName()<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">try</span> {</span>
+<span>    <span class="kw">new</span> <span class="cn">P</span>roduct(<span class="st">&#39;Bad&#39;</span><span class="ot">,</span> <span class="op">-</span><span class="dv">5</span>)<span class="ot">;</span></span>
+<span>} <span class="cf">catch</span> (<span class="bu">InvalidArgumentException</span> <span class="va">$e</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="va">$e</span>-&gt;getMessage()<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>Mouse
+តម្លៃមិនអាចអវិជ្ជមាន</code></pre>
+</div>
+<p>ពាក្យ <code>private</code> ក្នុងប៉ារ៉ាម៉ែត្រ constructor ប្រកាសលក្ខណសម្បត្តិ
+និងដាក់តម្លៃឱ្យវាក្នុងពេលតែមួយ។ គេហៅវាថា <strong>constructor property
+promotion</strong>។</p>
+<h2 id="s5">៩.៤ ការលាក់ទិន្នន័យ (encapsulation)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>កម្រិត</th>
+<th>ចូលប្រើពីក្នុងថ្នាក់</th>
+<th>ពីថ្នាក់កូន</th>
+<th>ពីខាងក្រៅ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>public</code></td>
+<td>បាន</td>
+<td>បាន</td>
+<td>បាន</td>
+</tr>
+<tr class="even">
+<td><code>protected</code></td>
+<td>បាន</td>
+<td>បាន</td>
+<td>មិនបាន</td>
+</tr>
+<tr class="odd">
+<td><code>private</code></td>
+<td>បាន</td>
+<td>មិនបាន</td>
+<td>មិនបាន</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>គោលការណ៍៖</strong> ចាប់ផ្តើមដោយ <code>private</code>
+ហើយបើកតែអ្វីដែលចាំបាច់។ ពេលទិន្នន័យ <code>private</code>
+ការផ្លាស់ប្តូរទាំងអស់ត្រូវឆ្លងកាត់ method ដែលពិនិត្យច្បាប់។</p>
+<div class="code"><div class="cap"><a href="../code/lesson09/account.php" download>lesson09/account.php</a></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">A</span>ccount</span>
+<span>{</span>
+<span>    <span class="kw">private</span> <span class="dt">int</span> <span class="va">$balance</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">string</span> <span class="va">$owner</span>)</span>
+<span>    {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> deposit(<span class="dt">int</span> <span class="va">$amount</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="cf">if</span> (<span class="va">$amount</span> <span class="op">&lt;=</span> <span class="dv">0</span>) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;ចំនួនត្រូវធំជាងសូន្យ&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="va">$this</span>-&gt;balance <span class="op">+=</span> <span class="va">$amount</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> withdraw(<span class="dt">int</span> <span class="va">$amount</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="cf">if</span> (<span class="va">$amount</span> <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> <span class="va">$amount</span> <span class="op">&gt;</span> <span class="va">$this</span>-&gt;balance) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;ដកមិនបាន&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="va">$this</span>-&gt;balance <span class="op">-=</span> <span class="va">$amount</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> getBalance()<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;balance<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="va">$account</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">A</span>ccount(<span class="st">&#39;សុខា&#39;</span>)<span class="ot">;</span></span>
+<span><span class="va">$account</span>-&gt;deposit(<span class="dv">500</span>)<span class="ot">;</span></span>
+<span><span class="va">$account</span>-&gt;withdraw(<span class="dv">120</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;</span>{<span class="va">$account</span>-&gt;owner}<span class="st">: </span>{<span class="va">$account</span>-&gt;getBalance()}<span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">try</span> {</span>
+<span>    <span class="va">$account</span>-&gt;owner <span class="op">=</span> <span class="st">&#39;អ្នកផ្សេង&#39;</span><span class="ot">;</span></span>
+<span>} <span class="cf">catch</span> (<span class="bu">Error</span> <span class="va">$e</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="va">$e</span>-&gt;getMessage()<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>សុខា: 380
+Cannot modify readonly property Account::$owner</code></pre>
+</div>
+<p><code>readonly</code> អនុញ្ញាតឱ្យដាក់តម្លៃម្តងគត់។
+វាសមសម្រាប់ទិន្នន័យដែលមិនត្រូវប្រែប្រួល ដូចជាលេខសម្គាល់។</p>
+<h2 id="s6">៩.៥ វត្ថុ និង reference</h2>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">class</span> <span class="cn">B</span>ox { <span class="kw">public</span> <span class="dt">int</span> <span class="va">$n</span> <span class="op">=</span> <span class="dv">1</span><span class="ot">;</span> }</span>
+<span></span>
+<span><span class="va">$a</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">B</span>ox()<span class="ot">;</span></span>
+<span><span class="va">$b</span> <span class="op">=</span> <span class="va">$a</span><span class="ot">;</span>            <span class="co">// $b ចង្អុលទៅវត្ថុតែមួយ</span></span>
+<span><span class="va">$b</span>-&gt;n <span class="op">=</span> <span class="dv">99</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$a</span>-&gt;n<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$c</span> <span class="op">=</span> <span class="kw">clone</span> <span class="va">$a</span><span class="ot">;</span>      <span class="co">// ច្បាប់ចម្លងថ្មី</span></span>
+<span><span class="va">$c</span>-&gt;n <span class="op">=</span> <span class="dv">5</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$a</span>-&gt;n<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="va">$a</span> <span class="op">===</span> <span class="va">$b</span><span class="ot">,</span> <span class="va">$a</span> <span class="op">===</span> <span class="va">$c</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>99
+99
+bool(true)
+bool(false)</code></pre>
+</div>
+<p>ខុសពីអារេ ការដាក់ <code>$b = $a</code> មិនចម្លងវត្ថុទេ។ ប្រើ
+<code>clone</code> ពេលចង់បានច្បាប់ថ្មី។ សម្រាប់វត្ថុ <code>===</code>
+ពិនិត្យថាជាវត្ថុ<strong>តែមួយ</strong>ឬទេ។</p>
+<h2 id="s7">៩.៦ ការបន្តពូជ (inheritance)</h2>
+<p>ថ្នាក់កូនទទួលលក្ខណសម្បត្តិ និង method ពីថ្នាក់មេ ហើយអាចបន្ថែម ឬសរសេរជាន់លើ
+(<strong>override</strong>)។</p>
+<p>ប្រើការបន្តពូជតែពេលឃ្លា “<strong>ក ជា ខ មួយប្រភេទ</strong>” ត្រឹមត្រូវ។
+“សៀវភៅជាផលិតផលមួយប្រភេទ” ត្រឹមត្រូវ។ “រថយន្តជាម៉ាស៊ីនមួយប្រភេទ” មិនត្រឹមត្រូវ
+ព្រោះរថយន្ត<strong>មាន</strong>ម៉ាស៊ីន។ ករណីទី ២ ត្រូវដាក់វត្ថុម៉ាស៊ីនជាលក្ខណសម្បត្តិ
+(<strong>composition</strong>)។</p>
+<p><strong>ថ្នាក់អរូបី</strong> (<code>abstract</code>)
+មិនអាចបង្កើតវត្ថុដោយផ្ទាល់ទេ។ វាកំណត់អ្វីដែលថ្នាក់កូនត្រូវមាន។ <code>abstract</code>
+method គ្មានតួកូដ ហើយថ្នាក់កូនត្រូវតែសរសេរវា។</p>
+<p><code>final</code> ហាមការបន្តពូជថ្នាក់ ឬការសរសេរជាន់លើ method។</p>
+<h2 id="s8">អនុវត្ត៖ Product, Book និង
+Course</h2>
+<p><strong>ដ្យាក្រាមថ្នាក់ UML៖</strong> សញ្ញា <code>-</code> ជា private,
+<code>#</code> ជា protected និង <code>+</code> ជា public។</p>
+<div class="code">
+<pre class="text"><code>            +--------------------------------+
+            |      &lt;&lt;abstract&gt;&gt; Product      |
+            +--------------------------------+
+            | - name: string                 |
+            | - priceCents: int              |
+            +--------------------------------+
+            | + getName(): string            |
+            | + getPriceCents(): int         |
+            | + formatPrice(): string        |
+            | + describe(): string           |
+            +---------------+----------------+
+                            ^
+             +--------------+--------------+
+             |                             |
++------------+-----------+   +-------------+----------+
+|          Book          |   |         Course         |
++------------------------+   +------------------------+
+| - author: string       |   | - hours: int           |
++------------------------+   +------------------------+
+| + describe(): string   |   | + describe(): string   |
++------------------------+   +------------------------+</code></pre>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson09/Product.php" download>lesson09/Product.php</a></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">abstract</span> <span class="kw">class</span> <span class="cn">P</span>roduct</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(</span>
+<span>        <span class="kw">private</span> <span class="dt">string</span> <span class="va">$name</span><span class="ot">,</span></span>
+<span>        <span class="kw">private</span> <span class="dt">int</span> <span class="va">$priceCents</span><span class="ot">,</span></span>
+<span>    ) {</span>
+<span>        <span class="cf">if</span> (<span class="fu">trim</span>(<span class="va">$name</span>) <span class="op">===</span> <span class="st">&#39;&#39;</span> <span class="op">||</span> <span class="va">$priceCents</span> <span class="op">&lt;</span> <span class="dv">0</span>) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;ឈ្មោះ ឬតម្លៃមិនត្រឹមត្រូវ&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> getName()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;name<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> getPriceCents()<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;priceCents<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> formatPrice()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="st">&#39;$&#39;</span> <span class="op">.</span> <span class="fu">number_format</span>(<span class="va">$this</span>-&gt;priceCents <span class="op">/</span> <span class="dv">100</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">abstract</span> <span class="kw">public</span> <span class="kw">function</span> describe()<span class="ot">:</span> <span class="dt">string</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson09/Book.php" download>lesson09/Book.php</a></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/Product.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">B</span>ook <span class="kw">extends</span> <span class="cn">P</span>roduct</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="dt">string</span> <span class="va">$name</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$priceCents</span><span class="ot">,</span> <span class="kw">private</span> <span class="dt">string</span> <span class="va">$author</span>)</span>
+<span>    {</span>
+<span>        <span class="kw">parent</span>::<span class="bu">__construct</span>(<span class="va">$name</span><span class="ot">,</span> <span class="va">$priceCents</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> describe()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="st">&quot;សៀវភៅ </span>{<span class="va">$this</span>-&gt;getName()}<span class="st"> និពន្ធដោយ </span>{<span class="va">$this</span>-&gt;author}<span class="st"> (</span>{<span class="va">$this</span>-&gt;formatPrice()}<span class="st">)&quot;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson09/Course.php" download>lesson09/Course.php</a></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/Product.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">C</span>ourse <span class="kw">extends</span> <span class="cn">P</span>roduct</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="dt">string</span> <span class="va">$name</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$priceCents</span><span class="ot">,</span> <span class="kw">private</span> <span class="dt">int</span> <span class="va">$hours</span>)</span>
+<span>    {</span>
+<span>        <span class="kw">parent</span>::<span class="bu">__construct</span>(<span class="va">$name</span><span class="ot">,</span> <span class="va">$priceCents</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> describe()<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="st">&quot;វគ្គ </span>{<span class="va">$this</span>-&gt;getName()}<span class="st"> រយៈពេល </span>{<span class="va">$this</span>-&gt;hours}<span class="st"> ម៉ោង (</span>{<span class="va">$this</span>-&gt;formatPrice()}<span class="st">)&quot;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson09/main.php" download>lesson09/main.php</a></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/Book.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/Course.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="co">/** </span><span class="an">@var</span><span class="co"> </span><span class="do">Product[]</span><span class="co"> </span><span class="do">$items</span><span class="co"> */</span></span>
+<span><span class="va">$items</span> <span class="op">=</span> [</span>
+<span>    <span class="kw">new</span> <span class="cn">B</span>ook(<span class="st">&#39;PHP ងាយៗ&#39;</span><span class="ot">,</span> <span class="dv">1250</span><span class="ot">,</span> <span class="st">&#39;សុខា&#39;</span>)<span class="ot">,</span></span>
+<span>    <span class="kw">new</span> <span class="cn">C</span>ourse(<span class="st">&#39;MySQL មូលដ្ឋាន&#39;</span><span class="ot">,</span> <span class="dv">4500</span><span class="ot">,</span> <span class="dv">20</span>)<span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$total</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span><span class="cf">foreach</span> (<span class="va">$items</span> <span class="kw">as</span> <span class="va">$item</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="va">$item</span>-&gt;describe()<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>    <span class="va">$total</span> <span class="op">+=</span> <span class="va">$item</span>-&gt;getPriceCents()<span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="st">&#39;សរុប៖ $&#39;</span><span class="ot">,</span> <span class="fu">number_format</span>(<span class="va">$total</span> <span class="op">/</span> <span class="dv">100</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>សៀវភៅ PHP ងាយៗ និពន្ធដោយ សុខា ($12.50)
+វគ្គ MySQL មូលដ្ឋាន រយៈពេល 20 ម៉ោង ($45.00)
+សរុប៖ $57.50</code></pre>
+</div>
+<p><strong>ពហុរូបភាព</strong> (polymorphism)៖ រង្វិលជុំហៅ
+<code>describe()</code> ដោយមិនខ្វល់ថាជា <code>Book</code> ឬ
+<code>Course</code>។ បើបន្ថែមថ្នាក់ <code>Software</code> នៅថ្ងៃក្រោយ
+រង្វិលជុំនេះមិនត្រូវកែទេ។</p>
+<p><code>parent::__construct()</code> ហៅ constructor របស់ថ្នាក់មេ។ បើភ្លេចវា
+<code>name</code> មិនទាន់មានតម្លៃ ហើយ PHP បោះកំហុសពេលអាន។</p>
+<h2 id="s9">លំហាត់</h2>
+<ol type="1">
+<li>សរសេរថ្នាក់ <code>Rectangle</code> ដែលមាន <code>area()</code> និង
+<code>perimeter()</code> ហើយបដិសេធទំហំអវិជ្ជមាន។</li>
+<li>បន្ថែមថ្នាក់ <code>Software</code> ដែលមានលេខអាជ្ញាបណ្ណ (license
+key)។</li>
+<li>បម្លែងកន្ត្រកមេរៀនទី ៧ ជាថ្នាក់ <code>Cart</code> ដែលមាន
+<code>add()</code>, <code>remove()</code> និង <code>total()</code>។</li>
+<li>គូសដ្យាក្រាម UML សម្រាប់ប្រធានបទគម្រោងក្រុមរបស់អ្នក។</li>
+</ol>
+<h2 id="s10">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ថ្នាក់ខុសពីវត្ថុដូចម្តេច?</li>
+<li>ហេតុអ្វីគួរប្រើ <code>private</code> ជាលំនាំដើម?</li>
+<li>ពេលណាមិនគួរប្រើការបន្តពូជ?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ថ្នាក់ជាប្លង់។ វត្ថុជាវត្ថុពិតដែលបង្កើតពីប្លង់ ហើយមានទិន្នន័យផ្ទាល់ខ្លួន។</li>
+<li>ដើម្បីឱ្យការផ្លាស់ប្តូរទាំងអស់ឆ្លងកាត់ method ដែលពិនិត្យភាពត្រឹមត្រូវ។</li>
+<li>ពេលទំនាក់ទំនងជា “មាន” មិនមែន “ជាប្រភេទមួយនៃ”។ ពេលនោះប្រើ composition។</li>
+</ol>
+<p><strong>គន្លឹះលំហាត់ ១៖</strong> ពិនិត្យទំហំក្នុង constructor ហើយបោះ
+<code>InvalidArgumentException</code>។</p>
+</div>
+</details>
+<h2 id="s11">សង្ខេប</h2>
+<ul>
+<li>ថ្នាក់រួមបញ្ចូលទិន្នន័យ និងឥរិយាបថ។</li>
+<li>Constructor ធានាថាវត្ថុត្រឹមត្រូវតាំងពីកំណើត។</li>
+<li>ការបន្តពូជសម្រាប់ទំនាក់ទំនង “ជាប្រភេទមួយនៃ” ប៉ុណ្ណោះ។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ១៧, ១៨, ១៩; Zandstra ភាគ ១ ជំពូក
+៣; Wenz និង Hauser ជំពូក ១១។</p>
+<div class="pager"><a class="btn" href="lesson-08.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="9">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-10.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៨៖ ប្រឡងពាក់កណ្តាលឆមាស និង Git</title>
+<meta name="description" content="មេរៀនទី ៨៖ ប្រឡងពាក់កណ្តាលឆមាស និង Git">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html" aria-current=page>៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៨.១ ផែនការប្រឡង</a></li><li><a href="#s3">៨.២ សំណួរគំរូ</a></li><li><a href="#s4">៨.៣ ហេតុអ្វីត្រូវការ Git?</a></li><li><a href="#s5">៨.៤ ចាប់ផ្តើមប្រើ Git</a></li><li><a href="#s6">៨.៥ ឯកសារ .gitignore</a></li><li><a href="#s7">៨.៦ ធ្វើការជាមួយ GitHub</a></li><li><a href="#s8">៨.៧ ដោះស្រាយ merge conflict</a></li><li><a href="#s9">អនុវត្ត៖ ចាប់ផ្តើមគម្រោងក្រុម</a></li><li><a href="#s10">លំហាត់</a></li><li><a href="#s11">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s12">សង្ខេប</a></li></ol></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៨-បរឡងពកកណតលឆមស-នង-git">មេរៀនទី ៨៖ ប្រឡងពាក់កណ្តាលឆមាស និង
+Git</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>រំឭក និងវាយតម្លៃចំណេះដឹងពីមេរៀនទី ១ ដល់ទី ៧</li>
+<li>កត់ត្រាប្រវត្តិកូដដោយ Git</li>
+<li>ធ្វើការជាក្រុមដោយ branch និង pull request</li>
+<li>ដោះស្រាយការប៉ះទង្គិចកូដ (merge conflict)</li>
+</ul>
+<h2 id="s2">៨.១ ផែនការប្រឡង</h2>
+<p>ការប្រឡងមានរយៈពេល ២ ម៉ោង និងគ្របដណ្តប់មេរៀនទី ១ ដល់ទី ៧។</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>មេរៀន</th>
+<th>អ្វីដែលត្រូវចេះ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>១ និង ២</td>
+<td>ដំណើរការ PHP, ប្រភេទទិន្នន័យ, <code>==</code> និង <code>===</code>,
+អនុគមន៍ខ្សែអក្សរ</td>
+</tr>
+<tr class="even">
+<td>៣ និង ៤</td>
+<td>លក្ខខណ្ឌ, រង្វិលជុំ, អនុគមន៍, អារេ, <code>array_filter</code>,
+<code>usort</code></td>
+</tr>
+<tr class="odd">
+<td>៥</td>
+<td>GET និង POST, ការពិនិត្យ, <code>htmlspecialchars()</code>, PRG</td>
+</tr>
+<tr class="even">
+<td>៦</td>
+<td>ឯកសារ, JSON, ការផ្ទុកឡើងដោយសុវត្ថិភាព</td>
+</tr>
+<tr class="odd">
+<td>៧</td>
+<td>Cookie, session, front controller</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">៨.២ សំណួរគំរូ</h2>
+<p><strong>ផ្នែក ក៖ ពហុជ្រើសរើស</strong></p>
+<ol type="1">
+<li><code>var_dump("7" + 3)</code> ឱ្យអ្វី? ក) <code>string "73"</code> ខ)
+<code>int 10</code> គ) កំហុស</li>
+<li>អនុគមន៍ណារាប់តួអក្សរខ្មែរត្រឹមត្រូវជាង? ក) <code>strlen</code> ខ)
+<code>count</code> គ) <code>mb_strlen</code></li>
+<li>ការលុបទិន្នន័យគួរប្រើ៖ ក) GET ខ) POST គ) ទាំងពីរ</li>
+</ol>
+<p><strong>ផ្នែក ខ៖ ពន្យល់</strong></p>
+<ol start="4" type="1">
+<li>ពន្យល់ភាពខុសគ្នារវាង cookie និង session ដោយផ្តល់ឧទាហរណ៍ម្នាក់មួយ។</li>
+<li>តើកូដខាងក្រោមមានចំណុចខ្សោយអ្វី? កែវា។</li>
+</ol>
+<div class="code">
+<pre class="text"><code>&lt;?php echo &quot;សួស្តី &quot; . $_GET[&#39;name&#39;]; ?&gt;</code></pre>
+</div>
+<p><strong>ផ្នែក គ៖ សរសេរកូដ</strong></p>
+<ol start="6" type="1">
+<li>សរសេរអនុគមន៍ <code>passed(array $students, int $min): array</code>
+ដែលឱ្យតែនិស្សិតមានពិន្ទុចាប់ពី <code>$min</code> ហើយតម្រៀបពីខ្ពស់ទៅទាប។</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li><p>ខ។ 2. គ។ 3. ខ។</p></li>
+<li><p>Cookie នៅក្នុងកម្មវិធីរុករក ឧទាហរណ៍ភាសា។ Session រក្សាទិន្នន័យលើម៉ាស៊ីនមេ
+ឧទាហរណ៍អ្នកប្រើដែលបានចូល។</p></li>
+<li><p>មាន XSS និងការព្រមានពេលគ្មាន <code>name</code>។ កែជា
+<code>htmlspecialchars((string) ($_GET['name'] ?? ''))</code>។</p></li>
+<li><p>កូដ៖</p></li>
+</ol>
+</div>
+</details>
+<div class="code"><div class="cap"><a href="../code/lesson08/passed.php" download>lesson08/passed.php</a></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> passed(<span class="dt">array</span> <span class="va">$students</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$min</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="va">$result</span> <span class="op">=</span> <span class="fu">array_filter</span>(<span class="va">$students</span><span class="ot">,</span> <span class="kw">fn</span>(<span class="dt">array</span> <span class="va">$s</span>)<span class="ot">:</span> <span class="dt">bool</span> =&gt; <span class="va">$s</span>[<span class="st">&#39;score&#39;</span>] <span class="op">&gt;=</span> <span class="va">$min</span>)<span class="ot">;</span></span>
+<span>    <span class="fu">usort</span>(<span class="va">$result</span><span class="ot">,</span> <span class="kw">fn</span>(<span class="dt">array</span> <span class="va">$a</span><span class="ot">,</span> <span class="dt">array</span> <span class="va">$b</span>)<span class="ot">:</span> <span class="dt">int</span> =&gt; <span class="va">$b</span>[<span class="st">&#39;score&#39;</span>] <span class="op">&lt;=&gt;</span> <span class="va">$a</span>[<span class="st">&#39;score&#39;</span>])<span class="ot">;</span></span>
+<span>    <span class="cf">return</span> <span class="va">$result</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$list</span> <span class="op">=</span> [</span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Dara&#39;</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="dv">45</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Sokha&#39;</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="dv">70</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Bopha&#39;</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="dv">88</span>]<span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">implode</span>(<span class="st">&#39;, &#39;</span><span class="ot">,</span> <span class="fu">array_column</span>(passed(<span class="va">$list</span><span class="ot">,</span> <span class="dv">50</span>)<span class="ot">,</span> <span class="st">&#39;name&#39;</span>))<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>Bopha, Sokha</code></pre>
+</div>
+<h2 id="s4">៨.៣ ហេតុអ្វីត្រូវការ Git?</h2>
+<p>ធ្លាប់មានឯកសារឈ្មោះ <code>project-final2-ពិតប្រាកដ.zip</code> ដែរឬទេ?
+<strong>Git</strong> ដោះស្រាយបញ្ហានេះ។ វាកត់ត្រារាល់ការផ្លាស់ប្តូរ
+ប្រាប់ថាអ្នកណាកែអ្វី និងអនុញ្ញាតឱ្យមនុស្សច្រើនធ្វើការលើកូដតែមួយ។</p>
+<ul>
+<li><strong>Git</strong> ជាកម្មវិធីលើកុំព្យូទ័ររបស់អ្នក។</li>
+<li><strong>GitHub</strong> ជាសេវាអនឡាញសម្រាប់រក្សា និងចែករំលែកឃ្លាំងកូដ
+Git។</li>
+</ul>
+<p><strong>កន្លែងបីរបស់ឯកសារ៖</strong></p>
+<ol type="1">
+<li><strong>Working directory៖</strong> ឯកសារដែលអ្នកកំពុងកែ។</li>
+<li><strong>Staging area៖</strong> ការផ្លាស់ប្តូរដែលជ្រើសសម្រាប់ commit បន្ទាប់
+(<code>git add</code>)។</li>
+<li><strong>Repository៖</strong> ប្រវត្តិដែលបានកត់ត្រា
+(<code>git commit</code>)។</li>
+</ol>
+<h2 id="s5">៨.៤ ចាប់ផ្តើមប្រើ Git</h2>
+<p>កំណត់អត្តសញ្ញាណម្តងគត់៖</p>
+<div class="code">
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">&quot;Chan Sokha&quot;</span></span>
+<span><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">&quot;sokha@example.com&quot;</span></span></code></pre></div>
+</div>
+<p>បង្កើតឃ្លាំងកូដ និង commit ដំបូង៖</p>
+<div class="code">
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="fu">mkdir</span> team-project</span>
+<span><span class="bu">cd</span> team-project</span>
+<span><span class="fu">git</span> init <span class="at">-b</span> main</span>
+<span><span class="bu">echo</span> <span class="st">&quot;# Team Project&quot;</span> <span class="op">&gt;</span> README.md</span>
+<span><span class="fu">git</span> add README.md</span>
+<span><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add project README&quot;</span></span>
+<span><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ពាក្យបញ្ជា</th>
+<th>តួនាទី</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git status</code></td>
+<td>មើលអ្វីដែលបានផ្លាស់ប្តូរ</td>
+</tr>
+<tr class="even">
+<td><code>git diff</code></td>
+<td>មើលបន្ទាត់ដែលបានកែ</td>
+</tr>
+<tr class="odd">
+<td><code>git add ឯកសារ</code></td>
+<td>ជ្រើសសម្រាប់ commit</td>
+</tr>
+<tr class="even">
+<td><code>git commit -m "..."</code></td>
+<td>កត់ត្រា</td>
+</tr>
+<tr class="odd">
+<td><code>git restore ឯកសារ</code></td>
+<td>បោះបង់ការកែដែលមិនទាន់ <code>add</code></td>
+</tr>
+<tr class="even">
+<td><code>git revert លេខ</code></td>
+<td>បង្កើត commit ថ្មីដែលបដិសេធ commit ចាស់</td>
+</tr>
+</tbody>
+</table></div>
+<div class="warn">
+<p><code>git restore</code> លុបការកែរបស់អ្នកជាអចិន្ត្រៃយ៍ បើវាមិនទាន់បាន commit។
+ពិនិត្យដោយ <code>git diff</code> ជាមុន។</p>
+</div>
+<p><strong>សារ commit ល្អ</strong> ខ្លី ហើយប្រាប់ថាការផ្លាស់ប្តូរធ្វើអ្វី៖
+<code>Add email validation to register form</code>។ សារ
+<code>update</code> ឬ <code>fix</code> មិនមានប្រយោជន៍ទេ។</p>
+<h2 id="s6">៨.៥ ឯកសារ <code>.gitignore</code></h2>
+<p>កុំ commit ពាក្យសម្ងាត់ បណ្ណាល័យដែលទាញយក ឬឯកសារអ្នកប្រើ។ បង្កើត
+<code>.gitignore</code>៖</p>
+<div class="code">
+<pre class="text"><code>/vendor/
+.env
+/public/uploads/
+.DS_Store</code></pre>
+</div>
+<p>បើអ្នកបាន commit ពាក្យសម្ងាត់ដោយច្រឡំ ការលុបឯកសារមិនគ្រប់គ្រាន់ទេ
+ព្រោះវានៅក្នុងប្រវត្តិ។ ត្រូវ<strong>ប្តូរពាក្យសម្ងាត់នោះភ្លាម</strong>។</p>
+<h2 id="s7">៨.៦ ធ្វើការជាមួយ GitHub</h2>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="fu">git</span> remote add origin https://github.com/USERNAME/team-project.git</span>
+<span><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div>
+</div>
+<p>សមាជិកផ្សេងទាញយកដោយ <code>git clone</code> ហើយទទួលការផ្លាស់ប្តូរថ្មីដោយ
+<code>git pull</code>។</p>
+<p><strong>លំហូរការងារជាក្រុម៖</strong></p>
+<ol type="1">
+<li>ទាញយកកូដថ្មី៖ <code>git switch main</code> រួច
+<code>git pull</code>។</li>
+<li>បង្កើត branch៖ <code>git switch -c feature/login</code>។</li>
+<li>កែកូដ ហើយ commit ជាជំហានតូចៗ។</li>
+<li>ផ្ញើ៖ <code>git push -u origin feature/login</code>។</li>
+<li>បើក <strong>pull request</strong> លើ GitHub ហើយឱ្យសមាជិកម្នាក់ពិនិត្យ។</li>
+<li>បញ្ចូលទៅ <code>main</code> ក្រោយការយល់ព្រម។</li>
+</ol>
+<p>Branch <code>main</code> ត្រូវដំណើរការបានជានិច្ច។</p>
+<h2 id="s8">៨.៧ ដោះស្រាយ merge conflict</h2>
+<p>ពេលមនុស្សពីរនាក់កែបន្ទាត់ដដែល Git មិនអាចសម្រេចជំនួសបាន។ វាសម្គាល់ក្នុងឯកសារ៖</p>
+<div class="code">
+<pre class="text"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+$title = &#39;ហាងកុំព្យូទ័រ&#39;;
+=======
+$title = &#39;ហាងបច្ចេកវិទ្យា&#39;;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/title</code></pre>
+</div>
+<ol type="1">
+<li>ពិភាក្សាជាមួយសមាជិកដែលកែ ហើយជ្រើសកូដត្រឹមត្រូវ។</li>
+<li>លុបសញ្ញា <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>,
+<code>=======</code> និង <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>។</li>
+<li>ដំណើរការកម្មវិធីសាកល្បង។</li>
+<li><code>git add</code> រួច <code>git commit</code>។</li>
+</ol>
+<p>បើចង់បោះបង់ការបញ្ចូល ប្រើ <code>git merge --abort</code>។</p>
+<h2 id="s9">អនុវត្ត៖ ចាប់ផ្តើមគម្រោងក្រុម</h2>
+<ol type="1">
+<li>បង្កើតក្រុម ៣ ទៅ ៤ នាក់ ហើយជ្រើសប្រធានបទ។</li>
+<li>ប្រធានក្រុមបង្កើតឃ្លាំងកូដលើ GitHub និងអញ្ជើញសមាជិក។</li>
+<li>បន្ថែម <code>.gitignore</code> និង <code>README.md</code>។</li>
+<li>សមាជិកម្នាក់ៗបង្កើត branch បន្ថែមឈ្មោះខ្លួនក្នុង README ហើយបើក pull
+request។</li>
+<li>បង្កើត conflict ដោយចេតនា ហើយដោះស្រាយជាមួយគ្នា។</li>
+</ol>
+<p><strong>គំរូសំណើគម្រោង (១ ទំព័រ)៖</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ផ្នែក</th>
+<th>ខ្លឹមសារ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ឈ្មោះគម្រោង និងសមាជិក</td>
+<td>ឈ្មោះ លេខសម្គាល់ និងតួនាទី</td>
+</tr>
+<tr class="even">
+<td>បញ្ហា</td>
+<td>អ្នកណាមានបញ្ហាអ្វី</td>
+</tr>
+<tr class="odd">
+<td>អ្នកប្រើ</td>
+<td>យ៉ាងតិច ២ តួនាទី ឧទាហរណ៍ បុគ្គលិក និងអ្នកគ្រប់គ្រង</td>
+</tr>
+<tr class="even">
+<td>មុខងារ</td>
+<td>៥ ទៅ ៨ ចំណុច តម្រៀបតាមអាទិភាព</td>
+</tr>
+<tr class="odd">
+<td>ទិន្នន័យ</td>
+<td>តារាងរំពឹងទុក យ៉ាងតិច ៤</td>
+</tr>
+<tr class="even">
+<td>ការបែងចែកការងារ</td>
+<td>សមាជិកម្នាក់ទទួលមុខងារណា</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s10">លំហាត់</h2>
+<ol type="1">
+<li>បង្កើតឃ្លាំងកូដសម្រាប់លំហាត់មេរៀនទី ១ ដល់ទី ៧ ដោយមាន commit
+ដាច់ដោយឡែកក្នុងមេរៀននីមួយៗ។</li>
+<li>ប្រើ <code>git log</code> និង <code>git show</code>
+ដើម្បីរកថាបន្ទាត់មួយត្រូវបានបន្ថែមនៅពេលណា។</li>
+<li>បង្កើត commit ខុសមួយ រួចបដិសេធវាដោយ <code>git revert</code>។</li>
+</ol>
+<h2 id="s11">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li><code>git add</code> និង <code>git commit</code> ខុសគ្នាដូចម្តេច?</li>
+<li>ហេតុអ្វី <code>/vendor/</code> មិនត្រូវ commit?</li>
+<li>Pull request មានប្រយោជន៍អ្វី?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li><code>add</code> ជ្រើសការផ្លាស់ប្តូរ។ <code>commit</code>
+កត់ត្រាវាជាប្រវត្តិ។</li>
+<li>ព្រោះ Composer អាចទាញយកវាឡើងវិញពី <code>composer.lock</code> (មេរៀនទី
+១០)។</li>
+<li>សមាជិកអាចពិនិត្យ និងពិភាក្សាកូដ មុនបញ្ចូលទៅ <code>main</code>។</li>
+</ol>
+</div>
+</details>
+<h2 id="s12">សង្ខេប</h2>
+<ul>
+<li>Commit តូចៗ និងសារច្បាស់ៗ ធ្វើឱ្យប្រវត្តិមានប្រយោជន៍។</li>
+<li>មុខងារមួយ branch មួយ ហើយបញ្ចូលតាម pull request។</li>
+<li>កុំដាក់ពាក្យសម្ងាត់ក្នុង Git ជាដាច់ខាត។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Zandstra ភាគ ២ ជំពូក ៦។</p>
+<div class="pager"><a class="btn" href="lesson-07.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="8">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-09.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

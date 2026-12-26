@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មាតិកាមុខវិជ្ជា</title>
+<meta name="description" content="មាតិកាមុខវិជ្ជា ការសរសេរកម្មវិធីវេប ដោយ PHP និង MySQL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="index.html">PHP និង MySQL</a><a class="hide" href="syllabus.html">មាតិកា</a><a class="hide" href="downloads/php-mysql-course.docx" download>Word</a><a href="downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="syllabus.html" aria-current=page>មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មតកមខវជជ-ករសរសរកមមវធវបដយ-php-នង-mysql">មាតិកាមុខវិជ្ជា៖
+ការសរសេរកម្មវិធីវេបដោយ PHP និង MySQL</h1>
+<p>ថ្ងៃទី ២៦ ខែធ្នូ ឆ្នាំ២០២៦</p>
+<h2 id="ពតមនទទនមខវជជ">១. ព័ត៌មានទូទៅនៃមុខវិជ្ជា</h2>
+<p>មុខវិជ្ជានេះមាន ៣ ក្រេឌីត ស្មើនឹង ៦០ ម៉ោង បែងចែកជា ១៥ មេរៀន។ ក្នុងមេរៀននីមួយៗ
+និស្សិតរៀនទ្រឹស្តី ២ ម៉ោង និងអនុវត្តក្នុងបន្ទប់កុំព្យូទ័រ ២ ម៉ោង។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>ចំណុច</th>
+<th>ព័ត៌មាន</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ឈ្មោះមុខវិជ្ជា</td>
+<td>ការសរសេរកម្មវិធីវេប ដោយ PHP និង MySQL (Web Programming with PHP and
+MySQL)</td>
+</tr>
+<tr class="even">
+<td>លេខកូដមុខវិជ្ជា</td>
+<td>បំពេញដោយដេប៉ាតឺម៉ង់</td>
+</tr>
+<tr class="odd">
+<td>សាស្ត្រាចារ្យ និងទំនាក់ទំនង</td>
+<td>បំពេញដោយសាស្ត្រាចារ្យ</td>
+</tr>
+<tr class="even">
+<td>កម្រិតសិក្សា</td>
+<td>បរិញ្ញាបត្រ ឆ្នាំទី ២ ឬទី ៣ ជំនាញព័ត៌មានវិទ្យា ឬវិទ្យាសាស្ត្រកុំព្យូទ័រ</td>
+</tr>
+<tr class="odd">
+<td>ចំនួនក្រេឌីត</td>
+<td>៣ (ទ្រឹស្តី ២ + អនុវត្ត ១)</td>
+</tr>
+<tr class="even">
+<td>ចំនួនម៉ោង</td>
+<td>ទ្រឹស្តី ៣០ ម៉ោង + អនុវត្ត ៣០ ម៉ោង</td>
+</tr>
+<tr class="odd">
+<td>មុខវិជ្ជាតម្រូវជាមុន</td>
+<td>មូលដ្ឋានគ្រឹះនៃការសរសេរកម្មវិធី និង HTML/CSS កម្រិតដំបូង</td>
+</tr>
+<tr class="even">
+<td>ភាសាបង្រៀន</td>
+<td>ភាសាខ្មែរ ដោយរក្សាពាក្យបច្ចេកទេសជាភាសាអង់គ្លេស</td>
+</tr>
+<tr class="odd">
+<td>កម្មវិធីដែលត្រូវប្រើ</td>
+<td>PHP 8.4 ឬថ្មីជាងនេះ, MySQL 8, Composer, Git, Visual Studio Code</td>
+</tr>
+</tbody>
+</table></div>
+<p>ចំនួនក្រេឌីតគណនាតាមការសន្មតថា ទ្រឹស្តី ១៥ ម៉ោង ឬអនុវត្ត ៣០ ម៉ោង ស្មើនឹង ១ ក្រេឌីត។
+សូមកែសម្រួល ប្រសិនបើគ្រឹះស្ថានរបស់លោកអ្នកប្រើរូបមន្តផ្សេង។</p>
+<h2 id="ករពពណន-នងលទធផលសកស">២. ការពិពណ៌នា និងលទ្ធផលសិក្សា</h2>
+<p>និស្សិតនឹងរៀនបង្កើតកម្មវិធីវេបពេញលេញមួយ ដែលមានទម្រង់បញ្ចូលទិន្នន័យ ប្រព័ន្ធចូលគណនី
+និងមូលដ្ឋានទិន្នន័យ។ មេរៀនចាប់ផ្តើមពីមូលដ្ឋានភាសា PHP បន្តទៅកម្មវិធីវេប
+ការសរសេរកម្មវិធីបែបវត្ថុ (OOP) MySQL និងសុវត្ថិភាព។</p>
+<p>ក្រោយបញ្ចប់មុខវិជ្ជានេះ និស្សិតអាច៖</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>កូដ</th>
+<th>លទ្ធផលសិក្សា</th>
+<th>កម្រិត Bloom</th>
+<th>វាយតម្លៃតាម</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CLO1</td>
+<td>ពន្យល់ដំណើរការនៃសំណើ និងចម្លើយ HTTP និងតួនាទីរបស់ PHP នៅលើម៉ាស៊ីនមេ</td>
+<td>យល់ដឹង</td>
+<td>ប្រឡងពាក់កណ្តាលឆមាស</td>
+</tr>
+<tr class="even">
+<td>CLO2</td>
+<td>សរសេរកម្មវិធី PHP ដោយប្រើអថេរ លក្ខខណ្ឌ រង្វិលជុំ អនុគមន៍ និងអារេ</td>
+<td>អនុវត្ត</td>
+<td>លំហាត់អនុវត្ត ប្រឡងពាក់កណ្តាលឆមាស</td>
+</tr>
+<tr class="odd">
+<td>CLO3</td>
+<td>បង្កើតទម្រង់វេបដែលពិនិត្យភាពត្រឹមត្រូវនៃទិន្នន័យ និងរក្សាស្ថានភាពអ្នកប្រើដោយ
+session</td>
+<td>អនុវត្ត</td>
+<td>លំហាត់អនុវត្ត គម្រោង</td>
+</tr>
+<tr class="even">
+<td>CLO4</td>
+<td>រចនាថ្នាក់ (class) ដោយប្រើការបន្តពូជ interface និង namespace</td>
+<td>បង្កើត</td>
+<td>លំហាត់អនុវត្ត ប្រឡងបញ្ចប់</td>
+</tr>
+<tr class="odd">
+<td>CLO5</td>
+<td>រចនាមូលដ្ឋានទិន្នន័យ MySQL និងសរសេរប្រតិបត្តិការ CRUD ដោយប្រើ PDO</td>
+<td>បង្កើត</td>
+<td>គម្រោង ប្រឡងបញ្ចប់</td>
+</tr>
+<tr class="even">
+<td>CLO6</td>
+<td>វិភាគ និងការពារចំណុចខ្សោយ SQL Injection, XSS និង CSRF</td>
+<td>វិភាគ</td>
+<td>គម្រោង ប្រឡងបញ្ចប់</td>
+</tr>
+<tr class="odd">
+<td>CLO7</td>
+<td>សហការជាក្រុមដោយប្រើ Git និងបង្ហាញគម្រោងដែលមានតេស្តស្វ័យប្រវត្តិ</td>
+<td>អនុវត្ត</td>
+<td>គម្រោង</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="កលវភគ-១៥-មរន">៣. កាលវិភាគ ១៥ មេរៀន</h2>
+<p>មេរៀនទី ១ ដល់ទី ៧ ផ្តោតលើមូលដ្ឋាន PHP និងវេប។ មេរៀនទី ៩ ដល់ទី ១៤ ផ្តោតលើ OOP
+មូលដ្ឋានទិន្នន័យ និងគុណភាពកម្មវិធី។</p>
+<p>អក្សរកាត់សៀវភៅ៖ <strong>S</strong> = Smith, <strong>B</strong> =
+Bramer, <strong>W</strong> = Wenz និង Hauser, <strong>Z1</strong> និង
+<strong>Z2</strong> = Zandstra ភាគ ១ និងភាគ ២។
+លេខបន្ទាប់ពីអក្សរកាត់ជាលេខជំពូក។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>មេរៀនទី</th>
+<th>ប្រធានបទ</th>
+<th>ជំពូកត្រូវអាន</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>១</td>
+<td>សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</td>
+<td>S 1; B 1, 2; W 1, 2, 4</td>
+<td>1, 2</td>
+</tr>
+<tr class="even">
+<td>២</td>
+<td>ប្រភេទទិន្នន័យ និងខ្សែអក្សរ (string)</td>
+<td>S 2, 3; B 5, 6; W 7</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>៣</td>
+<td>លក្ខខណ្ឌ និងរង្វិលជុំ</td>
+<td>S 4, 6; B 3; W 5</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>៤</td>
+<td>អនុគមន៍ និងអារេ</td>
+<td>S 5, 7, 8; B 4, 8; W 6, 8</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>៥</td>
+<td>HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</td>
+<td>S 10, 11, 12; B 9, 10; W 13</td>
+<td>1, 3</td>
+</tr>
+<tr class="even">
+<td>៦</td>
+<td>ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</td>
+<td>S 9; B 7; W 13, 25</td>
+<td>2, 3</td>
+</tr>
+<tr class="odd">
+<td>៧</td>
+<td>Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</td>
+<td>S 13, 14, 15; B 10; W 14, 15</td>
+<td>1, 3</td>
+</tr>
+<tr class="even">
+<td>៨</td>
+<td>ប្រឡងពាក់កណ្តាលឆមាស និង Git សម្រាប់គម្រោង</td>
+<td>Z2 6</td>
+<td>1, 2, 3, 7</td>
+</tr>
+<tr class="odd">
+<td>៩</td>
+<td>OOP ១៖ ថ្នាក់ វត្ថុ និងការបន្តពូជ</td>
+<td>S 17, 18, 19; Z1 3; W 11</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>១០</td>
+<td>OOP ២៖ interface, trait, exception និង Composer</td>
+<td>S 20, 23, 25, 26; Z1 4, 5; Z2 5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>១១</td>
+<td>ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</td>
+<td>S 27; B 12, 13, 14; W 17</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>១២</td>
+<td>PDO និងប្រតិបត្តិការ CRUD</td>
+<td>S 28, 29; W 18</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>១៣</td>
+<td>ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</td>
+<td>S 16, 30; W 32, 33</td>
+<td>3, 6</td>
+</tr>
+<tr class="even">
+<td>១៤</td>
+<td>MVC លំនាំរចនា (design pattern) និងការធ្វើតេស្ត</td>
+<td>S 21, 22; Z1 7, 8, 9; Z2 3, 7; W 36</td>
+<td>4, 7</td>
+</tr>
+<tr class="odd">
+<td>១៥</td>
+<td>បទបង្ហាញគម្រោង និងរំឭកមេរៀន</td>
+<td>កំណត់ចំណាំ និងកូដគម្រោង</td>
+<td>1–7</td>
+</tr>
+</tbody>
+</table></div>
+<p>ការប្រឡងបញ្ចប់ធ្វើក្នុងរយៈពេលប្រឡង បន្ទាប់ពីមេរៀនទី ១៥ និងមិនរាប់បញ្ចូលក្នុង ៦០
+ម៉ោងសិក្សាទេ។</p>
+<h2 id="មតកលមអតតមមរន">៤. មាតិកាលម្អិតតាមមេរៀន</h2>
+<h3 id="មរនទ-១-សចកតផតមអព-php-នងបរសថនករងរ"><a href="lessons/lesson-01.html">មេរៀនទី ១៖</a> សេចក្តីផ្តើមអំពី PHP
+និងបរិស្ថានការងារ</h3>
+<ul>
+<li><p>ប្រវត្តិ និងតួនាទីរបស់ PHP ក្នុងកម្មវិធីវេប</p></li>
+<li><p>របៀបដែលកម្មវិធីរុករក និងម៉ាស៊ីនមេដំណើរការឯកសារ HTML និង PHP</p></li>
+<li><p>ស្លាក PHP មតិពន្យល់ (comment) អថេរ ថេរ និងប្រមាណវិធី</p></li>
+<li><p>កំហុសដែលជួបញឹកញាប់ និងរបៀបអានសារកំហុស</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> ដំឡើង PHP, MySQL និង Visual Studio Code
+រួចបង្កើតទំព័រណែនាំខ្លួនដែលបង្ហាញកាលបរិច្ឆេទបច្ចុប្បន្ន។</p>
+<h3 id="មរនទ-២-បរភទទនននយ-នងខសអកសរ"><a href="lessons/lesson-02.html">មេរៀនទី ២៖</a> ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</h3>
+<ul>
+<li><p>ប្រភេទ int, float, string, bool និង NULL</p></li>
+<li><p>ការបម្លែងប្រភេទដោយស្វ័យប្រវត្តិ (type juggling) និងដោយចេតនា (type
+casting)</p></li>
+<li><p>ភាពខុសគ្នារវាង == និង ===</p></li>
+<li><p>សញ្ញាសម្រង់ទោល សញ្ញាសម្រង់ទ្វេ heredoc និងអនុគមន៍ខ្សែអក្សរ</p></li>
+<li><p>អក្សរខ្មែរ និង UTF-8៖ ប្រើ mb_strlen() ជំនួស strlen()</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> សរសេរកម្មវិធីសម្អាត និងរៀបទម្រង់ឈ្មោះនិស្សិត ទាំងអក្សរខ្មែរ
+និងអក្សរឡាតាំង។</p>
+<h3 id="មរនទ-៣-លកខខណឌ-នងរងវលជ"><a href="lessons/lesson-03.html">មេរៀនទី ៣៖</a> លក្ខខណ្ឌ និងរង្វិលជុំ</h3>
+<ul>
+<li><p>if, elseif, switch និង match</p></li>
+<li><p>ប្រមាណវិធីតក្ក ប្រមាណវិធី ternary និង null-coalescing</p></li>
+<li><p>while, do...while, for, break និង continue</p></li>
+<li><p>ការជៀសវាងរង្វិលជុំគ្មានទីបញ្ចប់</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> សរសេរកម្មវិធីគណនានិទ្ទេស និងបង្កើតតារាងគុណជា
+HTML។</p>
+<h3 id="មរនទ-៤-អនគមន-នងអរ"><a href="lessons/lesson-04.html">មេរៀនទី ៤៖</a> អនុគមន៍ និងអារេ</h3>
+<ul>
+<li><p>ការប្រកាសអនុគមន៍ ប៉ារ៉ាម៉ែត្រ និងប្រភេទតម្លៃត្រឡប់</p></li>
+<li><p>តម្លៃលំនាំដើម អាគុយម៉ង់មានឈ្មោះ និងការបញ្ជូនតាម reference</p></li>
+<li><p>អារេធម្មតា អារេមានកូនសោ និងអារេពហុវិមាត្រ</p></li>
+<li><p>foreach ការតម្រៀប callback និងការបែងចែកកូដដោយ require_once</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បង្កើតបណ្ណាល័យអនុគមន៍សម្រាប់បញ្ជីពិន្ទុ ដែលអាចស្វែងរក
+តម្រៀប និងគណនាមធ្យមភាគ។</p>
+<h3 id="មរនទ-៥-http-ទមរងវប-នងករពនតយទនននយ"><a href="lessons/lesson-05.html">មេរៀនទី ៥៖</a> HTTP ទម្រង់វេប
+និងការពិនិត្យទិន្នន័យ</h3>
+<ul>
+<li><p>វដ្តសំណើ និងចម្លើយ HTTP និងកូដស្ថានភាព</p></li>
+<li><p>ភាពខុសគ្នារវាង GET និង POST</p></li>
+<li><p>ប្រអប់អត្ថបទ radio, checkbox និងបញ្ជីជ្រើសរើស</p></li>
+<li><p>filter_input() ការពិនិត្យទិន្នន័យ និងការបង្ហាញសារកំហុស</p></li>
+<li><p>ការបញ្ចេញទិន្នន័យដោយសុវត្ថិភាពតាម htmlspecialchars()</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បង្កើតទម្រង់ចុះឈ្មោះដែលពិនិត្យទិន្នន័យ
+និងរក្សាតម្លៃដែលអ្នកប្រើបានបញ្ចូលពេលមានកំហុស។</p>
+<h3 id="មរនទ-៦-ឯកសរ-json-នងករផទកឯកសរឡង"><a href="lessons/lesson-06.html">មេរៀនទី ៦៖</a> ឯកសារ JSON
+និងការផ្ទុកឯកសារឡើង</h3>
+<ul>
+<li><p>ការអាន និងសរសេរឯកសារអត្ថបទ</p></li>
+<li><p>ការពិនិត្យអត្ថិភាព និងសិទ្ធិចូលប្រើឯកសារ និងថត</p></li>
+<li><p>ការបម្លែងទិន្នន័យរវាងអារេ និង JSON</p></li>
+<li><p>ការផ្ទុកឯកសារឡើង និងការពិនិត្យប្រភេទ និងទំហំ</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បង្កើតសៀវភៅភ្ញៀវដែលរក្សាទុកសារជា JSON
+និងអនុញ្ញាតឱ្យផ្ទុករូបភាពឡើង។</p>
+<h3 id="មរនទ-៧-cookie-session-នងរចនសមពនធកមមវធវប"><a href="lessons/lesson-07.html">មេរៀនទី ៧៖</a> Cookie,
+session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</h3>
+<ul>
+<li><p>លក្ខណៈគ្មានស្ថានភាព (stateless) របស់ HTTP</p></li>
+<li><p>Cookie៖ ការបង្កើត ការអាន និងការលុប</p></li>
+<li><p>Session៖ session_start(), $_SESSION និងការបញ្ចប់ session</p></li>
+<li><p>Front controller និងការបំបែកផ្នែកបង្ហាញចេញពីតក្កកម្មវិធី</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បង្កើតកន្ត្រកទំនិញដោយប្រើ session ដែលអាចបន្ថែម កែចំនួន
+និងលុបទំនិញ។</p>
+<h3 id="មរនទ-៨-បរឡងពកកណតលឆមស-នង-git"><a href="lessons/lesson-08.html">មេរៀនទី ៨៖</a> ប្រឡងពាក់កណ្តាលឆមាស និង
+Git</h3>
+<ul>
+<li><p>ប្រឡងពាក់កណ្តាលឆមាស ២ ម៉ោង លើមេរៀនទី ១ ដល់ទី ៧</p></li>
+<li><p>Git៖ clone, commit, push, branch និង merge</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បង្កើតក្រុម ៣ ទៅ ៤ នាក់ បើកឃ្លាំងកូដរួម និងដាក់ស្នើគម្រោង
+១ ទំព័រ។</p>
+<h3 id="មរនទ-៩-oop-ភគ-១"><a href="lessons/lesson-09.html">មេរៀនទី ៩៖</a> OOP ភាគ ១</h3>
+<ul>
+<li><p>ថ្នាក់ វត្ថុ លក្ខណសម្បត្តិ (property) និង method</p></li>
+<li><p>Constructor និង constructor property promotion</p></li>
+<li><p>កម្រិតចូលប្រើ public, protected និង private</p></li>
+<li><p>ការបន្តពូជ ការសរសេរជាន់លើ method និងថ្នាក់អរូបី</p></li>
+<li><p>លក្ខណសម្បត្តិ readonly</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> រចនាថ្នាក់ Product, Book និង Course
+រួចគូសដ្យាក្រាមថ្នាក់ UML។</p>
+<h3 id="មរនទ-១០-oop-ភគ-២"><a href="lessons/lesson-10.html">មេរៀនទី ១០៖</a> OOP ភាគ ២</h3>
+<ul>
+<li><p>Interface, trait និងការជ្រើសរើសរវាងវា</p></li>
+<li><p>សមាជិក static និង enumeration</p></li>
+<li><p>ការគ្រប់គ្រងកំហុសដោយ try, catch, finally និង exception ផ្ទាល់ខ្លួន</p></li>
+<li><p>Namespace, Composer និង autoload តាម PSR-4</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> រៀបចំកូដមេរៀនទី ៩ ឡើងវិញជាគម្រោង Composer ដែលមាន
+namespace និង exception។</p>
+<h3 id="មរនទ-១១-កររចនមលដឋនទនននយ-នង-sql"><a href="lessons/lesson-11.html">មេរៀនទី ១១៖</a> ការរចនាមូលដ្ឋានទិន្នន័យ និង
+SQL</h3>
+<ul>
+<li><p>តារាង primary key, foreign key និងទំនាក់ទំនងរវាងតារាង</p></li>
+<li><p>ដ្យាក្រាម ER និងការធ្វើឱ្យមានទម្រង់ធម្មតា (normalization) ដល់ 3NF</p></li>
+<li><p>CREATE TABLE, INSERT, SELECT, UPDATE និង DELETE</p></li>
+<li><p>INNER JOIN និង OUTER JOIN</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> រចនាមូលដ្ឋានទិន្នន័យសម្រាប់គម្រោងក្រុម បញ្ចូលទិន្នន័យគំរូ
+និងសរសេរសំណួរ SQL ១០។</p>
+<h3 id="មរនទ-១២-pdo-នងបរតបតតករ-crud"><a href="lessons/lesson-12.html">មេរៀនទី ១២៖</a> PDO និងប្រតិបត្តិការ
+CRUD</h3>
+<ul>
+<li><p>ការតភ្ជាប់ MySQL តាម PDO និងការគ្រប់គ្រងកំហុស</p></li>
+<li><p>Prepared statement និងការភ្ជាប់ប៉ារ៉ាម៉ែត្រ</p></li>
+<li><p>ការបង្កើត អាន កែ និងលុបទិន្នន័យតាមទម្រង់វេប</p></li>
+<li><p>ការបញ្ជូនបន្តក្រោយ POST ដើម្បីការពារការដាក់ស្នើទម្រង់ពីរដង</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បង្កើតប្រព័ន្ធគ្រប់គ្រងផលិតផលដែលមាន CRUD ពេញលេញ។</p>
+<h3 id="មរនទ-១៣-ករផទងផទតអនកបរ-នងសវតថភពវប"><a href="lessons/lesson-13.html">មេរៀនទី ១៣៖</a> ការផ្ទៀងផ្ទាត់អ្នកប្រើ
+និងសុវត្ថិភាពវេប</h3>
+<ul>
+<li><p>ការចូល និងចេញពីគណនី និងការកំណត់សិទ្ធិតាមតួនាទី</p></li>
+<li><p>password_hash() និង password_verify()</p></li>
+<li><p>SQL Injection, XSS និង CSRF៖ មូលហេតុ និងវិធីការពារ</p></li>
+<li><p>សុវត្ថិភាព session និងការរក្សាទុកព័ត៌មានសម្ងាត់ក្នុង .env</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បន្ថែមប្រព័ន្ធចូលគណនីទៅក្នុងគម្រោង
+រួចត្រួតពិនិត្យកូដក្រុមមួយទៀតតាមបញ្ជីសុវត្ថិភាព។</p>
+<h3 id="មរនទ-១៤-mvc-លនរចន-នងករធវតសត"><a href="lessons/lesson-14.html">មេរៀនទី ១៤៖</a> MVC លំនាំរចនា
+និងការធ្វើតេស្ត</h3>
+<ul>
+<li><p>ស្ថាបត្យកម្ម Model-View-Controller និងពុម្ព Twig</p></li>
+<li><p>គោលការណ៍ composition និងការកាត់បន្ថយភាពអាស្រ័យគ្នា</p></li>
+<li><p>លំនាំ Factory Method, Singleton និង Dependency Injection</p></li>
+<li><p>ស្តង់ដារកូដ PSR និងតេស្តឯកតា (unit test) ដោយ PHPUnit</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> បំបែកគម្រោងតាម MVC និងសរសេរតេស្ត PHPUnit យ៉ាងតិច
+៥។</p>
+<h3 id="មរនទ-១៥-បទបងហញគមរង-នងរឭកមរន"><a href="lessons/lesson-15.html">មេរៀនទី ១៥៖</a> បទបង្ហាញគម្រោង
+និងរំឭកមេរៀន</h3>
+<ul>
+<li><p>រំឭកមេរៀន OOP មូលដ្ឋានទិន្នន័យ និងសុវត្ថិភាព សម្រាប់ប្រឡងបញ្ចប់</p></li>
+<li><p>បទបង្ហាញគម្រោង ១៥ នាទីក្នុងមួយក្រុម រួមទាំងសំណួរចម្លើយ</p></li>
+</ul>
+<p><strong>អនុវត្ត៖</strong> ដាក់ប្រគល់កូដ ឯកសារណែនាំ README និងឯកសារ SQL
+របស់គម្រោង។</p>
+<h2 id="ករវយតមល-នងគមរងបញចប">៥. ការវាយតម្លៃ និងគម្រោងបញ្ចប់</h2>
+<p>ពិន្ទុសរុបគឺ ១០០% ដោយការងារអនុវត្ត និងគម្រោងមានទម្ងន់ ៤៥%។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>សមាសភាគ</th>
+<th>ទម្ងន់ (%)</th>
+<th>ពេលវេលា</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>វត្តមាន និងការចូលរួម</td>
+<td>10</td>
+<td>គ្រប់មេរៀន</td>
+</tr>
+<tr class="even">
+<td>លំហាត់អនុវត្ត</td>
+<td>20</td>
+<td>មេរៀនទី ១–៧ និង ៩–១៤</td>
+</tr>
+<tr class="odd">
+<td>ប្រឡងពាក់កណ្តាលឆមាស</td>
+<td>20</td>
+<td>មេរៀនទី ៨</td>
+</tr>
+<tr class="even">
+<td>គម្រោងក្រុម</td>
+<td>25</td>
+<td>មេរៀនទី ៨–១៥</td>
+</tr>
+<tr class="odd">
+<td>ប្រឡងបញ្ចប់</td>
+<td>25</td>
+<td>រយៈពេលប្រឡង</td>
+</tr>
+<tr class="even">
+<td><strong>សរុប</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>ការបម្លែងពិន្ទុទៅជានិទ្ទេស អនុវត្តតាមមាត្រដ្ឋានផ្លូវការរបស់សាកលវិទ្យាល័យ។</p>
+<h3 id="គមរងករម">គម្រោងក្រុម</h3>
+<p>ក្រុមនីមួយៗបង្កើតកម្មវិធីវេបសម្រាប់តម្រូវការពិត ដូចជា ប្រព័ន្ធបណ្ណាល័យ ការកក់បន្ទប់
+ហាងអនឡាញ ឬការគ្រប់គ្រងវត្តមាន។ គម្រោងត្រូវមាន៖</p>
+<ul>
+<li><p>តារាង MySQL យ៉ាងតិច ៤ ដែលមាន foreign key</p></li>
+<li><p>CRUD ពេញលេញ ដោយប្រើ PDO និង prepared statement</p></li>
+<li><p>ប្រព័ន្ធចូលគណនីដែលមានតួនាទីយ៉ាងតិច ២</p></li>
+<li><p>កូដ OOP រៀបចំតាម MVC និង Composer</p></li>
+<li><p>ការការពារ XSS និង CSRF លើគ្រប់ទម្រង់ដែលកែប្រែទិន្នន័យ</p></li>
+<li><p>ប្រវត្តិ commit ក្នុង Git របស់សមាជិកគ្រប់រូប</p></li>
+</ul>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>លក្ខណៈវិនិច្ឆ័យគម្រោង</th>
+<th>ពិន្ទុ (លើ 25)</th>
+<th>កម្រិតល្អប្រសើរ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>មុខងារ</td>
+<td>7</td>
+<td>មុខងារទាំងអស់ដំណើរការ និងគ្រប់គ្រងកំហុសបានត្រឹមត្រូវ</td>
+</tr>
+<tr class="even">
+<td>មូលដ្ឋានទិន្នន័យ</td>
+<td>5</td>
+<td>រចនាដល់ 3NF ទំនាក់ទំនង និងប្រភេទទិន្នន័យត្រឹមត្រូវ</td>
+</tr>
+<tr class="odd">
+<td>គុណភាពកូដ និងតេស្ត</td>
+<td>5</td>
+<td>បំបែកតាម MVC គោរព PSR និងតេស្តទាំងអស់ឆ្លងកាត់</td>
+</tr>
+<tr class="even">
+<td>សុវត្ថិភាព</td>
+<td>4</td>
+<td>គ្មានចំណុចខ្សោយ SQL Injection, XSS ឬ CSRF ដែលរកឃើញ</td>
+</tr>
+<tr class="odd">
+<td>បទបង្ហាញ និងការងារក្រុម</td>
+<td>4</td>
+<td>បង្ហាញច្បាស់ និងសមាជិកគ្រប់រូបពន្យល់កូដរបស់ខ្លួនបាន</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ឯកសរយង-នងគលករណថនក">៦. ឯកសារយោង និងគោលការណ៍ថ្នាក់</h2>
+<p>សៀវភៅរបស់ Smith ជាសៀវភៅគោល ព្រោះលំដាប់មេរៀនរបស់វាស៊ីគ្នានឹងវគ្គសិក្សានេះ
+ហើយមានលំហាត់ចុងជំពូក។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>សៀវភៅ</th>
+<th>តួនាទីក្នុងមុខវិជ្ជា</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Smith, M. (2025). <em>PHP Crash Course: The Complete, Modern,
+Hands-on Guide</em>. No Starch Press.</td>
+<td>សៀវភៅគោល</td>
+</tr>
+<tr class="even">
+<td>Bramer, M. (2026). <em>Web Programming with PHP and MySQL: A
+Practical Guide</em> (2nd ed.). Springer.</td>
+<td>អានបន្ថែមសម្រាប់មូលដ្ឋាន PHP និងពាក្យបញ្ជា MySQL</td>
+</tr>
+<tr class="odd">
+<td>Wenz, C., &amp; Hauser, T. (2025). <em>PHP and MySQL: The
+Comprehensive Guide</em>. Rheinwerk Publishing.</td>
+<td>ឯកសារយោងលម្អិត និងសុវត្ថិភាព</td>
+</tr>
+<tr class="even">
+<td>Zandstra, M. (2024). <em>PHP 8 Objects, Patterns, and Practice:
+Volume 1</em> (7th ed.). Apress.</td>
+<td>OOP និងលំនាំរចនា</td>
+</tr>
+<tr class="odd">
+<td>Zandstra, M. (2025). <em>PHP 8 Objects, Patterns, and Practice:
+Volume 2</em> (7th ed.). Apress.</td>
+<td>Git, Composer, PSR និង PHPUnit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="គលករណថនក">គោលការណ៍ថ្នាក់</h3>
+<p>គោលការណ៍ខាងក្រោមជាសំណើ និងអាចកែតាមបទបញ្ជារបស់សាកលវិទ្យាល័យ។</p>
+<ul>
+<li><p><strong>វត្តមាន៖</strong> និស្សិតត្រូវមានវត្តមានយ៉ាងតិច ៨០%
+ដើម្បីមានសិទ្ធិប្រឡងបញ្ចប់។</p></li>
+<li><p><strong>ការប្រគល់យឺត៖</strong> កាត់ ១០% ក្នុងមួយថ្ងៃ ហើយមិនទទួលបន្ទាប់ពី ៥
+ថ្ងៃ។</p></li>
+<li><p><strong>សុចរិតភាពសិក្សា៖</strong> ការចម្លងកូដដោយមិនបញ្ជាក់ប្រភព
+ទទួលពិន្ទុសូន្យសម្រាប់ការងារនោះ។</p></li>
+<li><p><strong>ឧបករណ៍ AI៖</strong> អាចប្រើដើម្បីរៀន និងរកកំហុស
+ប៉ុន្តែត្រូវប្រកាសការប្រើ និងអាចពន្យល់កូដទាំងអស់បាន។ ហាមប្រើក្នុងការប្រឡង។</p></li>
+</ul>
+<h2 id="មរនបនតកមរតខពស">៧. មេរៀនបន្តកម្រិតខ្ពស់</h2>
+<p>ជំពូកដែលមិនបានប្រើខាងលើ អាចក្លាយជាមុខវិជ្ជាទីពីរ «ការអភិវឌ្ឍ PHP កម្រិតខ្ពស់»
+សម្រាប់ឆ្នាំទី ៣ ឬទី ៤។</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>ម៉ូឌុល</th>
+<th>ខ្លឹមសារ</th>
+<th>ជំពូក</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>លំនាំរចនាកម្រិតខ្ពស់</td>
+<td>Composite, Decorator, Strategy, Observer, Command</td>
+<td>Z1 10, 11</td>
+</tr>
+<tr class="even">
+<td>ស្ថាបត្យកម្មសហគ្រាស</td>
+<td>Domain Model, Data Mapper, Unit of Work, Doctrine ORM</td>
+<td>Z1 12, 13; S 30</td>
+</tr>
+<tr class="odd">
+<td>API និងទំនាក់ទំនង</td>
+<td>REST, Ajax, WebSocket</td>
+<td>W 26, 27, 28</td>
+</tr>
+<tr class="even">
+<td>គុណភាពកូដ</td>
+<td>phpDocumentor, PHP_CodeSniffer, PHPStan, Xdebug</td>
+<td>Z2 2, 4; W 35</td>
+</tr>
+<tr class="odd">
+<td>DevOps</td>
+<td>Docker, Ansible, Jenkins, GitHub Actions</td>
+<td>Z2 9, 10, 12</td>
+</tr>
+</tbody>
+</table></div>
+
+</main></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

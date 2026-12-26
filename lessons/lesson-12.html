@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ១២៖ PDO និងប្រតិបត្តិការ CRUD</title>
+<meta name="description" content="មេរៀនទី ១២៖ PDO និងប្រតិបត្តិការ CRUD">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html" aria-current=page>១២. PDO និងប្រតិបត្តិការ CRUD</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">១២.១ PDO ជាអ្វី?</a></li><li><a href="#s3">១២.២ ការភ្ជាប់</a></li><li><a href="#s4">១២.៣ SQL Injection និង
+prepared statement</a></li><li><a href="#s5">១២.៤ បំបែកកូដមូលដ្ឋានទិន្នន័យ</a></li><li><a href="#s6">អនុវត្ត៖ ប្រព័ន្ធគ្រប់គ្រងផលិតផល</a></li><li><a href="#s7">១២.៥ Transaction</a></li><li><a href="#s8">កំហុសដែលជួបញឹកញាប់</a></li><li><a href="#s9">លំហាត់</a></li><li><a href="#s10">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s11">សង្ខេប</a></li></ol></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-១២-pdo-នងបរតបតតករ-crud">មេរៀនទី ១២៖ PDO និងប្រតិបត្តិការ
+CRUD</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>ភ្ជាប់ PHP ទៅ MySQL ដោយ PDO</li>
+<li>ប្រើ prepared statement គ្រប់ពេលដែលមានទិន្នន័យអ្នកប្រើ</li>
+<li>បង្កើត អាន កែ និងលុបទិន្នន័យតាមទំព័រវេប</li>
+<li>ការពារភាពត្រឹមត្រូវនៃទិន្នន័យដោយ transaction</li>
+</ul>
+<h2 id="s2">១២.១ PDO ជាអ្វី?</h2>
+<p><strong>PDO</strong> (PHP Data Objects)
+ជាផ្នែកបន្ថែមដែលផ្តល់របៀបតែមួយសម្រាប់ធ្វើការជាមួយមូលដ្ឋានទិន្នន័យច្រើនប្រភេទ។ PHP ក៏មាន
+<code>mysqli</code> ដែលសម្រាប់តែ MySQL។ វគ្គនេះប្រើ PDO។</p>
+<p><strong>CRUD</strong> ជាប្រតិបត្តិការមូលដ្ឋាន ៤៖</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>សកម្មភាព</th>
+<th>SQL</th>
+<th>HTTP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create បង្កើត</td>
+<td><code>INSERT</code></td>
+<td>POST</td>
+</tr>
+<tr class="even">
+<td>Read អាន</td>
+<td><code>SELECT</code></td>
+<td>GET</td>
+</tr>
+<tr class="odd">
+<td>Update កែ</td>
+<td><code>UPDATE</code></td>
+<td>POST</td>
+</tr>
+<tr class="even">
+<td>Delete លុប</td>
+<td><code>DELETE</code></td>
+<td>POST</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">១២.២ ការភ្ជាប់</h2>
+<div class="code"><div class="cap"><a href="../code/lesson12/src/db.php" download>lesson12/src/db.php</a></div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> connect()<span class="ot">:</span> <span class="bu">PDO</span></span>
+<span>{</span>
+<span>    <span class="va">$host</span> <span class="op">=</span> <span class="fu">getenv</span>(<span class="st">&#39;DB_HOST&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;127.0.0.1&#39;</span><span class="ot">;</span></span>
+<span>    <span class="va">$name</span> <span class="op">=</span> <span class="fu">getenv</span>(<span class="st">&#39;DB_NAME&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;shop&#39;</span><span class="ot">;</span></span>
+<span>    <span class="va">$user</span> <span class="op">=</span> <span class="fu">getenv</span>(<span class="st">&#39;DB_USER&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;shop_app&#39;</span><span class="ot">;</span></span>
+<span>    <span class="va">$pass</span> <span class="op">=</span> <span class="fu">getenv</span>(<span class="st">&#39;DB_PASS&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">return</span> <span class="kw">new</span> <span class="bu">PDO</span>(</span>
+<span>        <span class="st">&quot;mysql:host=</span><span class="va">$host</span><span class="st">;dbname=</span><span class="va">$name</span><span class="st">;charset=utf8mb4&quot;</span><span class="ot">,</span></span>
+<span>        <span class="va">$user</span><span class="ot">,</span></span>
+<span>        <span class="va">$pass</span><span class="ot">,</span></span>
+<span>        [</span>
+<span>            <span class="bu">PDO</span>::<span class="cn">ATTR_ERRMODE</span> =&gt; <span class="bu">PDO</span>::<span class="cn">ERRMODE_EXCEPTION</span><span class="ot">,</span></span>
+<span>            <span class="bu">PDO</span>::<span class="cn">ATTR_DEFAULT_FETCH_MODE</span> =&gt; <span class="bu">PDO</span>::<span class="cn">FETCH_ASSOC</span><span class="ot">,</span></span>
+<span>            <span class="bu">PDO</span>::<span class="cn">ATTR_EMULATE_PREPARES</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span>        ]</span>
+<span>    )<span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<ul>
+<li><code>charset=utf8mb4</code> ចាំបាច់សម្រាប់អក្សរខ្មែរ។</li>
+<li><code>ERRMODE_EXCEPTION</code> បោះ <code>PDOException</code>
+ពេលមានកំហុស។</li>
+<li><code>EMULATE_PREPARES =&gt; false</code> ឱ្យ MySQL
+រៀបចំសំណួរដោយខ្លួនឯង។</li>
+<li>ព័ត៌មានសម្ងាត់មកពីអថេរបរិស្ថាន (environment variable) មិនមែនសរសេរក្នុងកូដ។</li>
+</ul>
+<p><strong>បង្កើតអ្នកប្រើសម្រាប់កម្មវិធី។</strong> កុំប្រើ <code>root</code>៖</p>
+<div class="code">
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span><span class="kw">CREATE</span> <span class="fu">USER</span> <span class="st">&#39;shop_app&#39;</span>@<span class="st">&#39;localhost&#39;</span> <span class="kw">IDENTIFIED</span> <span class="kw">BY</span> <span class="st">&#39;ដាក់ពាក្យសម្ងាត់របស់អ្នក&#39;</span>;</span>
+<span><span class="kw">GRANT</span> <span class="kw">SELECT</span>, <span class="kw">INSERT</span>, <span class="kw">UPDATE</span>, <span class="kw">DELETE</span> <span class="kw">ON</span> shop.<span class="op">*</span> <span class="kw">TO</span> <span class="st">&#39;shop_app&#39;</span>@<span class="st">&#39;localhost&#39;</span>;</span></code></pre></div>
+</div>
+<p>អ្នកប្រើនេះមិនអាចលុបតារាងបានទេ ដូច្នេះបើកម្មវិធីត្រូវវាយប្រហារ
+ការខូចខាតមានកម្រិត។</p>
+<p>បើកម៉ាស៊ីនមេជាមួយពាក្យសម្ងាត់ (macOS និង Linux)៖</p>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="va">DB_PASS</span><span class="op">=</span><span class="st">&#39;ពាក្យសម្ងាត់&#39;</span> <span class="ex">php</span> <span class="at">-S</span> localhost:8000 <span class="at">-t</span> public</span></code></pre></div>
+</div>
+<p>ក្នុង Windows PowerShell៖ <code>$env:DB_PASS='...'</code> រួចវាយ
+<code>php -S localhost:8000 -t public</code>។</p>
+<h2 id="s4">១២.៣ SQL Injection និង
+prepared statement</h2>
+<p>កូដខាងក្រោម<strong>គ្រោះថ្នាក់</strong>៖</p>
+<div class="code">
+<pre class="text"><code>$sql = &quot;SELECT * FROM users WHERE email = &#39;$email&#39;&quot;;   // កុំធ្វើបែបនេះ</code></pre>
+</div>
+<p>បើអ្នកវាយប្រហារវាយ <code>' OR '1'='1</code> សំណួរក្លាយជា
+<code>WHERE email = '' OR '1'='1'</code> ហើយឱ្យអ្នកប្រើទាំងអស់។
+មូលហេតុគឺ<strong>ទិន្នន័យត្រូវបានលាយជាមួយកូដ SQL</strong>។</p>
+<p><strong>Prepared statement</strong> ផ្ញើកូដ និងទិន្នន័យដាច់ពីគ្នា៖</p>
+<div class="code">
+<pre class="text"><code>$stmt = $pdo-&gt;prepare(&#39;SELECT * FROM products WHERE price &lt;= :max AND name LIKE :name&#39;);
+$stmt-&gt;execute([&#39;max&#39; =&gt; 100, &#39;name&#39; =&gt; &quot;%$keyword%&quot;]);
+$rows = $stmt-&gt;fetchAll();</code></pre>
+</div>
+<p><code>:max</code> និង <code>:name</code>
+ជា<strong>placeholder</strong>។ MySQL ចាត់ទុកតម្លៃជាទិន្នន័យសុទ្ធ
+មិនថាវាមានសញ្ញាអ្វីទេ។</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>លទ្ធផល</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fetch()</code></td>
+<td>ជួរមួយ ឬ <code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>fetchAll()</code></td>
+<td>ជួរទាំងអស់ជាអារេ</td>
+</tr>
+<tr class="odd">
+<td><code>fetchColumn()</code></td>
+<td>តម្លៃមួយពីជួរដំបូង</td>
+</tr>
+<tr class="even">
+<td><code>rowCount()</code></td>
+<td>ចំនួនជួរដែល <code>UPDATE</code> ឬ <code>DELETE</code> ប៉ះពាល់</td>
+</tr>
+<tr class="odd">
+<td><code>$pdo-&gt;lastInsertId()</code></td>
+<td>លេខដែលទើបបង្កើត</td>
+</tr>
+</tbody>
+</table></div>
+<div class="warn">
+<p>Placeholder ជំនួសបានតែ<strong>តម្លៃ</strong> មិនអាចជំនួសឈ្មោះតារាង ឈ្មោះជួរឈរ
+ឬ <code>ASC</code>/<code>DESC</code> ទេ។ សម្រាប់ <code>ORDER BY</code>
+ត្រូវជ្រើសពីបញ្ជីអនុញ្ញាត។</p>
+</div>
+<h2 id="s5">១២.៤ បំបែកកូដមូលដ្ឋានទិន្នន័យ</h2>
+<p>យើងដាក់ SQL ទាំងអស់ក្នុងថ្នាក់មួយ ហៅថា <strong>repository</strong>។
+ទំព័រវេបមិនសរសេរ SQL ទេ។</p>
+<div class="code"><div class="cap"><a href="../code/lesson12/src/ProductRepository.php" download>lesson12/src/ProductRepository.php</a></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>roductRepository</span>
+<span>{</span>
+<span>    <span class="kw">private</span> <span class="kw">const</span> <span class="cn">SORTS</span> <span class="op">=</span> [</span>
+<span>        <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;p.name ASC&#39;</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;p.price ASC&#39;</span><span class="ot">,</span></span>
+<span>        <span class="st">&#39;newest&#39;</span> =&gt; <span class="st">&#39;p.id DESC&#39;</span><span class="ot">,</span></span>
+<span>    ]<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="kw">private</span> <span class="bu">PDO</span> <span class="va">$pdo</span>)</span>
+<span>    {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> search(<span class="dt">string</span> <span class="va">$keyword</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$sort</span> <span class="op">=</span> <span class="st">&#39;newest&#39;</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="va">$order</span> <span class="op">=</span> <span class="kw">self</span>::<span class="cn">SORTS</span>[<span class="va">$sort</span>] <span class="op">??</span> <span class="kw">self</span>::<span class="cn">SORTS</span>[<span class="st">&#39;newest&#39;</span>]<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;prepare(</span>
+<span>            <span class="st">&quot;SELECT p.*, c.name AS category</span></span>
+<span><span class="st">             FROM products p</span></span>
+<span><span class="st">             JOIN categories c ON c.id = p.category_id</span></span>
+<span><span class="st">             WHERE p.name LIKE :keyword</span></span>
+<span><span class="st">             ORDER BY </span><span class="va">$order</span><span class="st">&quot;</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span>-&gt;execute([<span class="st">&#39;keyword&#39;</span> =&gt; <span class="st">&#39;%&#39;</span> <span class="op">.</span> <span class="fu">addcslashes</span>(<span class="va">$keyword</span><span class="ot">,</span> <span class="st">&#39;%_</span><span class="sc">\\</span><span class="st">&#39;</span>) <span class="op">.</span> <span class="st">&#39;%&#39;</span>])<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="va">$stmt</span>-&gt;fetchAll()<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> find(<span class="dt">int</span> <span class="va">$id</span>)<span class="ot">:</span> <span class="ot">?</span><span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;prepare(<span class="st">&#39;SELECT * FROM products WHERE id = :id&#39;</span>)<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span>-&gt;execute([<span class="st">&#39;id&#39;</span> =&gt; <span class="va">$id</span>])<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="va">$stmt</span>-&gt;fetch() <span class="ot">?:</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> categories()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span></span>
+<span>            -&gt;query(<span class="st">&#39;SELECT id, name FROM categories ORDER BY name&#39;</span>)</span>
+<span>            -&gt;fetchAll(<span class="bu">PDO</span>::<span class="cn">FETCH_KEY_PAIR</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> create(<span class="dt">array</span> <span class="va">$p</span>)<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;prepare(</span>
+<span>            <span class="st">&#39;INSERT INTO products (category_id, name, price, stock)</span></span>
+<span><span class="st">             VALUES (:category_id, :name, :price, :stock)&#39;</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span>-&gt;execute(<span class="va">$this</span>-&gt;values(<span class="va">$p</span>))<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> (<span class="dt">int</span>) <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;lastInsertId()<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> update(<span class="dt">int</span> <span class="va">$id</span><span class="ot">,</span> <span class="dt">array</span> <span class="va">$p</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;prepare(</span>
+<span>            <span class="st">&#39;UPDATE products</span></span>
+<span><span class="st">             SET category_id = :category_id, name = :name, price = :price, stock = :stock</span></span>
+<span><span class="st">             WHERE id = :id&#39;</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span>-&gt;execute(<span class="va">$this</span>-&gt;values(<span class="va">$p</span>) <span class="op">+</span> [<span class="st">&#39;id&#39;</span> =&gt; <span class="va">$id</span>])<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> delete(<span class="dt">int</span> <span class="va">$id</span>)<span class="ot">:</span> <span class="dt">bool</span></span>
+<span>    {</span>
+<span>        <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;prepare(<span class="st">&#39;DELETE FROM products WHERE id = :id&#39;</span>)<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span>-&gt;execute([<span class="st">&#39;id&#39;</span> =&gt; <span class="va">$id</span>])<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="va">$stmt</span>-&gt;rowCount() <span class="op">&gt;</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">private</span> <span class="kw">function</span> values(<span class="dt">array</span> <span class="va">$p</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> [</span>
+<span>            <span class="st">&#39;category_id&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;category_id&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;price&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="st">&#39;stock&#39;</span> =&gt; <span class="va">$p</span>[<span class="st">&#39;stock&#39;</span>]<span class="ot">,</span></span>
+<span>        ]<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<ul>
+<li><code>addcslashes()</code> ធ្វើឱ្យ <code>%</code> និង <code>_</code>
+ដែលអ្នកប្រើវាយ ក្លាយជាអក្សរធម្មតាក្នុង <code>LIKE</code>។</li>
+<li><code>$order</code> មកពីបញ្ជី <code>SORTS</code> របស់យើង មិនមែនពីអ្នកប្រើ
+ដូច្នេះមានសុវត្ថិភាព។</li>
+<li><code>FETCH_KEY_PAIR</code> ឱ្យអារេ
+<code>[id =&gt; name]</code>។</li>
+</ul>
+<h2 id="s6">អនុវត្ត៖ ប្រព័ន្ធគ្រប់គ្រងផលិតផល</h2>
+<p><strong>រចនាសម្ព័ន្ធ៖</strong></p>
+<div class="code">
+<pre class="text"><code>lesson12/
+├── src/
+│   ├── bootstrap.php
+│   ├── db.php
+│   ├── ProductRepository.php
+│   └── validate.php
+└── public/
+    ├── index.php     ← បញ្ជី និងស្វែងរក
+    ├── edit.php      ← បង្កើត និងកែ
+    └── delete.php    ← លុប (POST ប៉ុណ្ណោះ)</code></pre>
+</div>
+<p><strong>ឯកសារចាប់ផ្តើមរួម៖</strong></p>
+<div class="code"><div class="cap"><a href="../code/lesson12/src/bootstrap.php" download>lesson12/src/bootstrap.php</a></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/db.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/ProductRepository.php&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/validate.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">set_exception_handler</span>(<span class="kw">function</span> (<span class="bu">Throwable</span> <span class="va">$e</span>)<span class="ot">:</span> <span class="dt">void</span> {</span>
+<span>    <span class="fu">error_log</span>(<span class="dt">(string)</span> <span class="va">$e</span>)<span class="ot">;</span></span>
+<span>    <span class="fu">http_response_code</span>(<span class="dv">500</span>)<span class="ot">;</span></span>
+<span>    <span class="kw">echo</span> <span class="st">&#39;មានបញ្ហាបច្ចេកទេស។ សូមព្យាយាមម្តងទៀត។&#39;</span><span class="ot">;</span></span>
+<span>})<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> e(<span class="dt">string</span><span class="op">|</span><span class="dt">int</span><span class="op">|</span><span class="kw">null</span> <span class="va">$text</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="fu">htmlspecialchars</span>(<span class="dt">(string)</span> <span class="va">$text</span><span class="ot">,</span> <span class="cn">ENT_QUOTES</span><span class="ot">,</span> <span class="st">&#39;UTF-8&#39;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> redirect(<span class="dt">string</span> <span class="va">$url</span>)<span class="ot">:</span> <span class="dt">never</span></span>
+<span>{</span>
+<span>    <span class="fu">header</span>(<span class="st">&quot;Location: </span><span class="va">$url</span><span class="st">&quot;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> <span class="dv">303</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">exit</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$repo</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">P</span>roductRepository(connect())<span class="ot">;</span></span></code></pre></div>
+</div>
+<p><code>set_exception_handler()</code> កត់ត្រាព័ត៌មានលម្អិតក្នុង log
+ហើយបង្ហាញតែសារទូទៅ។</p>
+<p><strong>ការពិនិត្យទិន្នន័យ៖</strong></p>
+<div class="code"><div class="cap"><a href="../code/lesson12/src/validate.php" download>lesson12/src/validate.php</a></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="co">/** </span><span class="an">@return</span><span class="co"> array{0: array, 1: array</span><span class="kw">&lt;string</span><span class="ot">,string</span><span class="kw">&gt;</span><span class="co">} [ទិន្នន័យ, កំហុស] */</span></span>
+<span><span class="kw">function</span> validateProduct(<span class="dt">array</span> <span class="va">$input</span><span class="ot">,</span> <span class="dt">array</span> <span class="va">$categories</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="va">$get</span> <span class="op">=</span> <span class="kw">fn</span>(<span class="dt">string</span> <span class="va">$k</span>)<span class="ot">:</span> <span class="dt">string</span> =&gt; <span class="fu">is_string</span>(<span class="va">$input</span>[<span class="va">$k</span>] <span class="op">??</span> <span class="kw">null</span>) <span class="ot">?</span> <span class="fu">trim</span>(<span class="va">$input</span>[<span class="va">$k</span>]) <span class="ot">:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>    <span class="va">$data</span> <span class="op">=</span> [</span>
+<span>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$get</span>(<span class="st">&#39;name&#39;</span>)<span class="ot">,</span></span>
+<span>        <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$get</span>(<span class="st">&#39;price&#39;</span>)<span class="ot">,</span></span>
+<span>        <span class="st">&#39;stock&#39;</span> =&gt; <span class="va">$get</span>(<span class="st">&#39;stock&#39;</span>)<span class="ot">,</span></span>
+<span>        <span class="st">&#39;category_id&#39;</span> =&gt; <span class="va">$get</span>(<span class="st">&#39;category_id&#39;</span>)<span class="ot">,</span></span>
+<span>    ]<span class="ot">;</span></span>
+<span>    <span class="va">$errors</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="va">$data</span>[<span class="st">&#39;name&#39;</span>] <span class="op">===</span> <span class="st">&#39;&#39;</span> <span class="op">||</span> <span class="fu">mb_strlen</span>(<span class="va">$data</span>[<span class="st">&#39;name&#39;</span>]) <span class="op">&gt;</span> <span class="dv">150</span>) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;name&#39;</span>] <span class="op">=</span> <span class="st">&#39;ឈ្មោះត្រូវមាន ១ ដល់ ១៥០ តួ&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">preg_match</span>(<span class="st">&#39;/^\d{1,8}(\.\d{1,2})?$/&#39;</span><span class="ot">,</span> <span class="va">$data</span>[<span class="st">&#39;price&#39;</span>])) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;price&#39;</span>] <span class="op">=</span> <span class="st">&#39;តម្លៃមិនត្រឹមត្រូវ ឧទាហរណ៍ 12.50&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">preg_match</span>(<span class="st">&#39;/^\d{1,9}$/&#39;</span><span class="ot">,</span> <span class="va">$data</span>[<span class="st">&#39;stock&#39;</span>])) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;stock&#39;</span>] <span class="op">=</span> <span class="st">&#39;ស្តុកត្រូវជាចំនួនគត់ចាប់ពី ០&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="kw">isset</span>(<span class="va">$categories</span>[<span class="va">$data</span>[<span class="st">&#39;category_id&#39;</span>]])) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;category_id&#39;</span>] <span class="op">=</span> <span class="st">&#39;សូមជ្រើសរើសប្រភេទ&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> [<span class="va">$data</span><span class="ot">,</span> <span class="va">$errors</span>]<span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p><strong>អាន៖ បញ្ជីផលិតផល</strong></p>
+<div class="code"><div class="cap"><a href="../code/lesson12/public/index.php" download>lesson12/public/index.php</a></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/bootstrap.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$keyword</span> <span class="op">=</span> <span class="fu">is_string</span>(<span class="va">$_GET</span>[<span class="st">&#39;q&#39;</span>] <span class="op">??</span> <span class="kw">null</span>) <span class="ot">?</span> <span class="fu">trim</span>(<span class="va">$_GET</span>[<span class="st">&#39;q&#39;</span>]) <span class="ot">:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$sort</span> <span class="op">=</span> <span class="fu">is_string</span>(<span class="va">$_GET</span>[<span class="st">&#39;sort&#39;</span>] <span class="op">??</span> <span class="kw">null</span>) <span class="ot">?</span> <span class="va">$_GET</span>[<span class="st">&#39;sort&#39;</span>] <span class="ot">:</span> <span class="st">&#39;newest&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$products</span> <span class="op">=</span> <span class="va">$repo</span>-&gt;search(<span class="va">$keyword</span><span class="ot">,</span> <span class="va">$sort</span>)<span class="ot">;</span></span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>ផលិតផល<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;</span>ផលិតផល<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>form<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>input name<span class="op">=</span><span class="st">&quot;q&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$keyword</span><span class="st">) ?&gt;&quot;</span> placeholder<span class="op">=</span><span class="st">&quot;ស្វែងរក&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>button<span class="op">&gt;</span>ស្វែងរក<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>a href<span class="op">=</span><span class="st">&quot;edit.php&quot;</span><span class="op">&gt;</span>បន្ថែមផលិតផល<span class="op">&lt;/</span>a<span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>table border<span class="op">=</span><span class="st">&quot;1&quot;</span> cellpadding<span class="op">=</span><span class="st">&quot;6&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>tr<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>th<span class="op">&gt;&lt;</span>a href<span class="op">=</span><span class="st">&quot;?sort=name&quot;</span><span class="op">&gt;</span>ឈ្មោះ<span class="op">&lt;/</span>a<span class="op">&gt;&lt;/</span>th<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>th<span class="op">&gt;</span>ប្រភេទ<span class="op">&lt;/</span>th<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>th<span class="op">&gt;&lt;</span>a href<span class="op">=</span><span class="st">&quot;?sort=price&quot;</span><span class="op">&gt;</span>តម្លៃ<span class="op">&lt;/</span>a<span class="op">&gt;&lt;/</span>th<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>th<span class="op">&gt;</span>ស្តុក<span class="op">&lt;/</span>th<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>th<span class="op">&gt;</span>សកម្មភាព<span class="op">&lt;/</span>th<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;/</span>tr<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="va">$products</span> <span class="kw">as</span> <span class="va">$p</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>tr<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>td<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$p</span>[<span class="st">&#39;name&#39;</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>td<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>td<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$p</span>[<span class="st">&#39;category&#39;</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>td<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>td<span class="op">&gt;</span>$<span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$p</span>[<span class="st">&#39;price&#39;</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>td<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>td<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$p</span>[<span class="st">&#39;stock&#39;</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>td<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>td<span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">&quot;edit.php?id=&lt;?= e(</span><span class="va">$p</span>[<span class="er">&#39;</span><span class="st">id&#39;]) ?&gt;&quot;</span><span class="op">&gt;</span>កែ<span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span> action<span class="op">=</span><span class="st">&quot;delete.php&quot;</span> style<span class="op">=</span><span class="st">&quot;display:inline&quot;</span></span>
+<span>                      onsubmit<span class="op">=</span><span class="st">&quot;return confirm(&#39;លុបមែនទេ?&#39;)&quot;</span><span class="op">&gt;</span></span>
+<span>                    <span class="op">&lt;</span>input type<span class="op">=</span><span class="st">&quot;hidden&quot;</span> name<span class="op">=</span><span class="st">&quot;id&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$p</span>[<span class="er">&#39;</span><span class="st">id&#39;]) ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>                    <span class="op">&lt;</span>button<span class="op">&gt;</span>លុប<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;/</span>td<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;/</span>tr<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;/</span>table<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p><strong>បង្កើត និងកែ</strong> ប្រើទម្រង់តែមួយ។ បើមាន <code>id</code> គឺកែ
+បើគ្មានគឺបង្កើត៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson12/public/edit.php" download>lesson12/public/edit.php</a></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/bootstrap.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$categories</span> <span class="op">=</span> <span class="va">$repo</span>-&gt;categories()<span class="ot">;</span></span>
+<span><span class="va">$id</span> <span class="op">=</span> <span class="fu">filter_input</span>(<span class="cn">INPUT_GET</span><span class="ot">,</span> <span class="st">&#39;id&#39;</span><span class="ot">,</span> <span class="cn">FILTER_VALIDATE_INT</span>) <span class="ot">?:</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span><span class="va">$product</span> <span class="op">=</span> [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="st">&#39;stock&#39;</span> =&gt; <span class="st">&#39;0&#39;</span><span class="ot">,</span> <span class="st">&#39;category_id&#39;</span> =&gt; <span class="st">&#39;&#39;</span>]<span class="ot">;</span></span>
+<span><span class="va">$errors</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$id</span> <span class="op">!==</span> <span class="kw">null</span>) {</span>
+<span>    <span class="va">$found</span> <span class="op">=</span> <span class="va">$repo</span>-&gt;find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (<span class="va">$found</span> <span class="op">===</span> <span class="kw">null</span>) {</span>
+<span>        <span class="fu">http_response_code</span>(<span class="dv">404</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">exit</span>(<span class="st">&#39;រកផលិតផលមិនឃើញ&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="va">$product</span> <span class="op">=</span> <span class="va">$found</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    [<span class="va">$product</span><span class="ot">,</span> <span class="va">$errors</span>] <span class="op">=</span> validateProduct(<span class="va">$_POST</span><span class="ot">,</span> <span class="va">$categories</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (<span class="va">$errors</span> <span class="op">===</span> []) {</span>
+<span>        <span class="cf">if</span> (<span class="va">$id</span> <span class="op">===</span> <span class="kw">null</span>) {</span>
+<span>            <span class="va">$repo</span>-&gt;create(<span class="va">$product</span>)<span class="ot">;</span></span>
+<span>        } <span class="cf">else</span> {</span>
+<span>            <span class="va">$repo</span>-&gt;update(<span class="va">$id</span><span class="ot">,</span> <span class="va">$product</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        redirect(<span class="st">&#39;index.php&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>ផលិតផល<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$id</span> <span class="op">===</span> <span class="kw">null</span> <span class="ot">?</span> <span class="st">&#39;បន្ថែម&#39;</span> <span class="ot">:</span> <span class="st">&#39;កែ&#39;</span> <span class="kw">?&gt;</span>ផលិតផល<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> ([<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;ឈ្មោះ&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;តម្លៃ&#39;</span><span class="ot">,</span> <span class="st">&#39;stock&#39;</span> =&gt; <span class="st">&#39;ស្តុក&#39;</span>] <span class="kw">as</span> <span class="va">$key</span> =&gt; <span class="va">$label</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>p<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>label<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$label</span> <span class="kw">?&gt;</span></span>
+<span>                <span class="op">&lt;</span>input name<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$key</span><span class="st"> ?&gt;&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$product</span>[<span class="va">$key</span>]<span class="st">) ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;/</span>label<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>strong<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$errors</span>[<span class="va">$key</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>strong<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>label<span class="op">&gt;</span>ប្រភេទ</span>
+<span>            <span class="op">&lt;</span>select name<span class="op">=</span><span class="st">&quot;category_id&quot;</span><span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;</span>option value<span class="op">=</span><span class="st">&quot;&quot;</span><span class="op">&gt;--</span> ជ្រើសរើស <span class="op">--&lt;/</span>option<span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="va">$categories</span> <span class="kw">as</span> <span class="va">$cid</span> =&gt; <span class="va">$name</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>                    <span class="op">&lt;</span>option value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$cid</span><span class="st">) ?&gt;&quot;</span></span>
+<span>                        <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="dt">(string)</span> <span class="va">$cid</span> <span class="op">===</span> <span class="dt">(string)</span> <span class="va">$product</span>[<span class="st">&#39;category_id&#39;</span>] <span class="ot">?</span> <span class="st">&#39;selected&#39;</span> <span class="ot">:</span> <span class="st">&#39;&#39;</span> <span class="kw">?&gt;</span><span class="op">&gt;</span></span>
+<span>                        <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$name</span>) <span class="kw">?&gt;</span></span>
+<span>                    <span class="op">&lt;/</span>option<span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;/</span>select<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;/</span>label<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>strong<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$errors</span>[<span class="st">&#39;category_id&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>strong<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>button<span class="op">&gt;</span>រក្សាទុក<span class="op">&lt;/</span>button<span class="op">&gt;</span> <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">&quot;index.php&quot;</span><span class="op">&gt;</span>ត្រឡប់<span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p><strong>លុប៖</strong> ទទួលតែ POST។ បើផលិតផលមានក្នុងការបញ្ជាទិញ FK នឹងហាម
+ហើយយើងបង្ហាញសារច្បាស់លាស់។</p>
+<div class="code"><div class="cap"><a href="../code/lesson12/public/delete.php" download>lesson12/public/delete.php</a></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../src/bootstrap.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">!==</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    <span class="fu">http_response_code</span>(<span class="dv">405</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">exit</span>(<span class="st">&#39;អនុញ្ញាតតែ POST&#39;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="cf">try</span> {</span>
+<span>    <span class="va">$repo</span>-&gt;delete((<span class="dt">int</span>) (<span class="va">$_POST</span>[<span class="st">&#39;id&#39;</span>] <span class="op">??</span> <span class="dv">0</span>))<span class="ot">;</span></span>
+<span>} <span class="cf">catch</span> (<span class="bu">PDOException</span> <span class="va">$e</span>) {</span>
+<span>    <span class="cf">if</span> (<span class="va">$e</span>-&gt;getCode() <span class="op">!==</span> <span class="st">&#39;23000&#39;</span>) {</span>
+<span>        <span class="cf">throw</span> <span class="va">$e</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="fu">http_response_code</span>(<span class="dv">409</span>)<span class="ot">;</span></span>
+<span>    <span class="cf">exit</span>(<span class="st">&#39;លុបមិនបាន ព្រោះផលិតផលនេះមានក្នុងការបញ្ជាទិញ&#39;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span>redirect(<span class="st">&#39;index.php&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<p>លេខ <code>23000</code> ជា SQLSTATE សម្រាប់ការបំពានច្បាប់ដូចជា FK ឬ
+<code>UNIQUE</code>។</p>
+<h2 id="s7">១២.៥ Transaction</h2>
+<p>ការបញ្ជាទិញមួយត្រូវការ ៣ សកម្មភាព៖ បង្កើត <code>orders</code>, បន្ថែម
+<code>order_items</code> និងដកស្តុក។ បើភ្លើងដាច់នៅកណ្តាល ទិន្នន័យខុស។
+<strong>Transaction</strong> ធានាថា<strong>ជោគជ័យទាំងអស់
+ឬមិនកើតអ្វីសោះ</strong>។</p>
+<div class="code"><div class="cap"><a href="../code/lesson12/src/place_order.php" download>lesson12/src/place_order.php</a></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> placeOrder(<span class="bu">PDO</span> <span class="va">$pdo</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$customerId</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$productId</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$qty</span>)<span class="ot">:</span> <span class="dt">int</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="va">$qty</span> <span class="op">&lt;=</span> <span class="dv">0</span>) {</span>
+<span>        <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">InvalidArgumentException</span>(<span class="st">&#39;ចំនួនត្រូវធំជាងសូន្យ&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="va">$pdo</span>-&gt;beginTransaction()<span class="ot">;</span></span>
+<span>    <span class="cf">try</span> {</span>
+<span>        <span class="co">// ដកស្តុកតែពេលនៅគ្រប់គ្រាន់</span></span>
+<span>        <span class="va">$stock</span> <span class="op">=</span> <span class="va">$pdo</span>-&gt;prepare(</span>
+<span>            <span class="st">&#39;UPDATE products SET stock = stock - :qty WHERE id = :id AND stock &gt;= :min&#39;</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>        <span class="va">$stock</span>-&gt;execute([<span class="st">&#39;qty&#39;</span> =&gt; <span class="va">$qty</span><span class="ot">,</span> <span class="st">&#39;id&#39;</span> =&gt; <span class="va">$productId</span><span class="ot">,</span> <span class="st">&#39;min&#39;</span> =&gt; <span class="va">$qty</span>])<span class="ot">;</span></span>
+<span>        <span class="cf">if</span> (<span class="va">$stock</span>-&gt;rowCount() <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">RuntimeException</span>(<span class="st">&#39;ស្តុកមិនគ្រប់&#39;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span></span>
+<span>        <span class="va">$order</span> <span class="op">=</span> <span class="va">$pdo</span>-&gt;prepare(<span class="st">&#39;INSERT INTO orders (customer_id) VALUES (:c)&#39;</span>)<span class="ot">;</span></span>
+<span>        <span class="va">$order</span>-&gt;execute([<span class="st">&#39;c&#39;</span> =&gt; <span class="va">$customerId</span>])<span class="ot">;</span></span>
+<span>        <span class="va">$orderId</span> <span class="op">=</span> (<span class="dt">int</span>) <span class="va">$pdo</span>-&gt;lastInsertId()<span class="ot">;</span></span>
+<span></span>
+<span>        <span class="va">$item</span> <span class="op">=</span> <span class="va">$pdo</span>-&gt;prepare(</span>
+<span>            <span class="st">&#39;INSERT INTO order_items (order_id, product_id, quantity, unit_price)</span></span>
+<span><span class="st">             SELECT :order_id, id, :qty, price FROM products WHERE id = :id&#39;</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>        <span class="va">$item</span>-&gt;execute([<span class="st">&#39;order_id&#39;</span> =&gt; <span class="va">$orderId</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="va">$qty</span><span class="ot">,</span> <span class="st">&#39;id&#39;</span> =&gt; <span class="va">$productId</span>])<span class="ot">;</span></span>
+<span></span>
+<span>        <span class="va">$pdo</span>-&gt;commit()<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="va">$orderId</span><span class="ot">;</span></span>
+<span>    } <span class="cf">catch</span> (<span class="bu">Throwable</span> <span class="va">$e</span>) {</span>
+<span>        <span class="va">$pdo</span>-&gt;rollBack()<span class="ot">;</span></span>
+<span>        <span class="cf">throw</span> <span class="va">$e</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<p>លក្ខខណ្ឌ <code>stock &gt;= :min</code> នៅក្នុង <code>UPDATE</code> ផ្ទាល់
+ដូច្នេះអតិថិជនពីរនាក់មិនអាចទិញទំនិញចុងក្រោយតែមួយបានទេ។ ពេលបិទ
+<code>EMULATE_PREPARES</code> ឈ្មោះ placeholder មួយមិនអាចប្រើពីរដង
+ដូច្នេះយើងប្រើ <code>:qty</code> និង <code>:min</code>។</p>
+<h2 id="s8">កំហុសដែលជួបញឹកញាប់</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>សារ</th>
+<th>មូលហេតុ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>could not find driver</code></td>
+<td>មិនទាន់បើក <code>pdo_mysql</code></td>
+</tr>
+<tr class="even">
+<td><code>Access denied for user</code></td>
+<td>ឈ្មោះអ្នកប្រើ ឬពាក្យសម្ងាត់ខុស</td>
+</tr>
+<tr class="odd">
+<td><code>Unknown database</code></td>
+<td>មិនទាន់ដំណើរការ <code>shop.sql</code></td>
+</tr>
+<tr class="even">
+<td><code>Invalid parameter number</code></td>
+<td>ចំនួន placeholder មិនត្រូវនឹងអារេ</td>
+</tr>
+<tr class="odd">
+<td>អក្សរខ្មែរលេចជា <code>???</code></td>
+<td>ភ្លេច <code>charset=utf8mb4</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">លំហាត់</h2>
+<ol type="1">
+<li>បន្ថែមការបែងចែកទំព័រ (១០ ជួរក្នុងមួយទំព័រ) ដោយ <code>LIMIT</code> និង
+<code>OFFSET</code>។</li>
+<li>បង្កើត CRUD សម្រាប់ <code>customers</code> ដោយបង្ហាញសារពេលអ៊ីមែលស្ទួន។</li>
+<li>បង្កើតទំព័រប្រវត្តិការបញ្ជាទិញរបស់អតិថិជនម្នាក់ ដោយប្រើ <code>JOIN</code>។</li>
+</ol>
+<h2 id="s10">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>Prepared statement ការពារ SQL Injection ដោយវិធីណា?</li>
+<li>ហេតុអ្វីការលុបត្រូវប្រើ POST?</li>
+<li>ពេលណាត្រូវការ transaction?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>វាផ្ញើកូដ SQL និងទិន្នន័យដាច់ពីគ្នា ដូច្នេះទិន្នន័យមិនអាចក្លាយជាកូដ។</li>
+<li>ព្រោះវាកែប្រែទិន្នន័យ ហើយតំណ GET អាចត្រូវបើកដោយស្វ័យប្រវត្តិ។</li>
+<li>ពេលសកម្មភាពច្រើនត្រូវជោគជ័យជាមួយគ្នា ឬបដិសេធទាំងអស់។</li>
+</ol>
+<p><strong>គន្លឹះលំហាត់ ១៖</strong>
+<code>$stmt-&gt;bindValue('limit', 10, PDO::PARAM_INT);</code></p>
+</div>
+</details>
+<h2 id="s11">សង្ខេប</h2>
+<ul>
+<li>ប្រើ prepared statement ជានិច្ចសម្រាប់តម្លៃប្រែប្រួល។</li>
+<li>ដាក់ SQL ក្នុង repository ហើយដាក់ HTML ក្នុងទំព័រ។</li>
+<li>ប្រើ transaction ពេលការងារមួយប៉ះពាល់តារាងច្រើន។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ២៨, ២៩; Wenz និង Hauser ជំពូក
+១៨។</p>
+<div class="pager"><a class="btn" href="lesson-11.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="12">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-13.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

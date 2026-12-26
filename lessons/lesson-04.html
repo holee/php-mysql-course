@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៤៖ អនុគមន៍ និងអារេ</title>
+<meta name="description" content="មេរៀនទី ៤៖ អនុគមន៍ និងអារេ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html" aria-current=page>៤. អនុគមន៍ និងអារេ</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៤.១ ហេតុអ្វីត្រូវការអនុគមន៍?</a></li><li><a href="#s3">៤.២ ប្រភេទ nullable និង union</a></li><li><a href="#s4">៤.៣ វិសាលភាពអថេរ</a></li><li><a href="#s5">៤.៤ អារេធម្មតា</a></li><li><a href="#s6">៤.៥ អារេមានកូនសោ (associative
+array)</a></li><li><a href="#s7">៤.៦ អារេពហុវិមាត្រ</a></li><li><a href="#s8">៤.៧ ច្រោះ បម្លែង និងតម្រៀប</a></li><li><a href="#s9">៤.៨ បែងចែកកូដជាឯកសារច្រើន</a></li><li><a href="#s10">អនុវត្ត៖ បណ្ណាល័យអនុគមន៍សម្រាប់ពិន្ទុ</a></li><li><a href="#s11">លំហាត់</a></li><li><a href="#s12">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s13">សង្ខេប</a></li></ol></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៤-អនគមន-នងអរ">មេរៀនទី ៤៖ អនុគមន៍ និងអារេ</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>សរសេរអនុគមន៍ដែលមានប្រភេទប៉ារ៉ាម៉ែត្រ និងប្រភេទត្រឡប់</li>
+<li>ប្រើអារេធម្មតា អារេមានកូនសោ និងអារេពហុវិមាត្រ</li>
+<li>ច្រោះ បម្លែង និងតម្រៀបអារេដោយ callback</li>
+<li>បែងចែកកូដជាឯកសារច្រើន</li>
+</ul>
+<h2 id="s2">៤.១ ហេតុអ្វីត្រូវការអនុគមន៍?</h2>
+<p><strong>អនុគមន៍</strong> (function) ជាក្រុមកូដដែលមានឈ្មោះ ហើយធ្វើការងារមួយ។
+វាជួយឱ្យយើងសរសេរម្តង ប្រើច្រើនដង និងសាកល្បងផ្នែកតូចៗដាច់ពីគ្នា។</p>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> calculateTotal(<span class="dt">float</span> <span class="va">$price</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$qty</span><span class="ot">,</span> <span class="dt">float</span> <span class="va">$discount</span> <span class="op">=</span> <span class="fl">0.0</span>)<span class="ot">:</span> <span class="dt">float</span></span>
+<span>{</span>
+<span>    <span class="va">$subtotal</span> <span class="op">=</span> <span class="va">$price</span> <span class="op">*</span> <span class="va">$qty</span><span class="ot">;</span></span>
+<span>    <span class="cf">return</span> <span class="va">$subtotal</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> <span class="va">$discount</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">echo</span> calculateTotal(<span class="fl">12.5</span><span class="ot">,</span> <span class="dv">4</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> calculateTotal(<span class="fl">12.5</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span> <span class="fl">0.1</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> calculateTotal(qty<span class="ot">:</span> <span class="dv">2</span><span class="ot">,</span> price<span class="ot">:</span> <span class="dv">30</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>50
+45
+60</code></pre>
+</div>
+<ul>
+<li><code>float $price</code> ជា<strong>ប៉ារ៉ាម៉ែត្រ</strong>មានប្រភេទ។</li>
+<li><code>= 0.0</code> ជា<strong>តម្លៃលំនាំដើម</strong>
+ដូច្នេះអាចមិនបញ្ជូនបាន។</li>
+<li><code>: float</code> ជា<strong>ប្រភេទត្រឡប់</strong>។</li>
+<li><code>qty: 2</code> ជា<strong>អាគុយម៉ង់មានឈ្មោះ</strong> (named
+argument)។</li>
+<li><code>declare(strict_types=1)</code>
+ហាមការបម្លែងប្រភេទដោយស្វ័យប្រវត្តិពេលហៅអនុគមន៍ក្នុងឯកសារនេះ។
+វាត្រូវនៅបន្ទាត់ដំបូងបង្អស់។</li>
+</ul>
+<p><code>return</code> បញ្ចប់អនុគមន៍ភ្លាម។ អនុគមន៍ដែលមិនឱ្យតម្លៃប្រើប្រភេទ
+<code>void</code>។</p>
+<h2 id="s3">៤.២ ប្រភេទ nullable និង union</h2>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> average(<span class="dt">int</span><span class="op">|</span><span class="dt">float</span> ...<span class="va">$numbers</span>)<span class="ot">:</span> <span class="ot">?</span><span class="dt">float</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="va">$numbers</span> <span class="op">===</span> []) {</span>
+<span>        <span class="cf">return</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> <span class="fu">array_sum</span>(<span class="va">$numbers</span>) <span class="op">/</span> <span class="fu">count</span>(<span class="va">$numbers</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="fu">var_dump</span>(average(<span class="dv">80</span><span class="ot">,</span> <span class="fl">75.5</span><span class="ot">,</span> <span class="dv">90</span>))<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(average())<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>float(81.83333333333333)
+NULL</code></pre>
+</div>
+<p><code>?float</code> មានន័យថា <code>float</code> ឬ <code>null</code>។
+<code>int|float</code> ទទួលប្រភេទណាមួយក្នុងចំណោមពីរ។ <code>...$numbers</code>
+ប្រមូលអាគុយម៉ង់ទាំងអស់ទៅក្នុងអារេមួយ។</p>
+<h2 id="s4">៤.៣ វិសាលភាពអថេរ</h2>
+<p>អថេរក្នុងអនុគមន៍មានតែនៅខាងក្នុង។ អថេរខាងក្រៅមិនលេចចូលទេ។</p>
+<div class="code">
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$rate</span> <span class="op">=</span> <span class="dv">4100</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> toRiel(<span class="dt">float</span> <span class="va">$usd</span><span class="ot">,</span> <span class="dt">int</span> <span class="va">$rate</span>)<span class="ot">:</span> <span class="dt">float</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="va">$usd</span> <span class="op">*</span> <span class="va">$rate</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">echo</span> <span class="fu">number_format</span>(toRiel(<span class="dv">5</span><span class="ot">,</span> <span class="va">$rate</span>))<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<p>បញ្ជូនតម្លៃតាមប៉ារ៉ាម៉ែត្រ ជំនួសពាក្យ <code>global</code>។
+អនុគមន៍ដែលពឹងតែលើប៉ារ៉ាម៉ែត្ររបស់វាងាយសាកល្បង និងងាយយល់។</p>
+<p><strong>តាមតម្លៃ និងតាម reference។</strong> តាមធម្មតា PHP បញ្ជូនច្បាប់ចម្លង។
+សញ្ញា <code>&amp;</code> បញ្ជូនអថេរដើម៖</p>
+<div class="code">
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">function</span> addOne(<span class="dt">int</span> <span class="va">$n</span>)<span class="ot">:</span> <span class="dt">void</span> { <span class="va">$n</span><span class="op">++</span><span class="ot">;</span> }</span>
+<span><span class="kw">function</span> addOneRef(<span class="dt">int</span> <span class="op">&amp;</span><span class="va">$n</span>)<span class="ot">:</span> <span class="dt">void</span> { <span class="va">$n</span><span class="op">++</span><span class="ot">;</span> }</span>
+<span></span>
+<span><span class="va">$x</span> <span class="op">=</span> <span class="dv">5</span><span class="ot">;</span></span>
+<span>addOne(<span class="va">$x</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$x</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">;</span></span>
+<span>addOneRef(<span class="va">$x</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$x</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>5 6</code></pre>
+</div>
+<p>ប្រើ <code>&amp;</code> តែពេលចាំបាច់។ ការឱ្យតម្លៃតាម <code>return</code>
+ច្បាស់ជាង។</p>
+<h2 id="s5">៤.៤ អារេធម្មតា</h2>
+<p><strong>អារេ</strong> (array) ផ្ទុកតម្លៃច្រើនក្នុងអថេរតែមួយ។ លេខលំដាប់រាប់ពី
+០។</p>
+<div class="code">
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$subjects</span> <span class="op">=</span> [<span class="st">&#39;PHP&#39;</span><span class="ot">,</span> <span class="st">&#39;MySQL&#39;</span><span class="ot">,</span> <span class="st">&#39;Network&#39;</span>]<span class="ot">;</span></span>
+<span><span class="va">$subjects</span>[] <span class="op">=</span> <span class="st">&#39;Security&#39;</span><span class="ot">;</span>          <span class="co">// បន្ថែមនៅចុង</span></span>
+<span><span class="kw">echo</span> <span class="va">$subjects</span>[<span class="dv">0</span>]<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">count</span>(<span class="va">$subjects</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">foreach</span> (<span class="va">$subjects</span> <span class="kw">as</span> <span class="va">$i</span> =&gt; <span class="va">$subject</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="va">$i</span> <span class="op">+</span> <span class="dv">1</span><span class="ot">,</span> <span class="st">&quot;. </span><span class="va">$subject</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>PHP
+4
+1. PHP
+2. MySQL
+3. Network
+4. Security</code></pre>
+</div>
+<p><code>foreach</code> ជារង្វិលជុំសមបំផុតសម្រាប់អារេ
+ព្រោះវាមិនត្រូវការរាប់លេខដោយខ្លួនឯង។</p>
+<h2 id="s6">៤.៥ អារេមានកូនសោ (associative
+array)</h2>
+<div class="code">
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$student</span> <span class="op">=</span> [</span>
+<span>    <span class="st">&#39;id&#39;</span> =&gt; <span class="st">&#39;IT-001&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;សុខា&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;gpa&#39;</span> =&gt; <span class="fl">3.4</span><span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span><span class="va">$student</span>[<span class="st">&#39;email&#39;</span>] <span class="op">=</span> <span class="st">&#39;sokha@example.edu.kh&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">unset</span>(<span class="va">$student</span>[<span class="st">&#39;gpa&#39;</span>])<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">foreach</span> (<span class="va">$student</span> <span class="kw">as</span> <span class="va">$key</span> =&gt; <span class="va">$value</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="st">&quot;</span><span class="va">$key</span><span class="st">: </span><span class="va">$value</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="va">$student</span>[<span class="st">&#39;phone&#39;</span>] <span class="op">??</span> <span class="st">&#39;គ្មានលេខទូរស័ព្ទ&#39;</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>id: IT-001
+name: សុខា
+email: sokha@example.edu.kh
+គ្មានលេខទូរស័ព្ទ</code></pre>
+</div>
+<p>ពិនិត្យថាកូនសោមានឬទេដោយ <code>isset($a['k'])</code> ឬ
+<code>array_key_exists('k', $a)</code>។ <code>isset()</code> ឱ្យ
+<code>false</code> បើតម្លៃជា <code>null</code>។</p>
+<h2 id="s7">៤.៦ អារេពហុវិមាត្រ</h2>
+<p>ទិន្នន័យពី MySQL ភាគច្រើនមានរាងបែបនេះ៖ បញ្ជីនៃជួរ ហើយជួរនីមួយៗជាអារេមានកូនសោ។</p>
+<div class="code">
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$products</span> <span class="op">=</span> [</span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Keyboard&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">15</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="dv">10</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Mouse&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">8</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="dv">0</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Monitor&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">120</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="dv">3</span>]<span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">foreach</span> (<span class="va">$products</span> <span class="kw">as</span> [<span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$price</span>]) {</span>
+<span>    <span class="kw">echo</span> <span class="fu">str_pad</span>(<span class="va">$name</span><span class="ot">,</span> <span class="dv">10</span>)<span class="ot">,</span> <span class="va">$price</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="va">$products</span>[<span class="dv">2</span>][<span class="st">&#39;name&#39;</span>]<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>Keyboard  15
+Mouse     8
+Monitor   120
+Monitor</code></pre>
+</div>
+<p>ទម្រង់ <code>['name' =&gt; $name]</code> ក្នុង <code>foreach</code>
+ជា<strong>destructuring</strong>៖ វាបំបែកអារេជាអថេរ។</p>
+<h2 id="s8">៤.៧ ច្រោះ បម្លែង និងតម្រៀប</h2>
+<p>អនុគមន៍អារេទាំងនេះទទួលអនុគមន៍មួយទៀតជាអាគុយម៉ង់។ គេហៅវាថា
+<strong>callback</strong>។ ទម្រង់ <code>fn($x) =&gt; ...</code>
+ជា<strong>arrow function</strong>។</p>
+<div class="code">
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$products</span> <span class="op">=</span> [</span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Keyboard&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">15</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="dv">10</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Mouse&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">8</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="dv">0</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Monitor&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">120</span><span class="ot">,</span> <span class="st">&#39;qty&#39;</span> =&gt; <span class="dv">3</span>]<span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$available</span> <span class="op">=</span> <span class="fu">array_filter</span>(<span class="va">$products</span><span class="ot">,</span> <span class="kw">fn</span>(<span class="va">$p</span>) =&gt; <span class="va">$p</span>[<span class="st">&#39;qty&#39;</span>] <span class="op">&gt;</span> <span class="dv">0</span>)<span class="ot">;</span></span>
+<span><span class="va">$names</span> <span class="op">=</span> <span class="fu">array_map</span>(<span class="kw">fn</span>(<span class="va">$p</span>) =&gt; <span class="va">$p</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span> <span class="va">$available</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">implode</span>(<span class="st">&#39;, &#39;</span><span class="ot">,</span> <span class="va">$names</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$value</span> <span class="op">=</span> <span class="fu">array_reduce</span>(</span>
+<span>    <span class="va">$products</span><span class="ot">,</span></span>
+<span>    <span class="kw">fn</span>(<span class="va">$sum</span><span class="ot">,</span> <span class="va">$p</span>) =&gt; <span class="va">$sum</span> <span class="op">+</span> <span class="va">$p</span>[<span class="st">&#39;price&#39;</span>] <span class="op">*</span> <span class="va">$p</span>[<span class="st">&#39;qty&#39;</span>]<span class="ot">,</span></span>
+<span>    <span class="dv">0</span></span>
+<span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;តម្លៃស្តុក៖ </span><span class="va">$value</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">usort</span>(<span class="va">$products</span><span class="ot">,</span> <span class="kw">fn</span>(<span class="va">$a</span><span class="ot">,</span> <span class="va">$b</span>) =&gt; <span class="va">$b</span>[<span class="st">&#39;price&#39;</span>] <span class="op">&lt;=&gt;</span> <span class="va">$a</span>[<span class="st">&#39;price&#39;</span>])<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="fu">implode</span>(<span class="st">&#39; &gt; &#39;</span><span class="ot">,</span> <span class="fu">array_column</span>(<span class="va">$products</span><span class="ot">,</span> <span class="st">&#39;name&#39;</span>))<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>Keyboard, Monitor
+តម្លៃស្តុក៖ 510
+Monitor &gt; Keyboard &gt; Mouse</code></pre>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>អនុគមន៍</th>
+<th>តួនាទី</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>array_filter()</code></td>
+<td>រក្សាតែធាតុដែលបំពេញលក្ខខណ្ឌ</td>
+</tr>
+<tr class="even">
+<td><code>array_map()</code></td>
+<td>បម្លែងធាតុនីមួយៗ</td>
+</tr>
+<tr class="odd">
+<td><code>array_reduce()</code></td>
+<td>បង្រួមអារេឱ្យនៅតម្លៃតែមួយ</td>
+</tr>
+<tr class="even">
+<td><code>array_column()</code></td>
+<td>យកជួរឈរមួយ</td>
+</tr>
+<tr class="odd">
+<td><code>sort()</code> / <code>rsort()</code></td>
+<td>តម្រៀបតម្លៃ ហើយបាត់កូនសោ</td>
+</tr>
+<tr class="even">
+<td><code>asort()</code> / <code>ksort()</code></td>
+<td>តម្រៀបតាមតម្លៃ / កូនសោ ដោយរក្សាកូនសោ</td>
+</tr>
+<tr class="odd">
+<td><code>usort()</code></td>
+<td>តម្រៀបតាមច្បាប់ផ្ទាល់ខ្លួន</td>
+</tr>
+<tr class="even">
+<td><code>in_array($v, $a, true)</code></td>
+<td>រកតម្លៃ ដោយប្រៀបធៀប <code>===</code></td>
+</tr>
+<tr class="odd">
+<td><code>explode()</code> / <code>implode()</code></td>
+<td>បំបែកខ្សែអក្សរជាអារេ / ភ្ជាប់អារេជាខ្សែអក្សរ</td>
+</tr>
+</tbody>
+</table></div>
+<div class="warn">
+<p><code>sort()</code> និង <code>usort()</code> កែអារេដើម ហើយឱ្យ
+<code>true</code>។ កុំសរសេរ <code>$a = sort($a);</code> ព្រោះ
+<code>$a</code> នឹងក្លាយជា <code>true</code>។</p>
+</div>
+<h2 id="s9">៤.៨ បែងចែកកូដជាឯកសារច្រើន</h2>
+<ul>
+<li><code>require_once</code> បញ្ចូលឯកសារម្តងគត់ ហើយបញ្ឈប់កម្មវិធីបើរកមិនឃើញ។</li>
+<li><code>include</code> ផ្តល់តែការព្រមាន ហើយបន្តដំណើរការ។</li>
+</ul>
+<p>ប្រើ <code>__DIR__</code> ដើម្បីឱ្យទីតាំងត្រឹមត្រូវជានិច្ច៖
+<code>require_once __DIR__ . '/functions.php';</code></p>
+<h2 id="s10">អនុវត្ត៖ បណ្ណាល័យអនុគមន៍សម្រាប់ពិន្ទុ</h2>
+<p><strong>គោលដៅ៖</strong> បង្កើតអនុគមន៍ស្វែងរក តម្រៀប និងគណនាមធ្យមភាគ
+រួចប្រើវាក្នុងឯកសារមួយទៀត។</p>
+<div class="code"><div class="cap"><a href="../code/lesson04/score_functions.php" download>lesson04/score_functions.php</a></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> findByName(<span class="dt">array</span> <span class="va">$students</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$keyword</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="fu">array_values</span>(<span class="fu">array_filter</span>(</span>
+<span>        <span class="va">$students</span><span class="ot">,</span></span>
+<span>        <span class="kw">fn</span>(<span class="dt">array</span> <span class="va">$s</span>)<span class="ot">:</span> <span class="dt">bool</span> =&gt; <span class="fu">mb_stripos</span>(<span class="va">$s</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span> <span class="va">$keyword</span>) <span class="op">!==</span> <span class="kw">false</span></span>
+<span>    ))<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> sortByScore(<span class="dt">array</span> <span class="va">$students</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="fu">usort</span>(<span class="va">$students</span><span class="ot">,</span> <span class="kw">fn</span>(<span class="dt">array</span> <span class="va">$a</span><span class="ot">,</span> <span class="dt">array</span> <span class="va">$b</span>)<span class="ot">:</span> <span class="dt">int</span> =&gt; <span class="va">$b</span>[<span class="st">&#39;score&#39;</span>] <span class="op">&lt;=&gt;</span> <span class="va">$a</span>[<span class="st">&#39;score&#39;</span>])<span class="ot">;</span></span>
+<span>    <span class="cf">return</span> <span class="va">$students</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="kw">function</span> averageScore(<span class="dt">array</span> <span class="va">$students</span>)<span class="ot">:</span> <span class="ot">?</span><span class="dt">float</span></span>
+<span>{</span>
+<span>    <span class="cf">if</span> (<span class="va">$students</span> <span class="op">===</span> []) {</span>
+<span>        <span class="cf">return</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="cf">return</span> <span class="fu">array_sum</span>(<span class="fu">array_column</span>(<span class="va">$students</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span>)) <span class="op">/</span> <span class="fu">count</span>(<span class="va">$students</span>)<span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson04/scores.php" download>lesson04/scores.php</a></div>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/score_functions.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$students</span> <span class="op">=</span> [</span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;ចាន់ សុខា&#39;</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="dv">78</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;លី ដារ៉ា&#39;</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="dv">92</span>]<span class="ot">,</span></span>
+<span>    [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;សុខ មករា&#39;</span><span class="ot">,</span> <span class="st">&#39;score&#39;</span> =&gt; <span class="dv">65</span>]<span class="ot">,</span></span>
+<span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">foreach</span> (sortByScore(<span class="va">$students</span>) <span class="kw">as</span> <span class="va">$rank</span> =&gt; <span class="va">$s</span>) {</span>
+<span>    <span class="fu">printf</span>(<span class="st">&quot;%d. %s (%d)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="va">$rank</span> <span class="op">+</span> <span class="dv">1</span><span class="ot">,</span> <span class="va">$s</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span> <span class="va">$s</span>[<span class="st">&#39;score&#39;</span>])<span class="ot">;</span></span>
+<span>}</span>
+<span><span class="fu">printf</span>(<span class="st">&quot;មធ្យមភាគ៖ %.2f</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> averageScore(<span class="va">$students</span>))<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;ស្វែងរក សុខ៖ &quot;</span><span class="ot">,</span> <span class="fu">count</span>(findByName(<span class="va">$students</span><span class="ot">,</span> <span class="st">&#39;សុខ&#39;</span>))<span class="ot">,</span> <span class="st">&quot; នាក់</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>1. លី ដារ៉ា (92)
+2. ចាន់ សុខា (78)
+3. សុខ មករា (65)
+មធ្យមភាគ៖ 78.33
+ស្វែងរក សុខ៖ 2 នាក់</code></pre>
+</div>
+<p>អនុគមន៍ <code>sortByScore()</code> មិនប៉ះពាល់អារេដើមទេ ព្រោះ PHP
+បញ្ជូនអារេតាមតម្លៃ។</p>
+<h2 id="s11">លំហាត់</h2>
+<ol type="1">
+<li>សរសេរ <code>isPrime(int $n): bool</code> រួចប្រើ
+<code>array_filter(range(2, 100), 'isPrime')</code>។</li>
+<li>សរសេរ <code>countWords(string $text): array</code>
+ដែលរាប់ពាក្យអង់គ្លេសនីមួយៗ។ គន្លឹះ៖ <code>explode()</code> និង
+<code>??</code>។</li>
+<li>បន្ថែមអនុគមន៍ <code>topStudents(array $students, int $n): array</code>
+ក្នុងបណ្ណាល័យ។</li>
+<li>ឱ្យអារេផលិតផលដែលមាន <code>category</code>។ ដាក់ជាក្រុមតាមប្រភេទ
+ហើយគណនាតម្លៃមធ្យមក្នុងក្រុមនីមួយៗ។</li>
+</ol>
+<h2 id="s12">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li><code>?string</code> មានន័យដូចម្តេច?</li>
+<li>ហេតុអ្វី <code>$a = sort($a);</code> ជាកំហុស?</li>
+<li>ពេលណាប្រើ <code>array_map()</code> និងពេលណាប្រើ
+<code>array_filter()</code>?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ប្រភេទ <code>string</code> ឬ <code>null</code>។</li>
+<li>ព្រោះ <code>sort()</code> ឱ្យ <code>true</code> មិនមែនអារេទេ។</li>
+<li><code>array_map()</code> ពេលចង់បម្លែងគ្រប់ធាតុ។
+<code>array_filter()</code> ពេលចង់រក្សាតែធាតុខ្លះ។</li>
+</ol>
+<p><strong>ចម្លើយលំហាត់ ៣៖</strong>
+<code>return array_slice(sortByScore($students), 0, $n);</code></p>
+</div>
+</details>
+<h2 id="s13">សង្ខេប</h2>
+<ul>
+<li>អនុគមន៍ល្អធ្វើការងារមួយ ទទួលប៉ារ៉ាម៉ែត្រ និងឱ្យលទ្ធផលតាម
+<code>return</code>។</li>
+<li>អារេមានកូនសោតំណាងកំណត់ត្រាមួយ។ អារេពហុវិមាត្រតំណាងតារាង។</li>
+<li><code>array_map</code>, <code>array_filter</code> និង
+<code>usort</code> ជំនួសរង្វិលជុំវែងៗ។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ៥, ៧, ៨; Bramer ជំពូក ៤, ៨; Wenz
+និង Hauser ជំពូក ៦, ៨។</p>
+<div class="pager"><a class="btn" href="lesson-03.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="4">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-05.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

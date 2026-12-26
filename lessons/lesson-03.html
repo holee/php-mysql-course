@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៣៖ លក្ខខណ្ឌ និងរង្វិលជុំ</title>
+<meta name="description" content="មេរៀនទី ៣៖ លក្ខខណ្ឌ និងរង្វិលជុំ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html" aria-current=page>៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៣.១ ប្រមាណវិធីប្រៀបធៀប</a></li><li><a href="#s3">៣.២ if, elseif,
+else</a></li><li><a href="#s4">៣.៣ ប្រមាណវិធីតក្ក</a></li><li><a href="#s5">៣.៤ ទម្រង់ខ្លី៖ ternary និង
+null-coalescing</a></li><li><a href="#s6">៣.៥ switch និង
+match</a></li><li><a href="#s7">៣.៦ រង្វិលជុំ while និង
+do...while</a></li><li><a href="#s8">៣.៧ រង្វិលជុំ for</a></li><li><a href="#s9">៣.៨ break និង
+continue</a></li><li><a href="#s10">៣.៩ រង្វិលជុំគ្មានទីបញ្ចប់</a></li><li><a href="#s11">អនុវត្ត៖ តារាងមេគុណ HTML</a></li><li><a href="#s12">លំហាត់</a></li><li><a href="#s13">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s14">សង្ខេប</a></li></ol></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៣-លកខខណឌ-នងរងវលជ">មេរៀនទី ៣៖ លក្ខខណ្ឌ និងរង្វិលជុំ</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>សរសេរកម្មវិធីដែលសម្រេចចិត្តដោយ <code>if</code>, <code>switch</code> និង
+<code>match</code></li>
+<li>ផ្សំលក្ខខណ្ឌដោយប្រមាណវិធីតក្ក</li>
+<li>ជ្រើសរើសរង្វិលជុំសមស្រប ហើយគ្រប់គ្រងវាដោយ <code>break</code> និង
+<code>continue</code></li>
+<li>បង្កើតតារាង HTML ដោយរង្វិលជុំ</li>
+</ul>
+<h2 id="s2">៣.១ ប្រមាណវិធីប្រៀបធៀប</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រមាណវិធី</th>
+<th>ន័យ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>===</code> <code>!==</code></td>
+<td>ដូចគ្នាទាំងតម្លៃ និងប្រភេទ / មិនដូចគ្នា</td>
+</tr>
+<tr class="even">
+<td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code>
+<code>&gt;=</code></td>
+<td>តូចជាង ធំជាង តូចជាងឬស្មើ ធំជាងឬស្មើ</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;=&gt;</code></td>
+<td>ឱ្យ <code>-1</code>, <code>0</code> ឬ <code>1</code>
+(ប្រើពេលតម្រៀប)</td>
+</tr>
+</tbody>
+</table></div>
+<p>លទ្ធផលនៃការប្រៀបធៀបជា <code>bool</code>។</p>
+<h2 id="s3">៣.២ <code>if</code>, <code>elseif</code>,
+<code>else</code></h2>
+<div class="code">
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$score</span> <span class="op">=</span> <span class="dv">78</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$score</span> <span class="op">&gt;=</span> <span class="dv">85</span>) {</span>
+<span>    <span class="va">$grade</span> <span class="op">=</span> <span class="st">&#39;A&#39;</span><span class="ot">;</span></span>
+<span>} <span class="cf">elseif</span> (<span class="va">$score</span> <span class="op">&gt;=</span> <span class="dv">70</span>) {</span>
+<span>    <span class="va">$grade</span> <span class="op">=</span> <span class="st">&#39;B&#39;</span><span class="ot">;</span></span>
+<span>} <span class="cf">elseif</span> (<span class="va">$score</span> <span class="op">&gt;=</span> <span class="dv">50</span>) {</span>
+<span>    <span class="va">$grade</span> <span class="op">=</span> <span class="st">&#39;C&#39;</span><span class="ot">;</span></span>
+<span>} <span class="cf">else</span> {</span>
+<span>    <span class="va">$grade</span> <span class="op">=</span> <span class="st">&#39;F&#39;</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="st">&quot;ពិន្ទុ </span><span class="va">$score</span><span class="st"> ទទួលនិទ្ទេស </span><span class="va">$grade</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ពិន្ទុ 78 ទទួលនិទ្ទេស B</code></pre>
+</div>
+<p>PHP ពិនិត្យពីលើចុះក្រោម ហើយឈប់នៅលក្ខខណ្ឌពិតដំបូង។ ដូច្នេះលំដាប់សំខាន់ណាស់។ បើដាក់
+<code>$score &gt;= 50</code> នៅមុនគេ និស្សិតពិន្ទុ ៩០ នឹងទទួលតែ C។</p>
+<div class="note">
+<p>មាត្រដ្ឋាននិទ្ទេសក្នុងឧទាហរណ៍នេះសម្រាប់តែរៀនកូដ។
+មាត្រដ្ឋានពិតអនុវត្តតាមសាកលវិទ្យាល័យ។</p>
+</div>
+<p>ក្នុងទំព័រ HTML មានទម្រង់ម្យ៉ាងទៀតដែលងាយអានជាង៖</p>
+<div class="code">
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span> <span class="va">$isMember</span> <span class="op">=</span> <span class="kw">true</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="kw">&lt;?php</span> <span class="cf">if</span> (<span class="va">$isMember</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>សូមស្វាគមន៍សមាជិក<span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">else</span><span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>សូមចុះឈ្មោះ<span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span></code></pre></div>
+</div>
+<h2 id="s4">៣.៣ ប្រមាណវិធីតក្ក</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រមាណវិធី</th>
+<th>ន័យ</th>
+<th>ពិតពេល</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&amp;&amp;</code></td>
+<td>និង</td>
+<td>ទាំងពីរពិត</td>
+</tr>
+<tr class="even">
+<td>||</td>
+<td>ឬ</td>
+<td>យ៉ាងតិចមួយពិត</td>
+</tr>
+<tr class="odd">
+<td><code>!</code></td>
+<td>មិន</td>
+<td>តម្លៃដើមមិនពិត</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code">
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$age</span> <span class="op">=</span> <span class="dv">20</span><span class="ot">;</span></span>
+<span><span class="va">$hasCard</span> <span class="op">=</span> <span class="kw">true</span><span class="ot">;</span></span>
+<span><span class="va">$isBlocked</span> <span class="op">=</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$age</span> <span class="op">&gt;=</span> <span class="dv">18</span> <span class="op">&amp;&amp;</span> <span class="va">$hasCard</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="va">$isBlocked</span>) {</span>
+<span>    <span class="kw">echo</span> <span class="st">&quot;អាចខ្ចីសៀវភៅបាន</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p>PHP ឈប់គណនាភ្លាមពេលដឹងលទ្ធផល (<strong>short-circuit</strong>)។ ក្នុង
+<code>$user !== null &amp;&amp; $user-&gt;isAdmin()</code> ផ្នែកទី ២
+មិនដំណើរការទេបើ <code>$user</code> ជា <code>null</code> ដូច្នេះកូដមិនខូច។</p>
+<div class="warn">
+<p>កុំប្រើពាក្យ <code>and</code> និង <code>or</code> ជំនួស
+<code>&amp;&amp;</code> និង <code>||</code>។ វាមានអាទិភាពទាបជាង
+<code>=</code> ដូច្នេះ <code>$ok = true and false;</code> ធ្វើឱ្យ
+<code>$ok</code> ជា <code>true</code>។</p>
+</div>
+<h2 id="s5">៣.៤ ទម្រង់ខ្លី៖ ternary និង
+null-coalescing</h2>
+<div class="code">
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$stock</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$stock</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="ot">?</span> <span class="st">&quot;មានក្នុងស្តុក&quot;</span> <span class="ot">:</span> <span class="st">&quot;អស់ពីស្តុក&quot;</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$settings</span> <span class="op">=</span> [<span class="st">&#39;lang&#39;</span> =&gt; <span class="st">&#39;km&#39;</span>]<span class="ot">;</span></span>
+<span><span class="va">$lang</span> <span class="op">=</span> <span class="va">$settings</span>[<span class="st">&#39;lang&#39;</span>] <span class="op">??</span> <span class="st">&#39;en&#39;</span><span class="ot">;</span></span>
+<span><span class="va">$theme</span> <span class="op">=</span> <span class="va">$settings</span>[<span class="st">&#39;theme&#39;</span>] <span class="op">??</span> <span class="st">&#39;light&#39;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;</span><span class="va">$lang</span><span class="st">, </span><span class="va">$theme</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>អស់ពីស្តុក
+km, light</code></pre>
+</div>
+<p><code>??</code> ឱ្យតម្លៃខាងស្តាំ ពេលតម្លៃខាងឆ្វេងមិនមាន ឬជា
+<code>null</code>។ គេប្រើវាញឹកញាប់ជាមួយទិន្នន័យទម្រង់។</p>
+<h2 id="s6">៣.៥ <code>switch</code> និង
+<code>match</code></h2>
+<p><code>switch</code> ប្រៀបធៀបដោយ <code>==</code> ហើយត្រូវការ
+<code>break</code>។ បើភ្លេច <code>break</code> កូដហូរទៅ <code>case</code>
+បន្ទាប់។</p>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$day</span> <span class="op">=</span> <span class="dv">6</span><span class="ot">;</span></span>
+<span><span class="cf">switch</span> (<span class="va">$day</span>) {</span>
+<span>    <span class="cf">case</span> <span class="dv">6</span><span class="ot">:</span></span>
+<span>    <span class="cf">case</span> <span class="dv">7</span><span class="ot">:</span></span>
+<span>        <span class="kw">echo</span> <span class="st">&quot;ថ្ងៃសម្រាក</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>        <span class="cf">break</span><span class="ot">;</span></span>
+<span>    <span class="cf">default</span><span class="ot">:</span></span>
+<span>        <span class="kw">echo</span> <span class="st">&quot;ថ្ងៃធ្វើការ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<p><code>match</code> ទំនើបជាង។ វាប្រើ <code>===</code> មិនត្រូវការ
+<code>break</code> ហើយ<strong>ឱ្យតម្លៃមកវិញ</strong>។</p>
+<div class="code">
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$status</span> <span class="op">=</span> <span class="dv">404</span><span class="ot">;</span></span>
+<span><span class="va">$message</span> <span class="op">=</span> <span class="cf">match</span> (<span class="va">$status</span>) {</span>
+<span>    <span class="dv">200</span><span class="ot">,</span> <span class="dv">201</span> =&gt; <span class="st">&#39;ជោគជ័យ&#39;</span><span class="ot">,</span></span>
+<span>    <span class="dv">404</span> =&gt; <span class="st">&#39;រកទំព័រមិនឃើញ&#39;</span><span class="ot">,</span></span>
+<span>    <span class="dv">500</span> =&gt; <span class="st">&#39;ម៉ាស៊ីនមេមានបញ្ហា&#39;</span><span class="ot">,</span></span>
+<span>    <span class="cf">default</span> =&gt; <span class="st">&#39;មិនស្គាល់&#39;</span><span class="ot">,</span></span>
+<span>}<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="va">$message</span><span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$score</span> <span class="op">=</span> <span class="dv">78</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="cf">match</span> (<span class="kw">true</span>) {</span>
+<span>    <span class="va">$score</span> <span class="op">&gt;=</span> <span class="dv">85</span> =&gt; <span class="st">&#39;A&#39;</span><span class="ot">,</span></span>
+<span>    <span class="va">$score</span> <span class="op">&gt;=</span> <span class="dv">70</span> =&gt; <span class="st">&#39;B&#39;</span><span class="ot">,</span></span>
+<span>    <span class="va">$score</span> <span class="op">&gt;=</span> <span class="dv">50</span> =&gt; <span class="st">&#39;C&#39;</span><span class="ot">,</span></span>
+<span>    <span class="cf">default</span> =&gt; <span class="st">&#39;F&#39;</span><span class="ot">,</span></span>
+<span>}<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>រកទំព័រមិនឃើញ
+B</code></pre>
+</div>
+<p>បើគ្មាន <code>default</code> ហើយគ្មានតម្លៃណាត្រូវ <code>match</code> បោះ
+<code>UnhandledMatchError</code>។ នេះជាការល្អ ព្រោះកំហុសលេចឡើងភ្លាម។</p>
+<h2 id="s7">៣.៦ រង្វិលជុំ <code>while</code> និង
+<code>do...while</code></h2>
+<p>ប្រើ <code>while</code> ពេលមិនដឹងចំនួនដងជាមុន។</p>
+<div class="code">
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="co">// ត្រូវការប៉ុន្មានឆ្នាំ ដើម្បីឱ្យប្រាក់សន្សំកើនទ្វេដង?</span></span>
+<span><span class="va">$balance</span> <span class="op">=</span> <span class="dv">1000</span><span class="ot">;</span></span>
+<span><span class="va">$years</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span><span class="cf">while</span> (<span class="va">$balance</span> <span class="op">&lt;</span> <span class="dv">2000</span>) {</span>
+<span>    <span class="va">$balance</span> <span class="op">*=</span> <span class="fl">1.06</span><span class="ot">;</span></span>
+<span>    <span class="va">$years</span><span class="op">++</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="st">&quot;ត្រូវការ </span><span class="va">$years</span><span class="st"> ឆ្នាំ</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ត្រូវការ 12 ឆ្នាំ</code></pre>
+</div>
+<p><code>do...while</code> ដំណើរការយ៉ាងតិចម្តង ព្រោះវាពិនិត្យលក្ខខណ្ឌនៅចុង៖</p>
+<div class="code">
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$tries</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span><span class="cf">do</span> {</span>
+<span>    <span class="va">$dice</span> <span class="op">=</span> <span class="fu">random_int</span>(<span class="dv">1</span><span class="ot">,</span> <span class="dv">6</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$tries</span><span class="op">++</span><span class="ot">;</span></span>
+<span>} <span class="cf">while</span> (<span class="va">$dice</span> <span class="op">!==</span> <span class="dv">6</span>)<span class="ot">;</span></span>
+<span><span class="kw">echo</span> <span class="st">&quot;បោះបានលេខ ៦ ក្រោយ </span><span class="va">$tries</span><span class="st"> ដង</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<h2 id="s8">៣.៧ រង្វិលជុំ <code>for</code></h2>
+<p>ប្រើ <code>for</code> ពេលដឹងចំនួនដង។ វាមាន ៣ ផ្នែក៖ ចាប់ផ្តើម លក្ខខណ្ឌ
+និងការផ្លាស់ប្តូរ។</p>
+<div class="code">
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$sum</span> <span class="op">=</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span><span class="cf">for</span> (<span class="va">$i</span> <span class="op">=</span> <span class="dv">1</span><span class="ot">;</span> <span class="va">$i</span> <span class="op">&lt;=</span> <span class="dv">100</span><span class="ot">;</span> <span class="va">$i</span><span class="op">++</span>) {</span>
+<span>    <span class="va">$sum</span> <span class="op">+=</span> <span class="va">$i</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="st">&quot;ផលបូក 1 ដល់ 100 = </span><span class="va">$sum</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ផលបូក 1 ដល់ 100 = 5050</code></pre>
+</div>
+<h2 id="s9">៣.៨ <code>break</code> និង
+<code>continue</code></h2>
+<ul>
+<li><code>break</code> ចេញពីរង្វិលជុំភ្លាម។</li>
+<li><code>continue</code> រំលងទៅជុំបន្ទាប់។</li>
+</ul>
+<div class="code">
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="cf">for</span> (<span class="va">$n</span> <span class="op">=</span> <span class="dv">1</span><span class="ot">;</span> <span class="va">$n</span> <span class="op">&lt;=</span> <span class="dv">20</span><span class="ot">;</span> <span class="va">$n</span><span class="op">++</span>) {</span>
+<span>    <span class="cf">if</span> (<span class="va">$n</span> <span class="op">%</span> <span class="dv">2</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span>        <span class="cf">continue</span><span class="ot">;</span>          <span class="co">// រំលងលេខគូ</span></span>
+<span>    }</span>
+<span>    <span class="cf">if</span> (<span class="va">$n</span> <span class="op">&gt;</span> <span class="dv">11</span>) {</span>
+<span>        <span class="cf">break</span><span class="ot">;</span>             <span class="co">// ឈប់ក្រោយ 11</span></span>
+<span>    }</span>
+<span>    <span class="kw">echo</span> <span class="va">$n</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">;</span></span>
+<span>}</span>
+<span><span class="kw">echo</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>1 3 5 7 9 11 </code></pre>
+</div>
+<h2 id="s10">៣.៩ រង្វិលជុំគ្មានទីបញ្ចប់</h2>
+<div class="code">
+<pre class="text"><code>$i = 1;
+while ($i &lt;= 10) {
+    echo $i;
+    // ភ្លេច $i++
+}</code></pre>
+</div>
+<p>កូដនេះមិនឈប់ទេ ព្រោះ <code>$i</code> តែងស្មើ ១។ មុនដំណើរការ ចូរសួរខ្លួនឯង ៣ សំណួរ៖
+តម្លៃចាប់ផ្តើមជាអ្វី? លក្ខខណ្ឌណាធ្វើឱ្យឈប់? អ្វីផ្លាស់ប្តូរក្នុងជុំនីមួយៗ? បើកម្មវិធីជាប់គាំង ចុច
+<code>Ctrl+C</code>។</p>
+<h2 id="s11">អនុវត្ត៖ តារាងមេគុណ HTML</h2>
+<p><strong>គោលដៅ៖</strong> ប្រើរង្វិលជុំក្នុងរង្វិលជុំ (nested loop)
+ដើម្បីបង្កើតតារាងមេគុណ ៩ × ៩។</p>
+<div class="code"><div class="cap"><a href="../code/lesson03/multiplication.php" download>lesson03/multiplication.php</a></div>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span> <span class="va">$size</span> <span class="op">=</span> <span class="dv">9</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>title<span class="op">&gt;</span>តារាងមេគុណ<span class="op">&lt;/</span>title<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>style<span class="op">&gt;</span></span>
+<span>        table { border<span class="op">-</span>collapse<span class="ot">:</span> collapse<span class="ot">;</span> }</span>
+<span>        td<span class="ot">,</span> th { border<span class="ot">:</span> <span class="dv">1</span>px solid <span class="co">#999; padding: 6px 12px; text-align: right; }</span></span>
+<span>        <span class="op">.</span>square { background<span class="ot">:</span> <span class="co">#fde68a; }</span></span>
+<span>    <span class="op">&lt;/</span>style<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;</span>តារាងមេគុណ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$size</span> <span class="kw">?&gt;</span> × <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$size</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>table<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>tr<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>th<span class="op">&gt;</span>×<span class="op">&lt;/</span>th<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">for</span> (<span class="va">$col</span> <span class="op">=</span> <span class="dv">1</span><span class="ot">;</span> <span class="va">$col</span> <span class="op">&lt;=</span> <span class="va">$size</span><span class="ot">;</span> <span class="va">$col</span><span class="op">++</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;</span>th<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$col</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>th<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endfor</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;/</span>tr<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">for</span> (<span class="va">$row</span> <span class="op">=</span> <span class="dv">1</span><span class="ot">;</span> <span class="va">$row</span> <span class="op">&lt;=</span> <span class="va">$size</span><span class="ot">;</span> <span class="va">$row</span><span class="op">++</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>tr<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span>th<span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$row</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>th<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">for</span> (<span class="va">$col</span> <span class="op">=</span> <span class="dv">1</span><span class="ot">;</span> <span class="va">$col</span> <span class="op">&lt;=</span> <span class="va">$size</span><span class="ot">;</span> <span class="va">$col</span><span class="op">++</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>                <span class="op">&lt;</span>td <span class="kw">class</span><span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$row</span><span class="st"> === </span><span class="va">$col</span><span class="st"> ? &#39;square&#39; : &#39;&#39; ?&gt;&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$row</span> <span class="op">*</span> <span class="va">$col</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>td<span class="op">&gt;</span></span>
+<span>            <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endfor</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;/</span>tr<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endfor</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;/</span>table<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p>រង្វិលជុំខាងក្រៅបង្កើតជួរដេក ហើយរង្វិលជុំខាងក្នុងបង្កើតក្រឡា។ ជាមួយ
+<code>$size = 9</code> ក្រឡាខាងក្នុងដំណើរការ ៨១ ដង។</p>
+<p><strong>កិច្ចការបន្ត៖</strong> សរសេរ <code>grade.php</code>
+ដែលគណនាពិន្ទុសរុបពីវត្តមាន (10%) លំហាត់ (20%) ប្រឡងពាក់កណ្តាលឆមាស (20%) គម្រោង (25%)
+និងប្រឡងបញ្ចប់ (25%) រួចបង្ហាញនិទ្ទេស។</p>
+<div class="code"><div class="cap"><a href="../code/lesson03/grade.php" download>lesson03/grade.php</a></div>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$attendance</span> <span class="op">=</span> <span class="dv">95</span><span class="ot">;</span></span>
+<span><span class="va">$labs</span> <span class="op">=</span> <span class="dv">80</span><span class="ot">;</span></span>
+<span><span class="va">$midterm</span> <span class="op">=</span> <span class="dv">72</span><span class="ot">;</span></span>
+<span><span class="va">$project</span> <span class="op">=</span> <span class="dv">88</span><span class="ot">;</span></span>
+<span><span class="va">$final</span> <span class="op">=</span> <span class="dv">65</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$total</span> <span class="op">=</span> <span class="va">$attendance</span> <span class="op">*</span> <span class="fl">0.10</span></span>
+<span>    <span class="op">+</span> <span class="va">$labs</span> <span class="op">*</span> <span class="fl">0.20</span></span>
+<span>    <span class="op">+</span> <span class="va">$midterm</span> <span class="op">*</span> <span class="fl">0.20</span></span>
+<span>    <span class="op">+</span> <span class="va">$project</span> <span class="op">*</span> <span class="fl">0.25</span></span>
+<span>    <span class="op">+</span> <span class="va">$final</span> <span class="op">*</span> <span class="fl">0.25</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="va">$grade</span> <span class="op">=</span> <span class="cf">match</span> (<span class="kw">true</span>) {</span>
+<span>    <span class="va">$total</span> <span class="op">&gt;=</span> <span class="dv">85</span> =&gt; <span class="st">&#39;A&#39;</span><span class="ot">,</span></span>
+<span>    <span class="va">$total</span> <span class="op">&gt;=</span> <span class="dv">70</span> =&gt; <span class="st">&#39;B&#39;</span><span class="ot">,</span></span>
+<span>    <span class="va">$total</span> <span class="op">&gt;=</span> <span class="dv">50</span> =&gt; <span class="st">&#39;C&#39;</span><span class="ot">,</span></span>
+<span>    <span class="cf">default</span> =&gt; <span class="st">&#39;F&#39;</span><span class="ot">,</span></span>
+<span>}<span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">printf</span>(<span class="st">&quot;ពិន្ទុសរុប៖ %.2f និទ្ទេស៖ %s</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="va">$total</span><span class="ot">,</span> <span class="va">$grade</span>)<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>ពិន្ទុសរុប៖ 78.15 និទ្ទេស៖ B</code></pre>
+</div>
+<h2 id="s12">លំហាត់</h2>
+<ol type="1">
+<li><strong>FizzBuzz៖</strong> បង្ហាញលេខ ១ ដល់ ៣០។ លេខចែកដាច់នឹង ៣ បង្ហាញ
+“Fizz” ចែកដាច់នឹង ៥ បង្ហាញ “Buzz” និងចែកដាច់ទាំងពីរបង្ហាញ “FizzBuzz”។</li>
+<li>ពិនិត្យថាឆ្នាំមួយជាឆ្នាំបង្គ្រប់ (leap year) ឬទេ។ ច្បាប់៖ ចែកដាច់នឹង ៤ តែមិនចែកដាច់នឹង
+១០០ ឬចែកដាច់នឹង ៤០០។</li>
+<li>បង្ហាញលេខបឋមទាំងអស់ពី ២ ដល់ ១០០។</li>
+<li>បង្ហាញត្រីកោណផ្កាយ ៥ ជួរ ដោយប្រើ <code>str_repeat()</code>។</li>
+</ol>
+<h2 id="s13">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វីលំដាប់នៃ <code>elseif</code> សំខាន់?</li>
+<li>រង្វិលជុំណាដំណើរការយ៉ាងតិចម្តងជានិច្ច?</li>
+<li><code>match</code> ខុសពី <code>switch</code> ត្រង់ណាខ្លះ?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ព្រោះ PHP ឈប់នៅលក្ខខណ្ឌពិតដំបូង។</li>
+<li><code>do...while</code>។</li>
+<li><code>match</code> ប្រើ <code>===</code>, ឱ្យតម្លៃមកវិញ, មិនត្រូវការ
+<code>break</code> និងបោះកំហុសពេលគ្មានករណីត្រូវ។</li>
+</ol>
+<p><strong>ចម្លើយលំហាត់ ២៖</strong>
+<code>($y % 4 === 0 &amp;&amp; $y % 100 !== 0) || $y % 400 === 0</code>។</p>
+<p><strong>គន្លឹះលំហាត់ ១៖</strong> ពិនិត្យ <code>% 15</code> មុនគេ។</p>
+</div>
+</details>
+<h2 id="s14">សង្ខេប</h2>
+<ul>
+<li><code>if</code> សម្រាប់លក្ខខណ្ឌទូទៅ ហើយ <code>match</code>
+សម្រាប់ជ្រើសតម្លៃមួយពីជម្រើសច្រើន។</li>
+<li><code>for</code> ពេលដឹងចំនួនដង ហើយ <code>while</code> ពេលមិនដឹង។</li>
+<li>រង្វិលជុំត្រូវមានអ្វីមួយដែលធ្វើឱ្យលក្ខខណ្ឌក្លាយជាមិនពិត។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ៤, ៦; Bramer ជំពូក ៣; Wenz និង
+Hauser ជំពូក ៥។</p>
+<div class="pager"><a class="btn" href="lesson-02.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="3">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-04.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

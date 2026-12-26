@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ១៤៖ MVC លំនាំរចនា និងការធ្វើតេស្ត</title>
+<meta name="description" content="មេរៀនទី ១៤៖ MVC លំនាំរចនា និងការធ្វើតេស្ត">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html">៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html" aria-current=page>១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">១៤.១ ស្ថាបត្យកម្ម MVC</a></li><li><a href="#s3">១៤.២ Composition
+និងការកាត់បន្ថយភាពអាស្រ័យគ្នា</a></li><li><a href="#s4">១៤.៣ លំនាំរចនាបី</a></li><li><a href="#s5">១៤.៤ ពុម្ព Twig</a></li><li><a href="#s6">១៤.៥ ស្តង់ដារកូដ PSR</a></li><li><a href="#s7">អនុវត្ត៖ កម្មវិធីផលិតផលតាម MVC</a></li><li><a href="#s8">១៤.៦ តេស្តឯកតាដោយ PHPUnit</a></li><li><a href="#s9">លំហាត់</a></li><li><a href="#s10">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s11">សង្ខេប</a></li></ol></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-១៤-mvc-លនរចន-នងករធវតសត">មេរៀនទី ១៤៖ MVC លំនាំរចនា
+និងការធ្វើតេស្ត</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>បំបែកកម្មវិធីជា Model, View និង Controller</li>
+<li>ពន្យល់ Factory Method, Singleton និង Dependency Injection</li>
+<li>បង្ហាញទិន្នន័យដោយពុម្ព Twig</li>
+<li>សរសេរតេស្តឯកតាដោយ PHPUnit</li>
+</ul>
+<h2 id="s2">១៤.១ ស្ថាបត្យកម្ម MVC</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ផ្នែក</th>
+<th>តួនាទី</th>
+<th>មិនត្រូវធ្វើ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Model</strong></td>
+<td>ទិន្នន័យ ច្បាប់អាជីវកម្ម និងការរក្សាទុក</td>
+<td>បង្ហាញ HTML</td>
+</tr>
+<tr class="even">
+<td><strong>View</strong></td>
+<td>បង្ហាញទិន្នន័យ</td>
+<td>សរសេរ SQL</td>
+</tr>
+<tr class="odd">
+<td><strong>Controller</strong></td>
+<td>ទទួលសំណើ ហៅ Model ហើយជ្រើស View</td>
+<td>មានច្បាប់អាជីវកម្មវែងៗ</td>
+</tr>
+</tbody>
+</table></div>
+<p>លំហូរសំណើមួយ៖</p>
+<ol type="1">
+<li>កម្មវិធីរុករកផ្ញើ <code>GET /products</code>។</li>
+<li>Front controller (<code>public/index.php</code>) ជ្រើស controller
+តាមផ្លូវ (route)។</li>
+<li>Controller សុំទិន្នន័យពី repository។</li>
+<li>Controller ប្រគល់ទិន្នន័យទៅពុម្ព Twig។</li>
+<li>លទ្ធផលត្រឡប់ទៅកម្មវិធីរុករកជា response។</li>
+</ol>
+<p><strong>ហេតុអ្វី?</strong> អ្នករចនាអាចកែពុម្ពដោយមិនប៉ះ SQL។
+យើងអាចសាកល្បងច្បាប់អាជីវកម្មដោយមិនបើកកម្មវិធីរុករក។ សមាជិកក្រុមអាចធ្វើការស្របគ្នា។</p>
+<h2 id="s3">១៤.២ Composition
+និងការកាត់បន្ថយភាពអាស្រ័យគ្នា</h2>
+<p>ប្រៀបធៀបកូដពីរបែប៖</p>
+<div class="code">
+<pre class="text"><code>// ក) ជាប់គ្នាខ្លាំង
+class ProductController {
+    private MySqlRepository $repo;
+    public function __construct() {
+        $this-&gt;repo = new MySqlRepository(&#39;localhost&#39;, &#39;root&#39;, &#39;...&#39;);
+    }
+}
+
+// ខ) ជាប់គ្នាខ្សោយ
+class ProductController {
+    public function __construct(private ProductRepository $repo) {}
+}</code></pre>
+</div>
+<p>ក្នុង (ក) controller បង្កើត repository ដោយខ្លួនឯង ដូច្នេះមិនអាចសាកល្បងដោយគ្មាន
+MySQL ទេ។ ក្នុង (ខ) controller ទទួលវត្ថុណាក៏បានដែលគោរព interface
+<code>ProductRepository</code>។</p>
+<p>គោលការណ៍ពីរ៖</p>
+<ul>
+<li><strong>សរសេរកូដពឹងលើ interface មិនមែនលើថ្នាក់ជាក់លាក់។</strong></li>
+<li><strong>ចូលចិត្ត composition ជាងការបន្តពូជ</strong>
+ពេលគោលបំណងគ្រាន់តែប្រើកូដឡើងវិញ។</li>
+</ul>
+<h2 id="s4">១៤.៣ លំនាំរចនាបី</h2>
+<p><strong>លំនាំរចនា</strong> (design pattern)
+ជាដំណោះស្រាយដែលគេធ្លាប់ប្រើជោគជ័យចំពោះបញ្ហាដដែលៗ។ ឈ្មោះវាជួយអ្នកអភិវឌ្ឍយល់គ្នាលឿន។</p>
+<p><strong>១. Dependency Injection (DI)។</strong> ផ្តល់វត្ថុដែលត្រូវការពីខាងក្រៅ
+ជាទូទៅតាម constructor ដូចឧទាហរណ៍ (ខ)។ នេះជាលំនាំដែលអ្នកនឹងប្រើញឹកញាប់បំផុត។</p>
+<p><strong>២. Factory Method។</strong> ផ្ទេរការសម្រេចថា “ត្រូវបង្កើតថ្នាក់ណា”
+ទៅ method ដែលថ្នាក់កូនកំណត់៖</p>
+<div class="code">
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">interface</span> <span class="cn">E</span>xporter { <span class="kw">public</span> <span class="kw">function</span> export(<span class="dt">array</span> <span class="va">$rows</span>)<span class="ot">:</span> <span class="dt">string</span><span class="ot">;</span> }</span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">J</span>sonExporter <span class="kw">implements</span> <span class="cn">E</span>xporter</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> export(<span class="dt">array</span> <span class="va">$rows</span>)<span class="ot">:</span> <span class="dt">string</span> { <span class="cf">return</span> <span class="fu">json_encode</span>(<span class="va">$rows</span>)<span class="ot">;</span> }</span>
+<span>}</span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">C</span>svExporter <span class="kw">implements</span> <span class="cn">E</span>xporter</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> export(<span class="dt">array</span> <span class="va">$rows</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="fu">implode</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="fu">array_map</span>(<span class="kw">fn</span>(<span class="va">$r</span>) =&gt; <span class="fu">implode</span>(<span class="st">&#39;,&#39;</span><span class="ot">,</span> <span class="va">$r</span>)<span class="ot">,</span> <span class="va">$rows</span>))<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="kw">abstract</span> <span class="kw">class</span> <span class="cn">R</span>eport</span>
+<span>{</span>
+<span>    <span class="kw">abstract</span> <span class="kw">protected</span> <span class="kw">function</span> createExporter()<span class="ot">:</span> <span class="cn">E</span>xporter<span class="ot">;</span>   <span class="co">// factory method</span></span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> render(<span class="dt">array</span> <span class="va">$rows</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;createExporter()-&gt;export(<span class="va">$rows</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">J</span>sonReport <span class="kw">extends</span> <span class="cn">R</span>eport</span>
+<span>{</span>
+<span>    <span class="kw">protected</span> <span class="kw">function</span> createExporter()<span class="ot">:</span> <span class="cn">E</span>xporter { <span class="cf">return</span> <span class="kw">new</span> <span class="cn">J</span>sonExporter()<span class="ot">;</span> }</span>
+<span>}</span>
+<span></span>
+<span><span class="kw">class</span> <span class="cn">C</span>svReport <span class="kw">extends</span> <span class="cn">R</span>eport</span>
+<span>{</span>
+<span>    <span class="kw">protected</span> <span class="kw">function</span> createExporter()<span class="ot">:</span> <span class="cn">E</span>xporter { <span class="cf">return</span> <span class="kw">new</span> <span class="cn">C</span>svExporter()<span class="ot">;</span> }</span>
+<span>}</span>
+<span></span>
+<span><span class="va">$rows</span> <span class="op">=</span> [[<span class="st">&#39;Mouse&#39;</span><span class="ot">,</span> <span class="fl">8.5</span>]<span class="ot">,</span> [<span class="st">&#39;Keyboard&#39;</span><span class="ot">,</span> <span class="dv">15</span>]]<span class="ot">;</span></span>
+<span><span class="kw">echo</span> (<span class="kw">new</span> <span class="cn">J</span>sonReport())-&gt;render(<span class="va">$rows</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span>
+<span><span class="kw">echo</span> (<span class="kw">new</span> <span class="cn">C</span>svReport())-&gt;render(<span class="va">$rows</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>[[&quot;Mouse&quot;,8.5],[&quot;Keyboard&quot;,15]]
+Mouse,8.5
+Keyboard,15</code></pre>
+</div>
+<p><strong>៣. Singleton។</strong> ធានាថាមានវត្ថុតែមួយ៖</p>
+<div class="code">
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">C</span>onfig</span>
+<span>{</span>
+<span>    <span class="kw">private</span> <span class="kw">static</span> <span class="ot">?</span><span class="kw">self</span> <span class="va">$instance</span> <span class="op">=</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span>    <span class="kw">private</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">string</span> <span class="va">$appName</span>) {}</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">function</span> get()<span class="ot">:</span> <span class="kw">self</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="kw">self</span>::<span class="va">$instance</span> <span class="op">??=</span> <span class="kw">new</span> <span class="kw">self</span>(<span class="st">&#39;ហាង&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span><span class="fu">var_dump</span>(<span class="cn">C</span>onfig::get() <span class="op">===</span> <span class="cn">C</span>onfig::get())<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>bool(true)</code></pre>
+</div>
+<div class="warn">
+<p>Singleton ងាយយល់ តែគេច្រើនប្រើហួស។ វាលាក់ភាពអាស្រ័យ ហើយពិបាកសាកល្បង។ ជាទូទៅ
+បង្កើតវត្ថុម្តងក្នុង front controller រួចបញ្ជូនដោយ DI ល្អជាង។</p>
+</div>
+<p>កុំបង្ខំប្រើលំនាំ។ ចាប់ផ្តើមពីកូដសាមញ្ញ ហើយបន្ថែមលំនាំពេលបញ្ហាលេចឡើងពិតៗ។</p>
+<h2 id="s5">១៤.៤ ពុម្ព Twig</h2>
+<p><strong>Twig</strong> ជាភាសាពុម្ព។ វា escape HTML ដោយស្វ័យប្រវត្តិ
+ដូច្នេះកាត់បន្ថយហានិភ័យ XSS។</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>វាក្យសម្ព័ន្ធ</th>
+<th>តួនាទី</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>{{ name }}</code></td>
+<td>បញ្ចេញតម្លៃ (escape រួច)</td>
+</tr>
+<tr class="even">
+<td><code>{% if %}</code>, <code>{% for %}</code></td>
+<td>លក្ខខណ្ឌ និងរង្វិលជុំ</td>
+</tr>
+<tr class="odd">
+<td><code>{% extends %}</code>, <code>{% block %}</code></td>
+<td>ទទួលប្លង់រួម ហើយជំនួសផ្នែកខ្លះ</td>
+</tr>
+<tr class="even">
+<td><code>{# ... #}</code></td>
+<td>មតិពន្យល់</td>
+</tr>
+</tbody>
+</table></div>
+<p>កុំប្រើ <code>|raw</code> ជាមួយទិន្នន័យអ្នកប្រើ ព្រោះវាបិទការ escape។</p>
+<h2 id="s6">១៤.៥ ស្តង់ដារកូដ PSR</h2>
+<ul>
+<li><strong>PSR-1 និង PSR-12៖</strong> ទម្រង់កូដ។ ដកឃ្លា ៤ ដង្ហើម,
+<code>StudlyCaps</code> សម្រាប់ថ្នាក់, <code>camelCase</code> សម្រាប់ method,
+<code>{</code> របស់ថ្នាក់ និង method នៅបន្ទាត់ថ្មី។</li>
+<li><strong>PSR-4៖</strong> ទំនាក់ទំនងរវាង namespace និងថត (មេរៀនទី ១០)។</li>
+</ul>
+<p>ពិនិត្យដោយស្វ័យប្រវត្តិ៖
+<code>composer require --dev squizlabs/php_codesniffer</code> រួច
+<code>vendor/bin/phpcs --standard=PSR12 src</code>។</p>
+<h2 id="s7">អនុវត្ត៖ កម្មវិធីផលិតផលតាម MVC</h2>
+<p><strong>រចនាសម្ព័ន្ធ៖</strong></p>
+<div class="code">
+<pre class="text"><code>lesson14/
+├── composer.json
+├── phpunit.xml
+├── public/index.php
+├── src/
+│   ├── Controller/ProductController.php
+│   ├── Http/Response.php
+│   ├── Model/Product.php
+│   ├── Model/ProductValidator.php
+│   └── Repository/
+│       ├── ProductRepository.php      ← interface
+│       ├── PdoProductRepository.php
+│       └── InMemoryProductRepository.php
+├── templates/
+│   ├── layout.html.twig
+│   ├── list.html.twig
+│   └── form.html.twig
+└── tests/
+    ├── ProductValidatorTest.php
+    └── ProductControllerTest.php</code></pre>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/composer.json" download>lesson14/composer.json</a></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode json"><code class="sourceCode json"><span><span class="fu">{</span></span>
+<span>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;course/shop-mvc&quot;</span><span class="fu">,</span></span>
+<span>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Lesson 14 MVC application&quot;</span><span class="fu">,</span></span>
+<span>    <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;project&quot;</span><span class="fu">,</span></span>
+<span>    <span class="dt">&quot;require&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span>        <span class="dt">&quot;php&quot;</span><span class="fu">:</span> <span class="st">&quot;&gt;=8.3&quot;</span><span class="fu">,</span></span>
+<span>        <span class="dt">&quot;ext-pdo&quot;</span><span class="fu">:</span> <span class="st">&quot;*&quot;</span><span class="fu">,</span></span>
+<span>        <span class="dt">&quot;twig/twig&quot;</span><span class="fu">:</span> <span class="st">&quot;^3.0&quot;</span></span>
+<span>    <span class="fu">},</span></span>
+<span>    <span class="dt">&quot;require-dev&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span>        <span class="dt">&quot;phpunit/phpunit&quot;</span><span class="fu">:</span> <span class="st">&quot;^12.0&quot;</span></span>
+<span>    <span class="fu">},</span></span>
+<span>    <span class="dt">&quot;autoload&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span>        <span class="dt">&quot;psr-4&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;App</span><span class="ch">\\</span><span class="dt">&quot;</span><span class="fu">:</span> <span class="st">&quot;src/&quot;</span> <span class="fu">}</span></span>
+<span>    <span class="fu">},</span></span>
+<span>    <span class="dt">&quot;autoload-dev&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span>        <span class="dt">&quot;psr-4&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Tests</span><span class="ch">\\</span><span class="dt">&quot;</span><span class="fu">:</span> <span class="st">&quot;tests/&quot;</span> <span class="fu">}</span></span>
+<span>    <span class="fu">}</span></span>
+<span><span class="fu">}</span></span></code></pre></div>
+</div>
+<h3 id="model">Model</h3>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Model/Product.php" download>lesson14/src/Model/Product.php</a></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>roduct</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(</span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="ot">?</span><span class="dt">int</span> <span class="va">$id</span><span class="ot">,</span></span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">string</span> <span class="va">$name</span><span class="ot">,</span></span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">string</span> <span class="va">$price</span><span class="ot">,</span></span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">int</span> <span class="va">$stock</span><span class="ot">,</span></span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">int</span> <span class="va">$categoryId</span><span class="ot">,</span></span>
+<span>    ) {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> isAvailable()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;stock <span class="op">&gt;</span> <span class="dv">0</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Model/ProductValidator.php" download>lesson14/src/Model/ProductValidator.php</a></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>roductValidator</span>
+<span>{</span>
+<span>    <span class="co">/** </span><span class="an">@return</span><span class="co"> array</span><span class="kw">&lt;string</span><span class="ot">,string</span><span class="kw">&gt;</span><span class="co"> */</span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> validate(<span class="dt">array</span> <span class="va">$data</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="va">$errors</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span>        <span class="va">$name</span> <span class="op">=</span> <span class="va">$data</span>[<span class="st">&#39;name&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>        <span class="cf">if</span> (<span class="va">$name</span> <span class="op">===</span> <span class="st">&#39;&#39;</span> <span class="op">||</span> <span class="fu">mb_strlen</span>(<span class="va">$name</span>) <span class="op">&gt;</span> <span class="dv">150</span>) {</span>
+<span>            <span class="va">$errors</span>[<span class="st">&#39;name&#39;</span>] <span class="op">=</span> <span class="st">&#39;ឈ្មោះត្រូវមាន ១ ដល់ ១៥០ តួ&#39;</span><span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="cf">if</span> (<span class="op">!</span><span class="fu">preg_match</span>(<span class="st">&#39;/^\d{1,8}(\.\d{1,2})?$/&#39;</span><span class="ot">,</span> <span class="va">$data</span>[<span class="st">&#39;price&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>)) {</span>
+<span>            <span class="va">$errors</span>[<span class="st">&#39;price&#39;</span>] <span class="op">=</span> <span class="st">&#39;តម្លៃមិនត្រឹមត្រូវ&#39;</span><span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="cf">if</span> (<span class="op">!</span><span class="fu">preg_match</span>(<span class="st">&#39;/^\d{1,9}$/&#39;</span><span class="ot">,</span> <span class="va">$data</span>[<span class="st">&#39;stock&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>)) {</span>
+<span>            <span class="va">$errors</span>[<span class="st">&#39;stock&#39;</span>] <span class="op">=</span> <span class="st">&#39;ស្តុកត្រូវជាចំនួនគត់ចាប់ពី ០&#39;</span><span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="cf">return</span> <span class="va">$errors</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Repository/ProductRepository.php" download>lesson14/src/Repository/ProductRepository.php</a></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">R</span>epository<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roduct<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">interface</span> <span class="cn">P</span>roductRepository</span>
+<span>{</span>
+<span>    <span class="co">/** </span><span class="an">@return</span><span class="co"> Product[] */</span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> all()<span class="ot">:</span> <span class="dt">array</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="co">/** </span><span class="an">@return</span><span class="co"> array</span><span class="kw">&lt;int</span><span class="ot">,string</span><span class="kw">&gt;</span><span class="co"> */</span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> categories()<span class="ot">:</span> <span class="dt">array</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> add(<span class="cn">P</span>roduct <span class="va">$product</span>)<span class="ot">:</span> <span class="dt">int</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Repository/PdoProductRepository.php" download>lesson14/src/Repository/PdoProductRepository.php</a></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">R</span>epository<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roduct<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="bu">PDO</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>doProductRepository <span class="kw">implements</span> <span class="cn">P</span>roductRepository</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="kw">private</span> <span class="bu">PDO</span> <span class="va">$pdo</span>)</span>
+<span>    {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> all()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="va">$rows</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span></span>
+<span>            -&gt;query(<span class="st">&#39;SELECT id, name, price, stock, category_id FROM products ORDER BY id DESC&#39;</span>)</span>
+<span>            -&gt;fetchAll(<span class="bu">PDO</span>::<span class="cn">FETCH_ASSOC</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="fu">array_map</span>(</span>
+<span>            <span class="kw">fn</span>(<span class="dt">array</span> <span class="va">$r</span>)<span class="ot">:</span> <span class="cn">P</span>roduct =&gt; <span class="kw">new</span> <span class="cn">P</span>roduct(</span>
+<span>                (<span class="dt">int</span>) <span class="va">$r</span>[<span class="st">&#39;id&#39;</span>]<span class="ot">,</span></span>
+<span>                <span class="va">$r</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span></span>
+<span>                <span class="dt">(string)</span> <span class="va">$r</span>[<span class="st">&#39;price&#39;</span>]<span class="ot">,</span></span>
+<span>                (<span class="dt">int</span>) <span class="va">$r</span>[<span class="st">&#39;stock&#39;</span>]<span class="ot">,</span></span>
+<span>                (<span class="dt">int</span>) <span class="va">$r</span>[<span class="st">&#39;category_id&#39;</span>]<span class="ot">,</span></span>
+<span>            )<span class="ot">,</span></span>
+<span>            <span class="va">$rows</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> categories()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span></span>
+<span>            -&gt;query(<span class="st">&#39;SELECT id, name FROM categories ORDER BY name&#39;</span>)</span>
+<span>            -&gt;fetchAll(<span class="bu">PDO</span>::<span class="cn">FETCH_KEY_PAIR</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> add(<span class="cn">P</span>roduct <span class="va">$product</span>)<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="va">$stmt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;prepare(</span>
+<span>            <span class="st">&#39;INSERT INTO products (name, price, stock, category_id)</span></span>
+<span><span class="st">             VALUES (:name, :price, :stock, :category_id)&#39;</span></span>
+<span>        )<span class="ot">;</span></span>
+<span>        <span class="va">$stmt</span>-&gt;execute([</span>
+<span>            <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$product</span>-&gt;name<span class="ot">,</span></span>
+<span>            <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$product</span>-&gt;price<span class="ot">,</span></span>
+<span>            <span class="st">&#39;stock&#39;</span> =&gt; <span class="va">$product</span>-&gt;stock<span class="ot">,</span></span>
+<span>            <span class="st">&#39;category_id&#39;</span> =&gt; <span class="va">$product</span>-&gt;categoryId<span class="ot">,</span></span>
+<span>        ])<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> (<span class="dt">int</span>) <span class="va">$this</span>-&gt;<span class="bu">pdo</span>-&gt;lastInsertId()<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<p>Repository ទី ២ រក្សាទិន្នន័យក្នុងអង្គចងចាំ សម្រាប់តេស្ត៖</p>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Repository/InMemoryProductRepository.php" download>lesson14/src/Repository/InMemoryProductRepository.php</a></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">R</span>epository<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roduct<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">I</span>nMemoryProductRepository <span class="kw">implements</span> <span class="cn">P</span>roductRepository</span>
+<span>{</span>
+<span>    <span class="co">/** </span><span class="an">@param</span><span class="co"> </span><span class="cv">Product</span><span class="co">[] $products */</span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(<span class="kw">private</span> <span class="dt">array</span> <span class="va">$products</span> <span class="op">=</span> [])</span>
+<span>    {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> all()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="va">$this</span>-&gt;products<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> categories()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> [<span class="dv">1</span> =&gt; <span class="st">&#39;គ្រឿងបន្ថែម&#39;</span>]<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> add(<span class="cn">P</span>roduct <span class="va">$product</span>)<span class="ot">:</span> <span class="dt">int</span></span>
+<span>    {</span>
+<span>        <span class="va">$this</span>-&gt;products[] <span class="op">=</span> <span class="va">$product</span><span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="fu">count</span>(<span class="va">$this</span>-&gt;products)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<h3 id="controller">Controller</h3>
+<p>Controller ឱ្យវត្ថុ <code>Response</code> ជំនួស <code>echo</code> និង
+<code>header()</code> ដោយផ្ទាល់។ ដូច្នេះតេស្តអាចពិនិត្យលទ្ធផលបាន។</p>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Http/Response.php" download>lesson14/src/Http/Response.php</a></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">H</span>ttp<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">R</span>esponse</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(</span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">string</span> <span class="va">$body</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="ot">,</span></span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">int</span> <span class="va">$status</span> <span class="op">=</span> <span class="dv">200</span><span class="ot">,</span></span>
+<span>        <span class="kw">public</span> <span class="dt">readonly</span> <span class="dt">array</span> <span class="va">$headers</span> <span class="op">=</span> [<span class="st">&#39;Content-Type&#39;</span> =&gt; <span class="st">&#39;text/html; charset=UTF-8&#39;</span>]<span class="ot">,</span></span>
+<span>    ) {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">function</span> redirect(<span class="dt">string</span> <span class="va">$url</span>)<span class="ot">:</span> <span class="kw">self</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="kw">new</span> <span class="kw">self</span>(<span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="dv">303</span><span class="ot">,</span> [<span class="st">&#39;Location&#39;</span> =&gt; <span class="va">$url</span>])<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> send()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="fu">http_response_code</span>(<span class="va">$this</span>-&gt;status)<span class="ot">;</span></span>
+<span>        <span class="cf">foreach</span> (<span class="va">$this</span>-&gt;headers <span class="kw">as</span> <span class="va">$name</span> =&gt; <span class="va">$value</span>) {</span>
+<span>            <span class="fu">header</span>(<span class="st">&quot;</span><span class="va">$name</span><span class="st">: </span><span class="va">$value</span><span class="st">&quot;</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="kw">echo</span> <span class="va">$this</span>-&gt;body<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/src/Controller/ProductController.php" download>lesson14/src/Controller/ProductController.php</a></div>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">A</span>pp\<span class="cn">C</span>ontroller<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">H</span>ttp\<span class="cn">R</span>esponse<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roduct<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roductValidator<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">R</span>epository\<span class="cn">P</span>roductRepository<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">T</span>wig\<span class="cn">E</span>nvironment<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>roductController</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="bu">__construct</span>(</span>
+<span>        <span class="kw">private</span> <span class="cn">P</span>roductRepository <span class="va">$products</span><span class="ot">,</span></span>
+<span>        <span class="kw">private</span> <span class="cn">P</span>roductValidator <span class="va">$validator</span><span class="ot">,</span></span>
+<span>        <span class="kw">private</span> <span class="cn">E</span>nvironment <span class="va">$twig</span><span class="ot">,</span></span>
+<span>    ) {</span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> <span class="kw">list</span>()<span class="ot">:</span> <span class="cn">R</span>esponse</span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="kw">new</span> <span class="cn">R</span>esponse(<span class="va">$this</span>-&gt;twig-&gt;render(<span class="st">&#39;list.html.twig&#39;</span><span class="ot">,</span> [</span>
+<span>            <span class="st">&#39;products&#39;</span> =&gt; <span class="va">$this</span>-&gt;products-&gt;all()<span class="ot">,</span></span>
+<span>            <span class="st">&#39;categories&#39;</span> =&gt; <span class="va">$this</span>-&gt;products-&gt;categories()<span class="ot">,</span></span>
+<span>        ]))<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> form(<span class="dt">array</span> <span class="va">$data</span> <span class="op">=</span> []<span class="ot">,</span> <span class="dt">array</span> <span class="va">$errors</span> <span class="op">=</span> []<span class="ot">,</span> <span class="dt">int</span> <span class="va">$status</span> <span class="op">=</span> <span class="dv">200</span>)<span class="ot">:</span> <span class="cn">R</span>esponse</span>
+<span>    {</span>
+<span>        <span class="cf">return</span> <span class="kw">new</span> <span class="cn">R</span>esponse(<span class="va">$this</span>-&gt;twig-&gt;render(<span class="st">&#39;form.html.twig&#39;</span><span class="ot">,</span> [</span>
+<span>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$data</span><span class="ot">,</span></span>
+<span>            <span class="st">&#39;errors&#39;</span> =&gt; <span class="va">$errors</span><span class="ot">,</span></span>
+<span>            <span class="st">&#39;categories&#39;</span> =&gt; <span class="va">$this</span>-&gt;products-&gt;categories()<span class="ot">,</span></span>
+<span>        ])<span class="ot">,</span> <span class="va">$status</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> create(<span class="dt">array</span> <span class="va">$input</span>)<span class="ot">:</span> <span class="cn">R</span>esponse</span>
+<span>    {</span>
+<span>        <span class="va">$data</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span>        <span class="cf">foreach</span> ([<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;stock&#39;</span><span class="ot">,</span> <span class="st">&#39;category_id&#39;</span>] <span class="kw">as</span> <span class="va">$key</span>) {</span>
+<span>            <span class="va">$value</span> <span class="op">=</span> <span class="va">$input</span>[<span class="va">$key</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>            <span class="va">$data</span>[<span class="va">$key</span>] <span class="op">=</span> <span class="fu">is_string</span>(<span class="va">$value</span>) <span class="ot">?</span> <span class="fu">trim</span>(<span class="va">$value</span>) <span class="ot">:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>        }</span>
+<span></span>
+<span>        <span class="va">$errors</span> <span class="op">=</span> <span class="va">$this</span>-&gt;validator-&gt;validate(<span class="va">$data</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">if</span> (<span class="op">!</span><span class="fu">array_key_exists</span>(<span class="va">$data</span>[<span class="st">&#39;category_id&#39;</span>]<span class="ot">,</span> <span class="va">$this</span>-&gt;products-&gt;categories())) {</span>
+<span>            <span class="va">$errors</span>[<span class="st">&#39;category_id&#39;</span>] <span class="op">=</span> <span class="st">&#39;សូមជ្រើសរើសប្រភេទ&#39;</span><span class="ot">;</span></span>
+<span>        }</span>
+<span>        <span class="cf">if</span> (<span class="va">$errors</span> <span class="op">!==</span> []) {</span>
+<span>            <span class="cf">return</span> <span class="va">$this</span>-&gt;form(<span class="va">$data</span><span class="ot">,</span> <span class="va">$errors</span><span class="ot">,</span> <span class="dv">422</span>)<span class="ot">;</span></span>
+<span>        }</span>
+<span></span>
+<span>        <span class="va">$this</span>-&gt;products-&gt;add(<span class="kw">new</span> <span class="cn">P</span>roduct(</span>
+<span>            <span class="kw">null</span><span class="ot">,</span></span>
+<span>            <span class="va">$data</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="va">$data</span>[<span class="st">&#39;price&#39;</span>]<span class="ot">,</span></span>
+<span>            (<span class="dt">int</span>) <span class="va">$data</span>[<span class="st">&#39;stock&#39;</span>]<span class="ot">,</span></span>
+<span>            (<span class="dt">int</span>) <span class="va">$data</span>[<span class="st">&#39;category_id&#39;</span>]<span class="ot">,</span></span>
+<span>        ))<span class="ot">;</span></span>
+<span>        <span class="cf">return</span> <span class="cn">R</span>esponse::redirect(<span class="st">&#39;/products&#39;</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<h3 id="view">View</h3>
+<div class="code"><div class="cap"><a href="../code/lesson14/templates/layout.html.twig" download>lesson14/templates/layout.html.twig</a></div>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode html"><code class="sourceCode html"><span><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">html</span> <span class="er">lang</span><span class="ot">=</span><span class="st">&quot;km&quot;</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">meta</span> <span class="er">charset</span><span class="ot">=</span><span class="st">&quot;UTF-8&quot;</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>{% block title %}ហាង{% endblock %}<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">nav</span><span class="dt">&gt;&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;/products&quot;</span><span class="dt">&gt;</span>ផលិតផល<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span> | <span class="dt">&lt;</span><span class="kw">a</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;/products/new&quot;</span><span class="dt">&gt;</span>បន្ថែម<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">main</span><span class="dt">&gt;</span>{% block content %}{% endblock %}<span class="dt">&lt;/</span><span class="kw">main</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/templates/list.html.twig" download>lesson14/templates/list.html.twig</a></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode html"><code class="sourceCode html"><span>{% extends &#39;layout.html.twig&#39; %}</span>
+<span>{% block title %}បញ្ជីផលិតផល{% endblock %}</span>
+<span>{% block content %}</span>
+<span><span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>ផលិតផល<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span>{% for p in products %}</span>
+<span>    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span>        {{ p.name }} - ${{ p.price }} ({{ categories[p.categoryId] }})</span>
+<span>        {% if not p.isAvailable %}<span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>អស់ស្តុក<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span>{% endif %}</span>
+<span>    <span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span>{% else %}</span>
+<span>    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>មិនទាន់មានផលិតផល<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span>{% endfor %}</span>
+<span><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span>{% endblock %}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/templates/form.html.twig" download>lesson14/templates/form.html.twig</a></div>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode html"><code class="sourceCode html"><span>{% extends &#39;layout.html.twig&#39; %}</span>
+<span>{% block title %}បន្ថែមផលិតផល{% endblock %}</span>
+<span>{% block content %}</span>
+<span><span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>បន្ថែមផលិតផល<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">form</span> <span class="er">method</span><span class="ot">=</span><span class="st">&quot;post&quot;</span> <span class="er">action</span><span class="ot">=</span><span class="st">&quot;/products&quot;</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;hidden&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;csrf&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;{{ csrf_token }}&quot;</span><span class="dt">&gt;</span></span>
+<span>    {% for key, label in {name: &#39;ឈ្មោះ&#39;, price: &#39;តម្លៃ&#39;, stock: &#39;ស្តុក&#39;} %}</span>
+<span>    <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span>        <span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;</span>{{ label }} <span class="dt">&lt;</span><span class="kw">input</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;{{ key }}&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;{{ data[key] ?? &#39;&#39; }}&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span>        <span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>{{ errors[key] ?? &#39;&#39; }}<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span>    {% endfor %}</span>
+<span>    <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span>        <span class="dt">&lt;</span><span class="kw">select</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;category_id&quot;</span><span class="dt">&gt;</span></span>
+<span>            <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;&quot;</span><span class="dt">&gt;</span>-- ប្រភេទ --<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span>            {% for id, name in categories %}</span>
+<span>            <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;{{ id }}&quot;</span> <span class="er">{{</span> <span class="er">(data.category_id</span> <span class="er">??</span> <span class="er">&#39;&#39;)</span> <span class="ot">=</span><span class="st">=</span> <span class="er">id</span> <span class="er">?</span> <span class="er">&#39;selected&#39;</span> <span class="er">}}</span><span class="dt">&gt;</span>{{ name }}<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span>            {% endfor %}</span>
+<span>        <span class="dt">&lt;/</span><span class="kw">select</span><span class="dt">&gt;</span></span>
+<span>        <span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>{{ errors.category_id ?? &#39;&#39; }}<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">button</span><span class="dt">&gt;</span>រក្សាទុក<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span>{% endblock %}</span></code></pre></div>
+</div>
+<h3 id="front-controller">Front controller</h3>
+<p>នេះជាកន្លែងតែមួយដែលបង្កើតវត្ថុ ហើយភ្ជាប់វាចូលគ្នា។</p>
+<div class="code"><div class="cap"><a href="../code/lesson14/public/index.php" download>lesson14/public/index.php</a></div>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../vendor/autoload.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">C</span>ontroller\<span class="cn">P</span>roductController<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">H</span>ttp\<span class="cn">R</span>esponse<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roductValidator<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">R</span>epository\<span class="cn">P</span>doProductRepository<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">T</span>wig\<span class="cn">E</span>nvironment<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">T</span>wig\<span class="cn">L</span>oader\<span class="cn">F</span>ilesystemLoader<span class="ot">;</span></span>
+<span></span>
+<span><span class="fu">session_start</span>([</span>
+<span>    <span class="st">&#39;cookie_httponly&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;cookie_samesite&#39;</span> =&gt; <span class="st">&#39;Lax&#39;</span><span class="ot">,</span></span>
+<span>    <span class="st">&#39;use_strict_mode&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span>])<span class="ot">;</span></span>
+<span><span class="va">$_SESSION</span>[<span class="st">&#39;csrf&#39;</span>] <span class="op">??=</span> <span class="fu">bin2hex</span>(<span class="fu">random_bytes</span>(<span class="dv">32</span>))<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">try</span> {</span>
+<span>    <span class="va">$pdo</span> <span class="op">=</span> <span class="kw">new</span> <span class="bu">PDO</span>(</span>
+<span>        <span class="fu">sprintf</span>(</span>
+<span>            <span class="st">&#39;mysql:host=%s;dbname=%s;charset=utf8mb4&#39;</span><span class="ot">,</span></span>
+<span>            <span class="fu">getenv</span>(<span class="st">&#39;DB_HOST&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;127.0.0.1&#39;</span><span class="ot">,</span></span>
+<span>            <span class="fu">getenv</span>(<span class="st">&#39;DB_NAME&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;shop&#39;</span></span>
+<span>        )<span class="ot">,</span></span>
+<span>        <span class="fu">getenv</span>(<span class="st">&#39;DB_USER&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;shop_app&#39;</span><span class="ot">,</span></span>
+<span>        <span class="fu">getenv</span>(<span class="st">&#39;DB_PASS&#39;</span>) <span class="ot">?:</span> <span class="st">&#39;&#39;</span><span class="ot">,</span></span>
+<span>        [<span class="bu">PDO</span>::<span class="cn">ATTR_EMULATE_PREPARES</span> =&gt; <span class="kw">false</span>]</span>
+<span>    )<span class="ot">;</span></span>
+<span>    <span class="va">$twig</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">E</span>nvironment(</span>
+<span>        <span class="kw">new</span> <span class="cn">F</span>ilesystemLoader(<span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../templates&#39;</span>)<span class="ot">,</span></span>
+<span>        [<span class="st">&#39;strict_variables&#39;</span> =&gt; <span class="kw">true</span>]</span>
+<span>    )<span class="ot">;</span></span>
+<span>    <span class="va">$twig</span>-&gt;addGlobal(<span class="st">&#39;csrf_token&#39;</span><span class="ot">,</span> <span class="va">$_SESSION</span>[<span class="st">&#39;csrf&#39;</span>])<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="va">$controller</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">P</span>roductController(</span>
+<span>        <span class="kw">new</span> <span class="cn">P</span>doProductRepository(<span class="va">$pdo</span>)<span class="ot">,</span></span>
+<span>        <span class="kw">new</span> <span class="cn">P</span>roductValidator()<span class="ot">,</span></span>
+<span>        <span class="va">$twig</span></span>
+<span>    )<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="va">$method</span> <span class="op">=</span> <span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>]<span class="ot">;</span></span>
+<span>    <span class="va">$path</span> <span class="op">=</span> <span class="fu">parse_url</span>(<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_URI&#39;</span>]<span class="ot">,</span> <span class="cn">PHP_URL_PATH</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$sent</span> <span class="op">=</span> <span class="va">$_POST</span>[<span class="st">&#39;csrf&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="va">$method</span> <span class="op">===</span> <span class="st">&#39;POST&#39;</span> <span class="op">&amp;&amp;</span> (<span class="op">!</span><span class="fu">is_string</span>(<span class="va">$sent</span>) <span class="op">||</span> <span class="op">!</span><span class="fu">hash_equals</span>(<span class="va">$_SESSION</span>[<span class="st">&#39;csrf&#39;</span>]<span class="ot">,</span> <span class="va">$sent</span>))) {</span>
+<span>        <span class="va">$response</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">R</span>esponse(<span class="st">&#39;សំណើមិនត្រឹមត្រូវ&#39;</span><span class="ot">,</span> <span class="dv">403</span>)<span class="ot">;</span></span>
+<span>    } <span class="cf">else</span> {</span>
+<span>        <span class="va">$response</span> <span class="op">=</span> <span class="cf">match</span> (<span class="st">&quot;</span><span class="va">$method</span><span class="st"> </span><span class="va">$path</span><span class="st">&quot;</span>) {</span>
+<span>            <span class="st">&#39;GET /&#39;</span> =&gt; <span class="cn">R</span>esponse::redirect(<span class="st">&#39;/products&#39;</span>)<span class="ot">,</span></span>
+<span>            <span class="st">&#39;GET /products&#39;</span> =&gt; <span class="va">$controller</span>-&gt;<span class="kw">list</span>()<span class="ot">,</span></span>
+<span>            <span class="st">&#39;GET /products/new&#39;</span> =&gt; <span class="va">$controller</span>-&gt;form()<span class="ot">,</span></span>
+<span>            <span class="st">&#39;POST /products&#39;</span> =&gt; <span class="va">$controller</span>-&gt;create(<span class="va">$_POST</span>)<span class="ot">,</span></span>
+<span>            <span class="cf">default</span> =&gt; <span class="kw">new</span> <span class="cn">R</span>esponse(<span class="st">&#39;រកទំព័រមិនឃើញ&#39;</span><span class="ot">,</span> <span class="dv">404</span>)<span class="ot">,</span></span>
+<span>        }<span class="ot">;</span></span>
+<span>    }</span>
+<span>} <span class="cf">catch</span> (<span class="bu">Throwable</span> <span class="va">$e</span>) {</span>
+<span>    <span class="fu">error_log</span>(<span class="dt">(string)</span> <span class="va">$e</span>)<span class="ot">;</span></span>
+<span>    <span class="va">$response</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">R</span>esponse(<span class="st">&#39;មានបញ្ហាបច្ចេកទេស&#39;</span><span class="ot">,</span> <span class="dv">500</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$response</span>-&gt;send()<span class="ot">;</span></span></code></pre></div>
+</div>
+<p>ដំណើរការ៖</p>
+<div class="code">
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span><span class="ex">composer</span> install</span>
+<span><span class="va">DB_PASS</span><span class="op">=</span><span class="st">&#39;...&#39;</span> <span class="ex">php</span> <span class="at">-S</span> localhost:8000 <span class="at">-t</span> public</span></code></pre></div>
+</div>
+<div class="note">
+<p>កម្មវិធីគំរូនេះផ្តោតលើ MVC ដូច្នេះវាគ្មានការចូលគណនី។ ក្នុងគម្រោងក្រុម
+ត្រូវបន្ថែមការពិនិត្យសិទ្ធិពីមេរៀនទី ១៣។</p>
+</div>
+<h2 id="s8">១៤.៦ តេស្តឯកតាដោយ PHPUnit</h2>
+<p><strong>តេស្តឯកតា</strong> (unit test) ពិនិត្យផ្នែកតូចមួយនៃកូដដោយស្វ័យប្រវត្តិ។
+ពេលកែកូដ គ្រាន់តែដំណើរការតេស្តម្តងទៀត នោះអ្នកដឹងភ្លាមថាមានអ្វីខូច។</p>
+<p>តេស្តនីមួយៗមាន ៣ ផ្នែក៖ <strong>Arrange</strong> (រៀបចំ),
+<strong>Act</strong> (ធ្វើ) និង <strong>Assert</strong> (ពិនិត្យ)។</p>
+<div class="code"><div class="cap"><a href="../code/lesson14/phpunit.xml" download>lesson14/phpunit.xml</a></div>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">&quot;1.0&quot;</span><span class="ot"> encoding=</span><span class="st">&quot;UTF-8&quot;</span><span class="fu">?&gt;</span></span>
+<span>&lt;<span class="kw">phpunit</span><span class="ot"> bootstrap=</span><span class="st">&quot;vendor/autoload.php&quot;</span><span class="ot"> colors=</span><span class="st">&quot;true&quot;</span><span class="ot"> cacheDirectory=</span><span class="st">&quot;.phpunit.cache&quot;</span>&gt;</span>
+<span>    &lt;<span class="kw">testsuites</span>&gt;</span>
+<span>        &lt;<span class="kw">testsuite</span><span class="ot"> name=</span><span class="st">&quot;unit&quot;</span>&gt;</span>
+<span>            &lt;<span class="kw">directory</span>&gt;tests&lt;/<span class="kw">directory</span>&gt;</span>
+<span>        &lt;/<span class="kw">testsuite</span>&gt;</span>
+<span>    &lt;/<span class="kw">testsuites</span>&gt;</span>
+<span>&lt;/<span class="kw">phpunit</span>&gt;</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/tests/ProductValidatorTest.php" download>lesson14/tests/ProductValidatorTest.php</a></div>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">T</span>ests<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roductValidator<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">P</span>HPUnit\<span class="cn">F</span>ramework\<span class="cn">A</span>ttributes\<span class="cn">D</span>ataProvider<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">P</span>HPUnit\<span class="cn">F</span>ramework\<span class="cn">T</span>estCase<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>roductValidatorTest <span class="kw">extends</span> <span class="cn">T</span>estCase</span>
+<span>{</span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> testAcceptsValidProduct()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$validator</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">P</span>roductValidator()<span class="ot">;</span>                                      <span class="co">// Arrange</span></span>
+<span>        <span class="va">$errors</span> <span class="op">=</span> <span class="va">$validator</span>-&gt;validate([<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;ក្តារចុច&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;15.50&#39;</span><span class="ot">,</span> <span class="st">&#39;stock&#39;</span> =&gt; <span class="st">&#39;3&#39;</span>])<span class="ot">;</span> <span class="co">// Act</span></span>
+<span>        <span class="kw">self</span>::assertSame([]<span class="ot">,</span> <span class="va">$errors</span>)<span class="ot">;</span>                                            <span class="co">// Assert</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="at">#[</span><span class="cn">D</span>ataProvider(<span class="st">&#39;invalidPrices&#39;</span>)<span class="at">]</span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> testRejectsInvalidPrice(<span class="dt">string</span> <span class="va">$price</span>)<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$errors</span> <span class="op">=</span> (<span class="kw">new</span> <span class="cn">P</span>roductValidator())-&gt;validate([<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;A&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$price</span><span class="ot">,</span> <span class="st">&#39;stock&#39;</span> =&gt; <span class="st">&#39;1&#39;</span>])<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertArrayHasKey(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="va">$errors</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">function</span> invalidPrices()<span class="ot">:</span> <span class="dt">array</span></span>
+<span>    {</span>
+<span>        <span class="cf">return</span> [</span>
+<span>            <span class="st">&#39;empty&#39;</span> =&gt; [<span class="st">&#39;&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="st">&#39;negative&#39;</span> =&gt; [<span class="st">&#39;-5&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="st">&#39;text&#39;</span> =&gt; [<span class="st">&#39;abc&#39;</span>]<span class="ot">,</span></span>
+<span>            <span class="st">&#39;three decimals&#39;</span> =&gt; [<span class="st">&#39;1.234&#39;</span>]<span class="ot">,</span></span>
+<span>        ]<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson14/tests/ProductControllerTest.php" download>lesson14/tests/ProductControllerTest.php</a></div>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">namespace</span> <span class="cn">T</span>ests<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">C</span>ontroller\<span class="cn">P</span>roductController<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roduct<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">M</span>odel\<span class="cn">P</span>roductValidator<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">A</span>pp\<span class="cn">R</span>epository\<span class="cn">I</span>nMemoryProductRepository<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">P</span>HPUnit\<span class="cn">F</span>ramework\<span class="cn">T</span>estCase<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">T</span>wig\<span class="cn">E</span>nvironment<span class="ot">;</span></span>
+<span><span class="kw">use</span> <span class="cn">T</span>wig\<span class="cn">L</span>oader\<span class="cn">F</span>ilesystemLoader<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">final</span> <span class="kw">class</span> <span class="cn">P</span>roductControllerTest <span class="kw">extends</span> <span class="cn">T</span>estCase</span>
+<span>{</span>
+<span>    <span class="kw">private</span> <span class="cn">I</span>nMemoryProductRepository <span class="va">$repo</span><span class="ot">;</span></span>
+<span>    <span class="kw">private</span> <span class="cn">P</span>roductController <span class="va">$controller</span><span class="ot">;</span></span>
+<span></span>
+<span>    <span class="kw">protected</span> <span class="kw">function</span> setUp()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$twig</span> <span class="op">=</span> <span class="kw">new</span> <span class="cn">E</span>nvironment(<span class="kw">new</span> <span class="cn">F</span>ilesystemLoader(<span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/../templates&#39;</span>))<span class="ot">;</span></span>
+<span>        <span class="va">$twig</span>-&gt;addGlobal(<span class="st">&#39;csrf_token&#39;</span><span class="ot">,</span> <span class="st">&#39;test&#39;</span>)<span class="ot">;</span></span>
+<span>        <span class="va">$this</span>-&gt;repo <span class="op">=</span> <span class="kw">new</span> <span class="cn">I</span>nMemoryProductRepository()<span class="ot">;</span></span>
+<span>        <span class="va">$this</span>-&gt;controller <span class="op">=</span> <span class="kw">new</span> <span class="cn">P</span>roductController(<span class="va">$this</span>-&gt;repo<span class="ot">,</span> <span class="kw">new</span> <span class="cn">P</span>roductValidator()<span class="ot">,</span> <span class="va">$twig</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> testCreateSavesProductAndRedirects()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$response</span> <span class="op">=</span> <span class="va">$this</span>-&gt;controller-&gt;create([</span>
+<span>            <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Mouse&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;8.50&#39;</span><span class="ot">,</span> <span class="st">&#39;stock&#39;</span> =&gt; <span class="st">&#39;5&#39;</span><span class="ot">,</span> <span class="st">&#39;category_id&#39;</span> =&gt; <span class="st">&#39;1&#39;</span><span class="ot">,</span></span>
+<span>        ])<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertSame(<span class="dv">303</span><span class="ot">,</span> <span class="va">$response</span>-&gt;status)<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertCount(<span class="dv">1</span><span class="ot">,</span> <span class="va">$this</span>-&gt;repo-&gt;all())<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> testInvalidInputIsNotSaved()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$response</span> <span class="op">=</span> <span class="va">$this</span>-&gt;controller-&gt;create([<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;&#39;</span>])<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertSame(<span class="dv">422</span><span class="ot">,</span> <span class="va">$response</span>-&gt;status)<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertCount(<span class="dv">0</span><span class="ot">,</span> <span class="va">$this</span>-&gt;repo-&gt;all())<span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="kw">public</span> <span class="kw">function</span> testListEscapesHtml()<span class="ot">:</span> <span class="dt">void</span></span>
+<span>    {</span>
+<span>        <span class="va">$this</span>-&gt;repo-&gt;add(<span class="kw">new</span> <span class="cn">P</span>roduct(<span class="dv">1</span><span class="ot">,</span> <span class="st">&#39;&lt;script&gt;x&lt;/script&gt;&#39;</span><span class="ot">,</span> <span class="st">&#39;1.00&#39;</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">1</span>))<span class="ot">;</span></span>
+<span>        <span class="va">$html</span> <span class="op">=</span> <span class="va">$this</span>-&gt;controller-&gt;<span class="kw">list</span>()-&gt;body<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertStringNotContainsString(<span class="st">&#39;&lt;script&gt;&#39;</span><span class="ot">,</span> <span class="va">$html</span>)<span class="ot">;</span></span>
+<span>        <span class="kw">self</span>::assertStringContainsString(<span class="st">&#39;&amp;lt;script&amp;gt;&#39;</span><span class="ot">,</span> <span class="va">$html</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span></code></pre></div>
+</div>
+<p>ដំណើរការ <code>vendor/bin/phpunit</code>៖</p>
+<div class="code">
+<pre class="text"><code>OK (8 tests, 11 assertions)</code></pre>
+</div>
+<p>តេស្តទាំងនេះមិនត្រូវការ MySQL ទេ។ នេះជាផលប្រយោជន៍ផ្ទាល់នៃ DI និង interface។</p>
+<p><strong>អ្វីគួរធ្វើតេស្ត?</strong> ច្បាប់អាជីវកម្ម ករណីព្រំដែន (0, ទទេ, អតិបរមា)
+និងកំហុសដែលធ្លាប់កើត។ មិនចាំបាច់ធ្វើតេស្ត getter សាមញ្ញទេ។</p>
+<h2 id="s9">លំហាត់</h2>
+<ol type="1">
+<li>បន្ថែមមុខងារកែ និងលុបទៅកម្មវិធី MVC។</li>
+<li>សរសេរតេស្ត ៣ បន្ថែមសម្រាប់ស្តុក៖ <code>0</code>, <code>-1</code> និង
+<code>1.5</code>។</li>
+<li>បំបែកគម្រោងក្រុមតាម MVC ហើយសរសេរតេស្តយ៉ាងតិច ៥។</li>
+</ol>
+<h2 id="s10">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>SQL គួរនៅផ្នែកណានៃ MVC?</li>
+<li>DI ជួយការធ្វើតេស្តដូចម្តេច?</li>
+<li>ហេតុអ្វី Singleton អាចជាបញ្ហា?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>Model ជាពិសេសក្នុង repository។</li>
+<li>យើងអាចបញ្ជូនវត្ថុជំនួស ដូចជា <code>InMemoryProductRepository</code>
+ដោយមិនត្រូវការមូលដ្ឋានទិន្នន័យ។</li>
+<li>វាជាស្ថានភាពសកល លាក់ភាពអាស្រ័យ ហើយធ្វើឱ្យតេស្តប៉ះពាល់គ្នា។</li>
+</ol>
+<p><strong>ចម្លើយលំហាត់ ២៖</strong> <code>0</code> ត្រឹមត្រូវ។ <code>-1</code>
+និង <code>1.5</code> ត្រូវមានកំហុស <code>stock</code>។</p>
+</div>
+</details>
+<h2 id="s11">សង្ខេប</h2>
+<ul>
+<li>MVC ផ្តល់ទីតាំងច្បាស់លាស់ដល់កូដនីមួយៗ។</li>
+<li>DI និង interface ធ្វើឱ្យកូដងាយផ្លាស់ប្តូរ និងងាយសាកល្បង។</li>
+<li>តេស្តស្វ័យប្រវត្តិផ្តល់ទំនុកចិត្តពេលកែកូដ។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ២១, ២២; Zandstra ភាគ ១ ជំពូក ៧,
+៨, ៩; ភាគ ២ ជំពូក ៣, ៧; Wenz និង Hauser ជំពូក ៣៦។</p>
+<div class="pager"><a class="btn" href="lesson-13.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="14">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-15.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

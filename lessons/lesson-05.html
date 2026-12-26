@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេរៀនទី ៥៖ HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</title>
+<meta name="description" content="មេរៀនទី ៥៖ HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5aa6'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
+<header><button id="menu" type="button" aria-expanded="false" aria-controls="side">មេរៀន</button><a class="brand" href="../index.html">PHP និង MySQL</a><a class="hide" href="../syllabus.html">មាតិកា</a><a class="hide" href="../downloads/php-mysql-course.docx" download>Word</a><a href="../downloads/php-mysql-course.pdf">PDF</a></header>
+<div class="layout"><nav class="side" id="side" aria-label="មេរៀន"><ol><li><a href="../syllabus.html">មាតិកាមុខវិជ្ជា</a></li><li><a data-lesson="1" href="../lessons/lesson-01.html">១. សេចក្តីផ្តើមអំពី PHP និងបរិស្ថានការងារ</a></li><li><a data-lesson="2" href="../lessons/lesson-02.html">២. ប្រភេទទិន្នន័យ និងខ្សែអក្សរ</a></li><li><a data-lesson="3" href="../lessons/lesson-03.html">៣. លក្ខខណ្ឌ និងរង្វិលជុំ</a></li><li><a data-lesson="4" href="../lessons/lesson-04.html">៤. អនុគមន៍ និងអារេ</a></li><li><a data-lesson="5" href="../lessons/lesson-05.html" aria-current=page>៥. HTTP ទម្រង់វេប និងការពិនិត្យទិន្នន័យ</a><ol><li><a href="#s1">វត្ថុបំណង</a></li><li><a href="#s2">៥.១ សំណើ និងចម្លើយ HTTP</a></li><li><a href="#s3">៥.២ GET និង POST</a></li><li><a href="#s4">៥.៣ ទម្រង់ដំបូង</a></li><li><a href="#s5">៥.៤ ការបញ្ចេញទិន្នន័យដោយសុវត្ថិភាព</a></li><li><a href="#s6">៥.៥ ធាតុទម្រង់ផ្សេងៗ</a></li><li><a href="#s7">៥.៦ ការពិនិត្យទិន្នន័យ</a></li><li><a href="#s8">៥.៧ Postback និង PRG</a></li><li><a href="#s9">អនុវត្ត៖ ទម្រង់ចុះឈ្មោះវគ្គសិក្សា</a></li><li><a href="#s10">លំហាត់</a></li><li><a href="#s11">សំណួរពិនិត្យការយល់ដឹង</a></li><li><a href="#s12">សង្ខេប</a></li></ol></li><li><a data-lesson="6" href="../lessons/lesson-06.html">៦. ឯកសារ JSON និងការផ្ទុកឯកសារឡើង</a></li><li><a data-lesson="7" href="../lessons/lesson-07.html">៧. Cookie, session និងរចនាសម្ព័ន្ធកម្មវិធីវេប</a></li><li><a data-lesson="8" href="../lessons/lesson-08.html">៨. ប្រឡងពាក់កណ្តាលឆមាស និង Git</a></li><li><a data-lesson="9" href="../lessons/lesson-09.html">៩. OOP ភាគ ១ — ថ្នាក់ វត្ថុ និងការបន្តពូជ</a></li><li><a data-lesson="10" href="../lessons/lesson-10.html">១០. OOP ភាគ ២ — Interface, trait, exception និង Composer</a></li><li><a data-lesson="11" href="../lessons/lesson-11.html">១១. ការរចនាមូលដ្ឋានទិន្នន័យ និង SQL</a></li><li><a data-lesson="12" href="../lessons/lesson-12.html">១២. PDO និងប្រតិបត្តិការ CRUD</a></li><li><a data-lesson="13" href="../lessons/lesson-13.html">១៣. ការផ្ទៀងផ្ទាត់អ្នកប្រើ និងសុវត្ថិភាពវេប</a></li><li><a data-lesson="14" href="../lessons/lesson-14.html">១៤. MVC លំនាំរចនា និងការធ្វើតេស្ត</a></li><li><a data-lesson="15" href="../lessons/lesson-15.html">១៥. បទបង្ហាញគម្រោង និងរំឭកមេរៀន</a></li></ol></nav><main id="main">
+<h1 id="មរនទ-៥-http-ទមរងវប-នងករពនតយទនននយ">មេរៀនទី ៥៖ HTTP ទម្រង់វេប
+និងការពិនិត្យទិន្នន័យ</h1>
+<h2 id="s1">វត្ថុបំណង</h2>
+<p>ក្រោយបញ្ចប់មេរៀននេះ និស្សិតអាច៖</p>
+<ul>
+<li>ពន្យល់សំណើ និងចម្លើយ HTTP និងកូដស្ថានភាពសំខាន់ៗ</li>
+<li>ជ្រើសរើសរវាង GET និង POST បានត្រឹមត្រូវ</li>
+<li>ទទួល និងពិនិត្យទិន្នន័យពីទម្រង់</li>
+<li>បង្ហាញកំហុស ដោយរក្សាតម្លៃដែលអ្នកប្រើបានបញ្ចូល</li>
+</ul>
+<h2 id="s2">៥.១ សំណើ និងចម្លើយ HTTP</h2>
+<p><strong>HTTP</strong> ជាច្បាប់សន្ទនារវាងកម្មវិធីរុករក និងម៉ាស៊ីនមេ។
+សំណើមួយមានរាងដូចនេះ៖</p>
+<div class="code">
+<pre class="text"><code>POST /register.php HTTP/1.1
+Host: localhost:8000
+Content-Type: application/x-www-form-urlencoded
+
+name=Sokha&amp;age=20</code></pre>
+</div>
+<p>ចម្លើយមានរាងដូចនេះ៖</p>
+<div class="code">
+<pre class="text"><code>HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;...&lt;/html&gt;</code></pre>
+</div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>កូដ</th>
+<th>ន័យ</th>
+<th>ពេលប្រើ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>200</td>
+<td>ជោគជ័យ</td>
+<td>ទំព័រធម្មតា</td>
+</tr>
+<tr class="even">
+<td>302 / 303</td>
+<td>បញ្ជូនបន្តទៅអាសយដ្ឋានផ្សេង</td>
+<td>ក្រោយរក្សាទុកទិន្នន័យ</td>
+</tr>
+<tr class="odd">
+<td>400</td>
+<td>សំណើមិនត្រឹមត្រូវ</td>
+<td>ទិន្នន័យខូច</td>
+</tr>
+<tr class="even">
+<td>403</td>
+<td>គ្មានសិទ្ធិ</td>
+<td>អ្នកប្រើមិនមែនអ្នកគ្រប់គ្រង</td>
+</tr>
+<tr class="odd">
+<td>404</td>
+<td>រកមិនឃើញ</td>
+<td>គ្មានផលិតផលលេខនេះ</td>
+</tr>
+<tr class="even">
+<td>500</td>
+<td>ម៉ាស៊ីនមេមានកំហុស</td>
+<td>កូដខូច</td>
+</tr>
+</tbody>
+</table></div>
+<p>បើកឧបករណ៍អភិវឌ្ឍន៍ក្នុងកម្មវិធីរុករក (<code>F12</code>) រួចចូលផ្ទាំង
+<strong>Network</strong> ដើម្បីមើលសំណើពិតៗ។</p>
+<h2 id="s3">៥.២ GET និង POST</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>លក្ខណៈ</th>
+<th>GET</th>
+<th>POST</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ទីតាំងទិន្នន័យ</td>
+<td>ក្នុង URL ក្រោយសញ្ញា <code>?</code></td>
+<td>ក្នុងតួសំណើ</td>
+</tr>
+<tr class="even">
+<td>អាចចំណាំ (bookmark)</td>
+<td>បាន</td>
+<td>មិនបាន</td>
+</tr>
+<tr class="odd">
+<td>សម្រាប់</td>
+<td>អាន ស្វែងរក ច្រោះ</td>
+<td>បង្កើត កែ លុប</td>
+</tr>
+<tr class="even">
+<td>អថេរ PHP</td>
+<td><code>$_GET</code></td>
+<td><code>$_POST</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ច្បាប់សំខាន់៖</strong> សំណើដែលកែប្រែទិន្នន័យត្រូវប្រើ POST។
+បើអ្នកដាក់ការលុបក្នុងតំណ GET កម្មវិធីស្វែងរក
+ឬកម្មវិធីរុករកដែលបើកតំណជាមុនអាចលុបទិន្នន័យដោយចៃដន្យ។</p>
+<p>POST មិនមែនជាការអ៊ិនគ្រីបទេ។ ការការពារទិន្នន័យពេលបញ្ជូនត្រូវការ
+<strong>HTTPS</strong>។</p>
+<h2 id="s4">៥.៣ ទម្រង់ដំបូង</h2>
+<div class="code"><div class="cap"><a href="../code/lesson05/search.php" download>lesson05/search.php</a></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="va">$keyword</span> <span class="op">=</span> <span class="fu">trim</span>(<span class="va">$_GET</span>[<span class="st">&#39;q&#39;</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span>)<span class="ot">;</span></span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;&lt;</span>title<span class="op">&gt;</span>ស្វែងរក<span class="op">&lt;/</span>title<span class="op">&gt;&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;get&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>label <span class="cf">for</span><span class="op">=</span><span class="st">&quot;q&quot;</span><span class="op">&gt;</span>ពាក្យស្វែងរក<span class="op">&lt;/</span>label<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>input id<span class="op">=</span><span class="st">&quot;q&quot;</span> name<span class="op">=</span><span class="st">&quot;q&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= htmlspecialchars(</span><span class="va">$keyword</span><span class="st">) ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>button<span class="op">&gt;</span>ស្វែងរក<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="va">$keyword</span> <span class="op">!==</span> <span class="st">&#39;&#39;</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>អ្នកបានស្វែងរក៖ <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="fu">htmlspecialchars</span>(<span class="va">$keyword</span>) <span class="kw">?&gt;</span><span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<ul>
+<li>គុណលក្ខណៈ <code>name="q"</code> កំណត់កូនសោក្នុង <code>$_GET</code>។ បើគ្មាន
+<code>name</code> តម្លៃមិនត្រូវបានផ្ញើទេ។</li>
+<li><code>?? ''</code> ការពារការព្រមានពេលបើកទំព័រលើកដំបូង។</li>
+<li>បើគ្មាន <code>action</code> ទម្រង់ផ្ញើមកទំព័រខ្លួនឯង។</li>
+</ul>
+<h2 id="s5">៥.៤ ការបញ្ចេញទិន្នន័យដោយសុវត្ថិភាព</h2>
+<p>សាកគិត៖ បើអ្នកប្រើវាយ <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>
+ក្នុងប្រអប់ស្វែងរក ហើយយើងបញ្ចេញវាដោយផ្ទាល់ កម្មវិធីរុករកនឹងដំណើរការកូដនោះ។
+នេះជាការវាយប្រហារ <strong>XSS</strong> (Cross-Site Scripting)។</p>
+<p><code>htmlspecialchars()</code> បម្លែងសញ្ញាពិសេសឱ្យទៅជាអត្ថបទធម្មតា៖</p>
+<div class="code">
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">echo</span> <span class="fu">htmlspecialchars</span>(<span class="st">&#39;&lt;b&gt;&quot;Hi&quot;&lt;/b&gt;&#39;</span>)<span class="ot">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>&amp;lt;b&amp;gt;&amp;quot;Hi&amp;quot;&amp;lt;/b&amp;gt;</code></pre>
+</div>
+<div class="warn">
+<p><strong>ច្បាប់មាស៖</strong> ពិនិត្យទិន្នន័យពេល<strong>ទទួល</strong> ហើយប្រើ
+<code>htmlspecialchars()</code> ពេល<strong>បញ្ចេញ</strong>ទៅ HTML។
+ធ្វើបែបនេះចំពោះទិន្នន័យគ្រប់ប្រភព រួមទាំងទិន្នន័យពីមូលដ្ឋានទិន្នន័យ។</p>
+</div>
+<h2 id="s6">៥.៥ ធាតុទម្រង់ផ្សេងៗ</h2>
+<div class="code">
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode html"><code class="sourceCode html"><span><span class="co">&lt;!-- ជ្រើសមួយ៖ name ដូចគ្នា value ខុសគ្នា --&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;radio&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;gender&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;f&quot;</span><span class="dt">&gt;</span> ស្រី<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;radio&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;gender&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;m&quot;</span><span class="dt">&gt;</span> ប្រុស<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span></span>
+<span><span class="co">&lt;!-- ជ្រើសច្រើន៖ name មាន [] ដើម្បីទទួលជាអារេ --&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;checkbox&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;skills[]&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;php&quot;</span><span class="dt">&gt;</span> PHP<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">input</span> <span class="er">type</span><span class="ot">=</span><span class="st">&quot;checkbox&quot;</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;skills[]&quot;</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;sql&quot;</span><span class="dt">&gt;</span> SQL<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
+<span></span>
+<span><span class="dt">&lt;</span><span class="kw">select</span> <span class="er">name</span><span class="ot">=</span><span class="st">&quot;year&quot;</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;2&quot;</span><span class="dt">&gt;</span>ឆ្នាំទី ២<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span>    <span class="dt">&lt;</span><span class="kw">option</span> <span class="er">value</span><span class="ot">=</span><span class="st">&quot;3&quot;</span><span class="dt">&gt;</span>ឆ្នាំទី ៣<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span><span class="dt">&lt;/</span><span class="kw">select</span><span class="dt">&gt;</span></span></code></pre></div>
+</div>
+<p>បើគ្មាន checkbox ណាត្រូវបានធីក <code>$_POST['skills']</code> មិនមានទេ។
+ដូច្នេះសរសេរ <code>$_POST['skills'] ?? []</code>។</p>
+<h2 id="s7">៥.៦ ការពិនិត្យទិន្នន័យ</h2>
+<p><strong>ការពិនិត្យ</strong> (validation) សួរថា “តើទិន្នន័យនេះទទួលយកបានឬទេ?”។
+គុណលក្ខណៈ HTML ដូចជា <code>required</code> ជួយអ្នកប្រើ
+ប៉ុន្តែអ្នកវាយប្រហារអាចរំលងវាបាន។ ការពិនិត្យលើម៉ាស៊ីនមេទើបជាការការពារពិត។</p>
+<div class="code">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">filter_var</span>(<span class="st">&#39;sokha@example.com&#39;</span><span class="ot">,</span> <span class="cn">FILTER_VALIDATE_EMAIL</span>))<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">filter_var</span>(<span class="st">&#39;sokha@&#39;</span><span class="ot">,</span> <span class="cn">FILTER_VALIDATE_EMAIL</span>))<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">filter_var</span>(<span class="st">&#39;20&#39;</span><span class="ot">,</span> <span class="cn">FILTER_VALIDATE_INT</span><span class="ot">,</span> [</span>
+<span>    <span class="st">&#39;options&#39;</span> =&gt; [<span class="st">&#39;min_range&#39;</span> =&gt; <span class="dv">17</span><span class="ot">,</span> <span class="st">&#39;max_range&#39;</span> =&gt; <span class="dv">60</span>]<span class="ot">,</span></span>
+<span>]))<span class="ot">;</span></span>
+<span><span class="fu">var_dump</span>(<span class="fu">filter_var</span>(<span class="st">&#39;0&#39;</span><span class="ot">,</span> <span class="cn">FILTER_VALIDATE_INT</span>))<span class="ot">;</span></span></code></pre></div>
+</div>
+<div class="code out"><div class="cap">លទ្ធផល</div>
+<pre class="output"><code>string(17) &quot;sokha@example.com&quot;
+bool(false)
+int(20)
+int(0)</code></pre>
+</div>
+<p>ពេលបរាជ័យ លទ្ធផលជា <code>false</code>។ ត្រូវប្រៀបធៀបដោយ
+<code>=== false</code> ព្រោះ <code>0</code> ជាចំនួនគត់ត្រឹមត្រូវ តែចាត់ទុកជា
+<code>false</code> ក្នុង <code>if</code>។</p>
+<p><code>filter_input(INPUT_POST, 'age', FILTER_VALIDATE_INT)</code>
+ធ្វើការដូចគ្នា ដោយអានពីសំណើផ្ទាល់។ វាឱ្យ <code>null</code> ពេលគ្មានកូនសោនោះ និង
+<code>false</code> ពេលតម្លៃមិនត្រឹមត្រូវ។</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ប្រភេទពិនិត្យ</th>
+<th>ឧទាហរណ៍</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ចាំបាច់</td>
+<td><code>trim($name) === ''</code></td>
+</tr>
+<tr class="even">
+<td>ប្រវែង</td>
+<td><code>mb_strlen($name) &gt; 100</code></td>
+</tr>
+<tr class="odd">
+<td>ទម្រង់</td>
+<td><code>FILTER_VALIDATE_EMAIL</code> ឬ <code>preg_match()</code></td>
+</tr>
+<tr class="even">
+<td>ចន្លោះតម្លៃ</td>
+<td><code>min_range</code>, <code>max_range</code></td>
+</tr>
+<tr class="odd">
+<td>បញ្ជីអនុញ្ញាត</td>
+<td><code>in_array($year, ['2', '3'], true)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>សម្រាប់ <code>select</code> និង <code>radio</code>
+ត្រូវពិនិត្យជាមួយបញ្ជីអនុញ្ញាតជានិច្ច ព្រោះអ្នកប្រើអាចផ្ញើតម្លៃផ្សេងបាន។</p>
+<h2 id="s8">៥.៧ Postback និង PRG</h2>
+<p><strong>Postback</strong> ជាទំព័រតែមួយដែលបង្ហាញ និងទទួលទម្រង់។ លំហូរកូដ៖</p>
+<ol type="1">
+<li>កំណត់តម្លៃលំនាំដើម និងអារេ <code>$errors</code> ទទេ។</li>
+<li>បើសំណើជា POST៖ អានទិន្នន័យ ហើយពិនិត្យ។</li>
+<li>បើគ្មានកំហុស៖ រក្សាទុក ហើយ<strong>បញ្ជូនបន្ត</strong> (redirect)។</li>
+<li>បើមានកំហុស៖ បង្ហាញទម្រង់ម្តងទៀត ជាមួយតម្លៃចាស់ និងសារកំហុស។</li>
+</ol>
+<p>ជំហានទី ៣ ហៅថា <strong>Post/Redirect/Get (PRG)</strong>។
+វាការពារកុំឱ្យទិន្នន័យត្រូវបានផ្ញើម្តងទៀតពេលអ្នកប្រើចុច Refresh។</p>
+<h2 id="s9">អនុវត្ត៖ ទម្រង់ចុះឈ្មោះវគ្គសិក្សា</h2>
+<p><strong>គោលដៅ៖</strong> បង្កើតទម្រង់ដែលពិនិត្យឈ្មោះ អ៊ីមែល អាយុ និងឆ្នាំសិក្សា។
+បំបែកការពិនិត្យជាអនុគមន៍ ដើម្បីងាយសាកល្បង។</p>
+<div class="code"><div class="cap"><a href="../code/lesson05/validate.php" download>lesson05/validate.php</a></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">const</span> <span class="cn">YEARS</span> <span class="op">=</span> [<span class="st">&#39;1&#39;</span> =&gt; <span class="st">&#39;ឆ្នាំទី ១&#39;</span><span class="ot">,</span> <span class="st">&#39;2&#39;</span> =&gt; <span class="st">&#39;ឆ្នាំទី ២&#39;</span><span class="ot">,</span> <span class="st">&#39;3&#39;</span> =&gt; <span class="st">&#39;ឆ្នាំទី ៣&#39;</span><span class="ot">,</span> <span class="st">&#39;4&#39;</span> =&gt; <span class="st">&#39;ឆ្នាំទី ៤&#39;</span>]<span class="ot">;</span></span>
+<span></span>
+<span><span class="co">/** អានទិន្នន័យជាខ្សែអក្សរ ទោះអ្នកប្រើផ្ញើអារេក៏ដោយ */</span></span>
+<span><span class="kw">function</span> field(<span class="dt">array</span> <span class="va">$source</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$key</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="va">$value</span> <span class="op">=</span> <span class="va">$source</span>[<span class="va">$key</span>] <span class="op">??</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>    <span class="cf">return</span> <span class="fu">is_string</span>(<span class="va">$value</span>) <span class="ot">?</span> <span class="fu">trim</span>(<span class="va">$value</span>) <span class="ot">:</span> <span class="st">&#39;&#39;</span><span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="co">/** </span><span class="an">@return</span><span class="co"> array</span><span class="kw">&lt;string</span><span class="ot">,string</span><span class="kw">&gt;</span><span class="co"> កូនសោជាឈ្មោះប្រអប់ តម្លៃជាសារកំហុស */</span></span>
+<span><span class="kw">function</span> validateRegistration(<span class="dt">array</span> <span class="va">$data</span>)<span class="ot">:</span> <span class="dt">array</span></span>
+<span>{</span>
+<span>    <span class="va">$errors</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="va">$data</span>[<span class="st">&#39;name&#39;</span>] <span class="op">===</span> <span class="st">&#39;&#39;</span>) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;name&#39;</span>] <span class="op">=</span> <span class="st">&#39;សូមបញ្ចូលឈ្មោះ&#39;</span><span class="ot">;</span></span>
+<span>    } <span class="cf">elseif</span> (<span class="fu">mb_strlen</span>(<span class="va">$data</span>[<span class="st">&#39;name&#39;</span>]) <span class="op">&gt;</span> <span class="dv">100</span>) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;name&#39;</span>] <span class="op">=</span> <span class="st">&#39;ឈ្មោះវែងពេក (អតិបរមា ១០០ តួ)&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="fu">filter_var</span>(<span class="va">$data</span>[<span class="st">&#39;email&#39;</span>]<span class="ot">,</span> <span class="cn">FILTER_VALIDATE_EMAIL</span>) <span class="op">===</span> <span class="kw">false</span>) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;email&#39;</span>] <span class="op">=</span> <span class="st">&#39;អ៊ីមែលមិនត្រឹមត្រូវ&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="va">$range</span> <span class="op">=</span> [<span class="st">&#39;options&#39;</span> =&gt; [<span class="st">&#39;min_range&#39;</span> =&gt; <span class="dv">16</span><span class="ot">,</span> <span class="st">&#39;max_range&#39;</span> =&gt; <span class="dv">80</span>]]<span class="ot">;</span></span>
+<span>    <span class="cf">if</span> (<span class="fu">filter_var</span>(<span class="va">$data</span>[<span class="st">&#39;age&#39;</span>]<span class="ot">,</span> <span class="cn">FILTER_VALIDATE_INT</span><span class="ot">,</span> <span class="va">$range</span>) <span class="op">===</span> <span class="kw">false</span>) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;age&#39;</span>] <span class="op">=</span> <span class="st">&#39;អាយុត្រូវជាចំនួនគត់ពី ១៦ ដល់ ៨០&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="op">!</span><span class="fu">array_key_exists</span>(<span class="va">$data</span>[<span class="st">&#39;year&#39;</span>]<span class="ot">,</span> <span class="cn">YEARS</span>)) {</span>
+<span>        <span class="va">$errors</span>[<span class="st">&#39;year&#39;</span>] <span class="op">=</span> <span class="st">&#39;សូមជ្រើសរើសឆ្នាំសិក្សា&#39;</span><span class="ot">;</span></span>
+<span>    }</span>
+<span></span>
+<span>    <span class="cf">return</span> <span class="va">$errors</span><span class="ot">;</span></span>
+<span>}</span></code></pre></div>
+</div>
+<div class="code"><div class="cap"><a href="../code/lesson05/register.php" download>lesson05/register.php</a></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span><span class="kw">&lt;?php</span></span>
+<span><span class="kw">declare</span>(strict_types<span class="op">=</span><span class="dv">1</span>)<span class="ot">;</span></span>
+<span><span class="kw">require_once</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&#39;/validate.php&#39;</span><span class="ot">;</span></span>
+<span></span>
+<span><span class="kw">function</span> e(<span class="dt">string</span> <span class="va">$text</span>)<span class="ot">:</span> <span class="dt">string</span></span>
+<span>{</span>
+<span>    <span class="cf">return</span> <span class="fu">htmlspecialchars</span>(<span class="va">$text</span><span class="ot">,</span> <span class="cn">ENT_QUOTES</span><span class="ot">,</span> <span class="st">&#39;UTF-8&#39;</span>)<span class="ot">;</span></span>
+<span>}</span>
+<span></span>
+<span><span class="va">$data</span> <span class="op">=</span> [<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="st">&#39;age&#39;</span> =&gt; <span class="st">&#39;&#39;</span><span class="ot">,</span> <span class="st">&#39;year&#39;</span> =&gt; <span class="st">&#39;&#39;</span>]<span class="ot">;</span></span>
+<span><span class="va">$errors</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span></span>
+<span><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&#39;REQUEST_METHOD&#39;</span>] <span class="op">===</span> <span class="st">&#39;POST&#39;</span>) {</span>
+<span>    <span class="cf">foreach</span> (<span class="fu">array_keys</span>(<span class="va">$data</span>) <span class="kw">as</span> <span class="va">$key</span>) {</span>
+<span>        <span class="va">$data</span>[<span class="va">$key</span>] <span class="op">=</span> field(<span class="va">$_POST</span><span class="ot">,</span> <span class="va">$key</span>)<span class="ot">;</span></span>
+<span>    }</span>
+<span>    <span class="va">$errors</span> <span class="op">=</span> validateRegistration(<span class="va">$data</span>)<span class="ot">;</span></span>
+<span></span>
+<span>    <span class="cf">if</span> (<span class="va">$errors</span> <span class="op">===</span> []) {</span>
+<span>        <span class="co">// មេរៀនក្រោយ៖ រក្សាទុកទិន្នន័យនៅទីនេះ</span></span>
+<span>        <span class="fu">header</span>(<span class="st">&#39;Location: register.php?success=1&#39;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">,</span> <span class="dv">303</span>)<span class="ot">;</span></span>
+<span>        <span class="cf">exit</span><span class="ot">;</span></span>
+<span>    }</span>
+<span>}</span>
+<span><span class="kw">?&gt;</span></span>
+<span><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">&quot;km&quot;</span><span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>head<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>meta charset<span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>title<span class="op">&gt;</span>ចុះឈ្មោះ<span class="op">&lt;/</span>title<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>style<span class="op">&gt;</span></span>
+<span>        <span class="op">.</span><span class="bu">error</span> { color<span class="ot">:</span> <span class="co">#b91c1c; }</span></span>
+<span>        label { display<span class="ot">:</span> block<span class="ot">;</span> margin<span class="op">-</span>top<span class="ot">:</span> <span class="er">12</span>px<span class="ot">;</span> }</span>
+<span>    <span class="op">&lt;/</span>style<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>head<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span>h1<span class="op">&gt;</span>ចុះឈ្មោះវគ្គសិក្សា<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="kw">isset</span>(<span class="va">$_GET</span>[<span class="st">&#39;success&#39;</span>]))<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;</span>ការចុះឈ្មោះបានជោគជ័យ។<span class="op">&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span></span>
+<span><span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span> novalidate<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> ([<span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;ឈ្មោះ&#39;</span><span class="ot">,</span> <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;អ៊ីមែល&#39;</span><span class="ot">,</span> <span class="st">&#39;age&#39;</span> =&gt; <span class="st">&#39;អាយុ&#39;</span>] <span class="kw">as</span> <span class="va">$key</span> =&gt; <span class="va">$label</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>label <span class="cf">for</span><span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$key</span><span class="st"> ?&gt;&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$label</span> <span class="kw">?&gt;</span><span class="op">&lt;/</span>label<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>input id<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$key</span><span class="st"> ?&gt;&quot;</span> name<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$key</span><span class="st"> ?&gt;&quot;</span> value<span class="op">=</span><span class="st">&quot;&lt;?= e(</span><span class="va">$data</span>[<span class="va">$key</span>]<span class="st">) ?&gt;&quot;</span><span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="kw">isset</span>(<span class="va">$errors</span>[<span class="va">$key</span>]))<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;</span>span <span class="kw">class</span><span class="op">=</span><span class="st">&quot;error&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$errors</span>[<span class="va">$key</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>span<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span></span>
+<span>    <span class="op">&lt;</span>label <span class="cf">for</span><span class="op">=</span><span class="st">&quot;year&quot;</span><span class="op">&gt;</span>ឆ្នាំសិក្សា<span class="op">&lt;/</span>label<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span>select id<span class="op">=</span><span class="st">&quot;year&quot;</span> name<span class="op">=</span><span class="st">&quot;year&quot;</span><span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span>option value<span class="op">=</span><span class="st">&quot;&quot;</span><span class="op">&gt;--</span> ជ្រើសរើស <span class="op">--&lt;/</span>option<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span> (<span class="cn">YEARS</span> <span class="kw">as</span> <span class="va">$value</span> =&gt; <span class="va">$label</span>)<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;</span>option value<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$value</span><span class="st"> ?&gt;&quot;</span> <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$data</span>[<span class="st">&#39;year&#39;</span>] <span class="op">===</span> <span class="dt">(string)</span> <span class="va">$value</span> <span class="ot">?</span> <span class="st">&#39;selected&#39;</span> <span class="ot">:</span> <span class="st">&#39;&#39;</span> <span class="kw">?&gt;</span><span class="op">&gt;</span></span>
+<span>                <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$label</span> <span class="kw">?&gt;</span></span>
+<span>            <span class="op">&lt;/</span>option<span class="op">&gt;</span></span>
+<span>        <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span>    <span class="op">&lt;/</span>select<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">if</span> (<span class="kw">isset</span>(<span class="va">$errors</span>[<span class="st">&#39;year&#39;</span>]))<span class="ot">:</span> <span class="kw">?&gt;</span></span>
+<span>        <span class="op">&lt;</span>span <span class="kw">class</span><span class="op">=</span><span class="st">&quot;error&quot;</span><span class="op">&gt;&lt;</span><span class="ot">?</span><span class="op">=</span> e(<span class="va">$errors</span>[<span class="st">&#39;year&#39;</span>]) <span class="kw">?&gt;</span><span class="op">&lt;/</span>span<span class="op">&gt;</span></span>
+<span>    <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endif</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span></span>
+<span>    <span class="op">&lt;</span>p<span class="op">&gt;&lt;</span>button<span class="op">&gt;</span>ចុះឈ្មោះ<span class="op">&lt;/</span>button<span class="op">&gt;&lt;/</span>p<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>form<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>body<span class="op">&gt;</span></span>
+<span><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div>
+</div>
+<p><strong>សាកល្បង៖</strong></p>
+<ol type="1">
+<li>ផ្ញើទម្រង់ទទេ។ ត្រូវឃើញកំហុស ៤។</li>
+<li>វាយឈ្មោះត្រឹមត្រូវ តែអ៊ីមែលខុស។ ឈ្មោះត្រូវនៅដដែល។</li>
+<li>វាយ <code>&lt;b&gt;Test&lt;/b&gt;</code> ក្នុងឈ្មោះ ហើយទុកអាយុទទេ។
+អត្ថបទត្រូវបង្ហាញដដែល មិនដិតទេ។</li>
+<li>បំពេញត្រឹមត្រូវ រួចចុច Refresh។ កម្មវិធីរុករកមិនត្រូវសួរឱ្យផ្ញើម្តងទៀតទេ។</li>
+</ol>
+<div class="note">
+<p><code>novalidate</code> បិទការពិនិត្យរបស់កម្មវិធីរុករក
+ដើម្បីឱ្យយើងសាកល្បងការពិនិត្យលើម៉ាស៊ីនមេ។ ក្នុងកម្មវិធីពិត អាចដកវាចេញ។</p>
+</div>
+<h2 id="s10">លំហាត់</h2>
+<ol type="1">
+<li>បន្ថែមប្រអប់លេខទូរស័ព្ទ ដែលទទួលតែលេខ ៩ ឬ ១០ ខ្ទង់ផ្តើមដោយ ០។ គន្លឹះ៖
+<code>preg_match('/^0\d{8,9}$/', $phone)</code>។</li>
+<li>បន្ថែម checkbox <code>skills[]</code> ដែលត្រូវជ្រើសយ៉ាងតិចមួយ
+ហើយពិនិត្យតម្លៃជាមួយបញ្ជីអនុញ្ញាត។</li>
+<li>បង្កើតម៉ាស៊ីនគិតលេខវេប៖ ចំនួនពីរ ប្រមាណវិធី <code>+ - * /</code>
+និងការពារការចែកនឹងសូន្យ។</li>
+</ol>
+<h2 id="s11">សំណួរពិនិត្យការយល់ដឹង</h2>
+<ol type="1">
+<li>ហេតុអ្វីការពិនិត្យក្នុង HTML មិនគ្រប់គ្រាន់?</li>
+<li>PRG ដោះស្រាយបញ្ហាអ្វី?</li>
+<li>ទម្រង់ស្វែងរកគួរប្រើ GET ឬ POST? ហេតុអ្វី?</li>
+</ol>
+<details class="answers"><summary>បង្ហាញចម្លើយ</summary>
+<div class="answers">
+<ol type="1">
+<li>ព្រោះអ្នកប្រើអាចបិទវា ឬផ្ញើសំណើដោយឧបករណ៍ផ្សេងដោយមិនឆ្លងកាត់ទម្រង់។</li>
+<li>ការពារការផ្ញើទិន្នន័យម្តងទៀតពេលចុច Refresh។</li>
+<li>GET ព្រោះវាអានទិន្នន័យតែប៉ុណ្ណោះ ហើយអាចចំណាំ ឬចែករំលែកតំណបាន។</li>
+</ol>
+</div>
+</details>
+<h2 id="s12">សង្ខេប</h2>
+<ul>
+<li>GET សម្រាប់អាន POST សម្រាប់កែប្រែ។</li>
+<li>កុំជឿទិន្នន័យពីអ្នកប្រើ។ ពិនិត្យពេលទទួល និងប្រើ <code>htmlspecialchars()</code>
+ពេលបញ្ចេញ។</li>
+<li>ក្រោយ POST ជោគជ័យ ត្រូវបញ្ជូនបន្ត និងហៅ <code>exit</code>។</li>
+</ul>
+<p><strong>អំណានបន្ថែម៖</strong> Smith ជំពូក ១០, ១១, ១២; Bramer ជំពូក ៩, ១០;
+Wenz និង Hauser ជំពូក ១៣។</p>
+<div class="pager"><a class="btn" href="lesson-04.html">← មេរៀនមុន</a><button class="btn" id="done" type="button" data-id="5">សម្គាល់ថារៀនចប់</button><a class="btn main" href="lesson-06.html">មេរៀនបន្ទាប់ →</a></div>
+</main></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
